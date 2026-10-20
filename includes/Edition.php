@@ -28,10 +28,13 @@ final class Edition {
 	 * The paid modules, for the Modules screen of the Lite build: only a name, a line and an icon, shown locked.
 	 * (The words are the same as in the Pro modules, so they are translated once.)
 	 *
+	 * Hidden in the first release (WordPress.org review does not like paid features advertised inside a free plugin).
+	 * To show them again, return true from the `stcp_show_locked_modules` filter, or change the default below.
+	 *
 	 * @return array<int, array<string, string>>
 	 */
 	public static function locked(): array {
-		if ( self::is_pro() ) {
+		if ( self::is_pro() || ! apply_filters( 'stcp_show_locked_modules', false ) ) {
 			return array();
 		}
 
