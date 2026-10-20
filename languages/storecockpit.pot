@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
+"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: storecockpit\n"
@@ -166,6 +166,7 @@ msgstr ""
 #: includes/Admin/Assets.php:194
 #: includes/Admin/Assets.php:198
 #: modules/checkout/Module.php:112
+#: modules/courier-score/Module.php:62
 #: modules/fake-order/Module.php:80
 #: modules/products/Module.php:86
 #: modules/products/Module.php:151
@@ -331,33 +332,44 @@ msgid "Import products from a file, export them, and make products with variatio
 msgstr ""
 
 #: includes/Edition.php:47
+#: modules/courier-score/Module.php:27
+#: modules/courier-score/Module.php:56
+msgid "Customer delivery history"
+msgstr ""
+
+#: includes/Edition.php:48
+#: modules/courier-score/Module.php:31
+msgid "See how many of a customer's earlier parcels Steadfast delivered, on every order, and put risky orders on hold."
+msgstr ""
+
+#: includes/Edition.php:53
 #: modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
 msgid "Bulk edit"
 msgstr ""
 
-#: includes/Edition.php:48
+#: includes/Edition.php:54
 #: modules/bulk-edit/Module.php:25
 msgid "Change the status of many orders, or the price, stock and visibility of many products, in one go."
 msgstr ""
 
-#: includes/Edition.php:53
+#: includes/Edition.php:59
 #: modules/stock-history/Module.php:21
 #: modules/stock-history/Module.php:35
 msgid "Stock history"
 msgstr ""
 
-#: includes/Edition.php:54
+#: includes/Edition.php:60
 #: modules/stock-history/Module.php:25
 msgid "See every stock change: the old and new quantity, when, and who or what changed it."
 msgstr ""
 
-#: includes/Edition.php:59
+#: includes/Edition.php:65
 #: modules/receipts-pro/Module.php:21
 msgid "Thermal receipts and bulk print"
 msgstr ""
 
-#: includes/Edition.php:60
+#: includes/Edition.php:66
 #: modules/receipts-pro/Module.php:25
 msgid "Print an 80 mm thermal receipt, and print invoices or packing slips for many orders at once."
 msgstr ""
@@ -367,17 +379,17 @@ msgstr ""
 msgid "This language is not available."
 msgstr ""
 
-#: includes/ModuleManager.php:126
+#: includes/ModuleManager.php:127
 msgid "This module does not exist."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:142
+#: includes/ModuleManager.php:143
 msgid "Switch on \"%s\" first."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:158
+#: includes/ModuleManager.php:159
 msgid "Switch off \"%s\" first, because it needs this module."
 msgstr ""
 
@@ -455,7 +467,7 @@ msgstr ""
 msgid "Guest"
 msgstr ""
 
-#: includes/Support/Presenter.php:65
+#: includes/Support/Presenter.php:73
 msgid "System"
 msgstr ""
 
@@ -1291,6 +1303,109 @@ msgstr ""
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr ""
 
+#: modules/courier-score/Module.php:57
+msgid "Check new orders automatically"
+msgstr ""
+
+#: modules/courier-score/Module.php:58
+msgid "When an order comes in, Steadfast is asked how many of the customer's earlier parcels were delivered, and the answer is noted on the order."
+msgstr ""
+
+#: modules/courier-score/Module.php:59
+msgid "Put risky orders on hold"
+msgstr ""
+
+#: modules/courier-score/Module.php:60
+msgid "A new order whose customer's delivery rate is below the number below is put on hold, so you can call the customer first."
+msgstr ""
+
+#: modules/courier-score/Module.php:61
+msgid "Risky below (percent)"
+msgstr ""
+
+#: modules/courier-score/Module.php:102
+msgid "Delivery success rate"
+msgstr ""
+
+#: modules/courier-score/Module.php:103
+msgid "No earlier parcels"
+msgstr ""
+
+#: modules/courier-score/Module.php:108
+msgid "Parcels"
+msgstr ""
+
+#: modules/courier-score/Module.php:114
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr ""
+
+#: modules/courier-score/Module.php:120
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr ""
+
+#: modules/courier-score/Module.php:125
+msgid "Checked"
+msgstr ""
+
+#: modules/courier-score/Module.php:130
+msgid "Delivery history (Steadfast)"
+msgstr ""
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
+msgstr ""
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "About %s of this customer's earlier Steadfast parcels were delivered."
+msgstr ""
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history again"
+msgstr ""
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history"
+msgstr ""
+
+#: modules/courier-score/Module.php:182
+msgid "Delivery success rate (Steadfast)"
+msgstr ""
+
+#: modules/courier-score/Module.php:216
+msgid "Steadfast delivery history: no earlier parcels for this customer."
+msgstr ""
+
+#. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
+#: modules/courier-score/Module.php:224
+msgid "Steadfast delivery history: %s of this customer's earlier parcels were delivered."
+msgstr ""
+
+#. translators: 1: delivery success rate, 2: the limit set in the settings
+#: modules/courier-score/Module.php:234
+msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
+msgstr ""
+
+#: modules/courier-score/Rest.php:36
+#: modules/dashboard/OrdersRest.php:212
+#: modules/fake-order/Rest.php:158
+#: modules/receipts/Receipt.php:33
+#: modules/shipping/Rest.php:320
+msgid "This order does not exist."
+msgstr ""
+
+#: modules/courier-score/Score.php:34
+#: modules/shipping/SteadfastCourier.php:53
+msgid "Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on the order first."
+msgstr ""
+
+#: modules/courier-score/Score.php:37
+msgid "Connect Steadfast under Delivery first."
+msgstr ""
+
 #: modules/dashboard/Module.php:25
 msgid "Today's sales, orders that need you, and order handling from your phone."
 msgstr ""
@@ -1513,13 +1628,6 @@ msgstr ""
 
 #: modules/dashboard/OrdersRest.php:197
 msgid "Please write a note first."
-msgstr ""
-
-#: modules/dashboard/OrdersRest.php:212
-#: modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33
-#: modules/shipping/Rest.php:320
-msgid "This order does not exist."
 msgstr ""
 
 #. translators: %s: time since, e.g. "3 days"
@@ -3118,10 +3226,6 @@ msgstr ""
 msgid "Note for the delivery person (optional)"
 msgstr ""
 
-#: modules/shipping/SteadfastCourier.php:53
-msgid "Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on the order first."
-msgstr ""
-
 #: modules/shipping/SteadfastCourier.php:62
 msgid "The order needs the customer name and address before it can be sent."
 msgstr ""
@@ -3160,16 +3264,8 @@ msgstr ""
 msgid "On hold"
 msgstr ""
 
-#: modules/shipping/SteadfastCourier.php:189
-msgid "Delivered"
-msgstr ""
-
 #: modules/shipping/SteadfastCourier.php:190
 msgid "Partly delivered"
-msgstr ""
-
-#: modules/shipping/SteadfastCourier.php:191
-msgid "Cancelled"
 msgstr ""
 
 #: modules/shipping/SteadfastCourier.php:192

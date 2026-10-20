@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
+"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: hi_IN\n"
@@ -173,10 +173,10 @@ msgid "Close"
 msgstr "बंद करें"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/fake-order/Module.php:80
-#: modules/products/Module.php:86 modules/products/Module.php:151
-#: modules/receipts/Module.php:80 modules/shipping/Module.php:85
-#: modules/stock/Module.php:58
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/fake-order/Module.php:80 modules/products/Module.php:86
+#: modules/products/Module.php:151 modules/receipts/Module.php:80
+#: modules/shipping/Module.php:85 modules/stock/Module.php:58
 msgid "Save"
 msgstr "सेव करें"
 
@@ -338,33 +338,44 @@ msgid ""
 msgstr ""
 "फ़ाइल से उत्पाद आयात करें, निर्यात करें, और साइज़ व रंग जैसे वेरिएशन वाले उत्पाद बनाएँ।"
 
-#: includes/Edition.php:47 modules/bulk-edit/Module.php:21
+#: includes/Edition.php:47 modules/courier-score/Module.php:27
+#: modules/courier-score/Module.php:56
+msgid "Customer delivery history"
+msgstr "ग्राहक का डिलीवरी इतिहास"
+
+#: includes/Edition.php:48 modules/courier-score/Module.php:31
+msgid ""
+"See how many of a customer's earlier parcels Steadfast delivered, on every "
+"order, and put risky orders on hold."
+msgstr "हर ऑर्डर पर देखें कि ग्राहक के पिछले कितने पार्सल स्टेडफ़ास्ट ने पहुँचाए, और जोखिम वाले ऑर्डर रोककर रखें।"
+
+#: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
 msgid "Bulk edit"
 msgstr "बल्क एडिट"
 
-#: includes/Edition.php:48 modules/bulk-edit/Module.php:25
+#: includes/Edition.php:54 modules/bulk-edit/Module.php:25
 msgid ""
 "Change the status of many orders, or the price, stock and visibility of many "
 "products, in one go."
 msgstr "कई ऑर्डर का स्टेटस, या कई प्रोडक्ट की कीमत, स्टॉक और विज़िबिलिटी एक साथ बदलें।"
 
-#: includes/Edition.php:53 modules/stock-history/Module.php:21
+#: includes/Edition.php:59 modules/stock-history/Module.php:21
 #: modules/stock-history/Module.php:35
 msgid "Stock history"
 msgstr "स्टॉक हिस्ट्री"
 
-#: includes/Edition.php:54 modules/stock-history/Module.php:25
+#: includes/Edition.php:60 modules/stock-history/Module.php:25
 msgid ""
 "See every stock change: the old and new quantity, when, and who or what "
 "changed it."
 msgstr "स्टॉक का हर बदलाव देखें: पुरानी और नई मात्रा, कब, और किसने या किस चीज़ ने बदला।"
 
-#: includes/Edition.php:59 modules/receipts-pro/Module.php:21
+#: includes/Edition.php:65 modules/receipts-pro/Module.php:21
 msgid "Thermal receipts and bulk print"
 msgstr "थर्मल रसीदें और बल्क प्रिंट"
 
-#: includes/Edition.php:60 modules/receipts-pro/Module.php:25
+#: includes/Edition.php:66 modules/receipts-pro/Module.php:25
 msgid ""
 "Print an 80 mm thermal receipt, and print invoices or packing slips for many "
 "orders at once."
@@ -375,17 +386,17 @@ msgstr ""
 msgid "This language is not available."
 msgstr "यह भाषा उपलब्ध नहीं है।"
 
-#: includes/ModuleManager.php:126
+#: includes/ModuleManager.php:127
 msgid "This module does not exist."
 msgstr "यह मॉड्यूल मौजूद नहीं है।"
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:142
+#: includes/ModuleManager.php:143
 msgid "Switch on \"%s\" first."
 msgstr "पहले \"%s\" चालू करें।"
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:158
+#: includes/ModuleManager.php:159
 msgid "Switch off \"%s\" first, because it needs this module."
 msgstr "पहले \"%s\" बंद करें, क्योंकि उसे इस मॉड्यूल की ज़रूरत है।"
 
@@ -478,7 +489,7 @@ msgstr "ये सेटिंग्स मौजूद नहीं हैं�
 msgid "Guest"
 msgstr "गेस्ट"
 
-#: includes/Support/Presenter.php:65
+#: includes/Support/Presenter.php:73
 msgid "System"
 msgstr "सिस्टम"
 
@@ -1282,6 +1293,115 @@ msgstr "ऑर्डर नोट्स"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "कृपया सही मोबाइल नंबर डालें, जैसे 01712345678।"
 
+#: modules/courier-score/Module.php:57
+msgid "Check new orders automatically"
+msgstr "नए ऑर्डर अपने आप जाँचें"
+
+#: modules/courier-score/Module.php:58
+msgid ""
+"When an order comes in, Steadfast is asked how many of the customer's "
+"earlier parcels were delivered, and the answer is noted on the order."
+msgstr "ऑर्डर आने पर स्टेडफ़ास्ट से पूछा जाता है कि ग्राहक के पिछले कितने पार्सल पहुँचे, और जवाब ऑर्डर पर लिख दिया जाता है।"
+
+#: modules/courier-score/Module.php:59
+msgid "Put risky orders on hold"
+msgstr "जोखिम वाले ऑर्डर रोक कर रखें"
+
+#: modules/courier-score/Module.php:60
+msgid ""
+"A new order whose customer's delivery rate is below the number below is put "
+"on hold, so you can call the customer first."
+msgstr "जिस नए ऑर्डर के ग्राहक की डिलीवरी दर नीचे दी गई संख्या से कम है, उसे रोक लिया जाता है, ताकि आप पहले ग्राहक को फ़ोन कर सकें।"
+
+#: modules/courier-score/Module.php:61
+msgid "Risky below (percent)"
+msgstr "जोखिम इससे कम पर (प्रतिशत)"
+
+#: modules/courier-score/Module.php:102
+msgid "Delivery success rate"
+msgstr "डिलीवरी सफलता दर"
+
+#: modules/courier-score/Module.php:103
+msgid "No earlier parcels"
+msgstr "पहले का कोई पार्सल नहीं"
+
+#: modules/courier-score/Module.php:108
+msgid "Parcels"
+msgstr "पार्सल"
+
+#: modules/courier-score/Module.php:114
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "डिलीवर हो गया"
+
+#: modules/courier-score/Module.php:120
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "रद्द"
+
+#: modules/courier-score/Module.php:125
+msgid "Checked"
+msgstr "जाँचा गया"
+
+#: modules/courier-score/Module.php:130
+msgid "Delivery history (Steadfast)"
+msgstr "डिलीवरी इतिहास (स्टेडफ़ास्ट)"
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "इस ग्राहक के पिछले स्टेडफ़ास्ट पार्सलों में से केवल %s पहुँचे।"
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "About %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "इस ग्राहक के पिछले स्टेडफ़ास्ट पार्सलों में से लगभग %s पहुँचे।"
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history again"
+msgstr "डिलीवरी इतिहास फिर से जाँचें"
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history"
+msgstr "डिलीवरी इतिहास जाँचें"
+
+#: modules/courier-score/Module.php:182
+msgid "Delivery success rate (Steadfast)"
+msgstr "डिलीवरी सफलता दर (स्टेडफ़ास्ट)"
+
+#: modules/courier-score/Module.php:216
+msgid "Steadfast delivery history: no earlier parcels for this customer."
+msgstr "स्टेडफ़ास्ट डिलीवरी इतिहास: इस ग्राहक का पहले का कोई पार्सल नहीं है।"
+
+#. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
+#: modules/courier-score/Module.php:224
+msgid ""
+"Steadfast delivery history: %s of this customer's earlier parcels were "
+"delivered."
+msgstr "स्टेडफ़ास्ट डिलीवरी इतिहास: इस ग्राहक के पिछले पार्सलों में से %s पहुँचे।"
+
+#. translators: 1: delivery success rate, 2: the limit set in the settings
+#: modules/courier-score/Module.php:234
+msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
+msgstr "रोका गया: डिलीवरी सफलता दर (%1$s) %2$s से कम है।"
+
+#: modules/courier-score/Rest.php:36 modules/dashboard/OrdersRest.php:212
+#: modules/fake-order/Rest.php:158 modules/receipts/Receipt.php:33
+#: modules/shipping/Rest.php:320
+msgid "This order does not exist."
+msgstr "यह ऑर्डर मौजूद नहीं है।"
+
+#: modules/courier-score/Score.php:34 modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr ""
+"स्टेडफ़ास्ट को 01XXXXXXXXX जैसा मोबाइल नंबर चाहिए। पहले ऑर्डर का फ़ोन नंबर ठीक करें।"
+
+#: modules/courier-score/Score.php:37
+msgid "Connect Steadfast under Delivery first."
+msgstr "पहले डिलीवरी में स्टेडफ़ास्ट जोड़ें।"
+
 #: modules/dashboard/Module.php:25
 msgid ""
 "Today's sales, orders that need you, and order handling from your phone."
@@ -1501,11 +1621,6 @@ msgstr "स्टेटस StoreCockpit से बदला गया।"
 #: modules/dashboard/OrdersRest.php:197
 msgid "Please write a note first."
 msgstr "कृपया पहले नोट लिखें।"
-
-#: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
-msgid "This order does not exist."
-msgstr "यह ऑर्डर मौजूद नहीं है।"
 
 #. translators: %s: time since, e.g. "3 days"
 #: modules/dashboard/Summary.php:119
@@ -2921,7 +3036,9 @@ msgid ""
 "Connect your Steadfast merchant account to book parcels from the order "
 "screen. You find the API key and the secret key in your Steadfast account, "
 "under API settings."
-msgstr "ऑर्डर स्क्रीन से पार्सल बुक करने के लिए अपना स्टेडफ़ास्ट मर्चेंट खाता जोड़ें। API कुंजी और सीक्रेट कुंजी आपके स्टेडफ़ास्ट खाते की API सेटिंग्स में मिलेंगी।"
+msgstr ""
+"ऑर्डर स्क्रीन से पार्सल बुक करने के लिए अपना स्टेडफ़ास्ट मर्चेंट खाता जोड़ें। API कुंजी और सीक्रेट "
+"कुंजी आपके स्टेडफ़ास्ट खाते की API सेटिंग्स में मिलेंगी।"
 
 #: modules/shipping/Module.php:128
 msgid "API key"
@@ -2990,7 +3107,9 @@ msgstr "स्वचालित स्थिति अपडेट (वैक�
 msgid ""
 "In your Steadfast account, set this web address and token as the webhook, "
 "and Steadfast tells your store when a parcel is delivered or cancelled."
-msgstr "अपने स्टेडफ़ास्ट खाते में यह वेब पता और टोकन वेबहुक के रूप में डालें, तब पार्सल डिलीवर या रद्द होने पर स्टेडफ़ास्ट आपके स्टोर को बता देगा।"
+msgstr ""
+"अपने स्टेडफ़ास्ट खाते में यह वेब पता और टोकन वेबहुक के रूप में डालें, तब पार्सल डिलीवर या रद्द "
+"होने पर स्टेडफ़ास्ट आपके स्टोर को बता देगा।"
 
 #: modules/shipping/Module.php:146
 msgid "Web address"
@@ -3158,7 +3277,8 @@ msgstr "स्टेडफ़ास्ट ने कुंजियाँ स्
 msgid ""
 "Steadfast sent a reply this plugin does not understand. Please try again in "
 "a moment."
-msgstr "स्टेडफ़ास्ट ने ऐसा उत्तर भेजा जिसे यह प्लगइन समझ नहीं पा रहा। थोड़ी देर बाद फिर कोशिश करें।"
+msgstr ""
+"स्टेडफ़ास्ट ने ऐसा उत्तर भेजा जिसे यह प्लगइन समझ नहीं पा रहा। थोड़ी देर बाद फिर कोशिश करें।"
 
 #: modules/shipping/SteadfastCourier.php:37
 msgid "Cash to collect (leave empty for the usual amount)"
@@ -3167,12 +3287,6 @@ msgstr "वसूली जाने वाली नकद राशि (सा
 #: modules/shipping/SteadfastCourier.php:43
 msgid "Note for the delivery person (optional)"
 msgstr "डिलीवरी करने वाले के लिए नोट (वैकल्पिक)"
-
-#: modules/shipping/SteadfastCourier.php:53
-msgid ""
-"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
-"the order first."
-msgstr "स्टेडफ़ास्ट को 01XXXXXXXXX जैसा मोबाइल नंबर चाहिए। पहले ऑर्डर का फ़ोन नंबर ठीक करें।"
 
 #: modules/shipping/SteadfastCourier.php:62
 msgid "The order needs the customer name and address before it can be sent."
@@ -3212,17 +3326,9 @@ msgstr "रास्ते में"
 msgid "On hold"
 msgstr "रोका हुआ"
 
-#: modules/shipping/SteadfastCourier.php:189
-msgid "Delivered"
-msgstr "डिलीवर हो गया"
-
 #: modules/shipping/SteadfastCourier.php:190
 msgid "Partly delivered"
 msgstr "आंशिक रूप से डिलीवर"
-
-#: modules/shipping/SteadfastCourier.php:191
-msgid "Cancelled"
-msgstr "रद्द"
 
 #: modules/shipping/SteadfastCourier.php:192
 msgid "Delivered, waiting for approval"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
+"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: tr_TR\n"
@@ -175,10 +175,10 @@ msgid "Close"
 msgstr "Kapat"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/fake-order/Module.php:80
-#: modules/products/Module.php:86 modules/products/Module.php:151
-#: modules/receipts/Module.php:80 modules/shipping/Module.php:85
-#: modules/stock/Module.php:58
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/fake-order/Module.php:80 modules/products/Module.php:86
+#: modules/products/Module.php:151 modules/receipts/Module.php:80
+#: modules/shipping/Module.php:85 modules/stock/Module.php:58
 msgid "Save"
 msgstr "Kaydet"
 
@@ -341,12 +341,23 @@ msgstr ""
 "Ürünleri dosyadan içe aktarın, dışa aktarın ve beden ve renk gibi "
 "varyasyonlu ürünler oluşturun."
 
-#: includes/Edition.php:47 modules/bulk-edit/Module.php:21
+#: includes/Edition.php:47 modules/courier-score/Module.php:27
+#: modules/courier-score/Module.php:56
+msgid "Customer delivery history"
+msgstr "Müşterinin teslimat geçmişi"
+
+#: includes/Edition.php:48 modules/courier-score/Module.php:31
+msgid ""
+"See how many of a customer's earlier parcels Steadfast delivered, on every "
+"order, and put risky orders on hold."
+msgstr "Her siparişte müşterinin önceki paketlerinden kaçını Steadfast'ın teslim ettiğini görün ve riskli siparişleri beklemeye alın."
+
+#: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
 msgid "Bulk edit"
 msgstr "Toplu düzenleme"
 
-#: includes/Edition.php:48 modules/bulk-edit/Module.php:25
+#: includes/Edition.php:54 modules/bulk-edit/Module.php:25
 msgid ""
 "Change the status of many orders, or the price, stock and visibility of many "
 "products, in one go."
@@ -354,12 +365,12 @@ msgstr ""
 "Birçok siparişin durumunu veya birçok ürünün fiyatını, stokunu ve "
 "görünürlüğünü tek seferde değiştirin."
 
-#: includes/Edition.php:53 modules/stock-history/Module.php:21
+#: includes/Edition.php:59 modules/stock-history/Module.php:21
 #: modules/stock-history/Module.php:35
 msgid "Stock history"
 msgstr "Stok geçmişi"
 
-#: includes/Edition.php:54 modules/stock-history/Module.php:25
+#: includes/Edition.php:60 modules/stock-history/Module.php:25
 msgid ""
 "See every stock change: the old and new quantity, when, and who or what "
 "changed it."
@@ -367,11 +378,11 @@ msgstr ""
 "Her stok değişikliğini görün: eski ve yeni miktar, ne zaman ve kimin ya da "
 "neyin değiştirdiği."
 
-#: includes/Edition.php:59 modules/receipts-pro/Module.php:21
+#: includes/Edition.php:65 modules/receipts-pro/Module.php:21
 msgid "Thermal receipts and bulk print"
 msgstr "Termal makbuzlar ve toplu yazdırma"
 
-#: includes/Edition.php:60 modules/receipts-pro/Module.php:25
+#: includes/Edition.php:66 modules/receipts-pro/Module.php:25
 msgid ""
 "Print an 80 mm thermal receipt, and print invoices or packing slips for many "
 "orders at once."
@@ -383,17 +394,17 @@ msgstr ""
 msgid "This language is not available."
 msgstr "Bu dil kullanılamıyor."
 
-#: includes/ModuleManager.php:126
+#: includes/ModuleManager.php:127
 msgid "This module does not exist."
 msgstr "Bu modül mevcut değil."
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:142
+#: includes/ModuleManager.php:143
 msgid "Switch on \"%s\" first."
 msgstr "Önce \"%s\" modülünü açın."
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:158
+#: includes/ModuleManager.php:159
 msgid "Switch off \"%s\" first, because it needs this module."
 msgstr "Önce \"%s\" modülünü kapatın, çünkü bu modüle ihtiyaç duyuyor."
 
@@ -488,7 +499,7 @@ msgstr "Bu ayarlar mevcut değil."
 msgid "Guest"
 msgstr "Misafir"
 
-#: includes/Support/Presenter.php:65
+#: includes/Support/Presenter.php:73
 msgid "System"
 msgstr "Sistem"
 
@@ -1302,6 +1313,116 @@ msgstr "Sipariş notları"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "Lütfen 01712345678 gibi geçerli bir cep telefonu numarası girin."
 
+#: modules/courier-score/Module.php:57
+msgid "Check new orders automatically"
+msgstr "Yeni siparişleri otomatik kontrol et"
+
+#: modules/courier-score/Module.php:58
+msgid ""
+"When an order comes in, Steadfast is asked how many of the customer's "
+"earlier parcels were delivered, and the answer is noted on the order."
+msgstr "Bir sipariş geldiğinde Steadfast'a müşterinin önceki paketlerinden kaçının teslim edildiği sorulur ve yanıt siparişe not edilir."
+
+#: modules/courier-score/Module.php:59
+msgid "Put risky orders on hold"
+msgstr "Riskli siparişleri beklemeye al"
+
+#: modules/courier-score/Module.php:60
+msgid ""
+"A new order whose customer's delivery rate is below the number below is put "
+"on hold, so you can call the customer first."
+msgstr "Müşterisinin teslimat oranı aşağıdaki sayının altında olan yeni sipariş beklemeye alınır, böylece önce müşteriyi arayabilirsiniz."
+
+#: modules/courier-score/Module.php:61
+msgid "Risky below (percent)"
+msgstr "Şunun altı riskli (yüzde)"
+
+#: modules/courier-score/Module.php:102
+msgid "Delivery success rate"
+msgstr "Teslimat başarı oranı"
+
+#: modules/courier-score/Module.php:103
+msgid "No earlier parcels"
+msgstr "Önceki paket yok"
+
+#: modules/courier-score/Module.php:108
+msgid "Parcels"
+msgstr "Paketler"
+
+#: modules/courier-score/Module.php:114
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "Teslim edildi"
+
+#: modules/courier-score/Module.php:120
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#: modules/courier-score/Module.php:125
+msgid "Checked"
+msgstr "Kontrol edildi"
+
+#: modules/courier-score/Module.php:130
+msgid "Delivery history (Steadfast)"
+msgstr "Teslimat geçmişi (Steadfast)"
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "Bu müşterinin önceki Steadfast paketlerinin yalnızca %s kadarı teslim edildi."
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "About %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "Bu müşterinin önceki Steadfast paketlerinin yaklaşık %s kadarı teslim edildi."
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history again"
+msgstr "Teslimat geçmişini yeniden kontrol et"
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history"
+msgstr "Teslimat geçmişini kontrol et"
+
+#: modules/courier-score/Module.php:182
+msgid "Delivery success rate (Steadfast)"
+msgstr "Teslimat başarı oranı (Steadfast)"
+
+#: modules/courier-score/Module.php:216
+msgid "Steadfast delivery history: no earlier parcels for this customer."
+msgstr "Steadfast teslimat geçmişi: bu müşterinin önceki paketi yok."
+
+#. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
+#: modules/courier-score/Module.php:224
+msgid ""
+"Steadfast delivery history: %s of this customer's earlier parcels were "
+"delivered."
+msgstr "Steadfast teslimat geçmişi: bu müşterinin önceki paketlerinin %s kadarı teslim edildi."
+
+#. translators: 1: delivery success rate, 2: the limit set in the settings
+#: modules/courier-score/Module.php:234
+msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
+msgstr "Beklemeye alındı: teslimat başarı oranı (%1$s), %2$s değerinin altında."
+
+#: modules/courier-score/Rest.php:36 modules/dashboard/OrdersRest.php:212
+#: modules/fake-order/Rest.php:158 modules/receipts/Receipt.php:33
+#: modules/shipping/Rest.php:320
+msgid "This order does not exist."
+msgstr "Bu sipariş mevcut değil."
+
+#: modules/courier-score/Score.php:34 modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr ""
+"Steadfast 01XXXXXXXXX gibi bir cep telefonu numarası ister. Önce siparişteki "
+"telefon numarasını düzeltin."
+
+#: modules/courier-score/Score.php:37
+msgid "Connect Steadfast under Delivery first."
+msgstr "Önce Teslimat bölümünde Steadfast'ı bağlayın."
+
 #: modules/dashboard/Module.php:25
 msgid ""
 "Today's sales, orders that need you, and order handling from your phone."
@@ -1523,11 +1644,6 @@ msgstr "Durum StoreCockpit'ten değiştirildi."
 #: modules/dashboard/OrdersRest.php:197
 msgid "Please write a note first."
 msgstr "Lütfen önce bir not yazın."
-
-#: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
-msgid "This order does not exist."
-msgstr "Bu sipariş mevcut değil."
 
 #. translators: %s: time since, e.g. "3 days"
 #: modules/dashboard/Summary.php:119
@@ -2962,7 +3078,9 @@ msgstr "Kargo firmaları"
 #: modules/shipping/Module.php:125
 msgid ""
 "Open an order to send it to a courier, or to save a tracking number by hand."
-msgstr "Siparişi bir kuryeye göndermek veya takip numarasını elle kaydetmek için siparişi açın."
+msgstr ""
+"Siparişi bir kuryeye göndermek veya takip numarasını elle kaydetmek için "
+"siparişi açın."
 
 #: modules/shipping/Module.php:126 modules/shipping/SteadfastCourier.php:26
 msgid "Steadfast Courier"
@@ -2973,7 +3091,10 @@ msgid ""
 "Connect your Steadfast merchant account to book parcels from the order "
 "screen. You find the API key and the secret key in your Steadfast account, "
 "under API settings."
-msgstr "Sipariş ekranından paket rezerve etmek için Steadfast satıcı hesabınızı bağlayın. API anahtarını ve gizli anahtarı Steadfast hesabınızda, API ayarlarında bulabilirsiniz."
+msgstr ""
+"Sipariş ekranından paket rezerve etmek için Steadfast satıcı hesabınızı "
+"bağlayın. API anahtarını ve gizli anahtarı Steadfast hesabınızda, API "
+"ayarlarında bulabilirsiniz."
 
 #: modules/shipping/Module.php:128
 msgid "API key"
@@ -3032,7 +3153,8 @@ msgstr "Steadfast bağlantısı kesilsin mi?"
 #: modules/shipping/Module.php:143
 msgid ""
 "The keys are removed from your site. Parcels already sent are not affected."
-msgstr "Anahtarlar sitenizden silinir. Daha önce gönderilen paketler etkilenmez."
+msgstr ""
+"Anahtarlar sitenizden silinir. Daha önce gönderilen paketler etkilenmez."
 
 #: modules/shipping/Module.php:144
 msgid "Automatic status updates (optional)"
@@ -3042,7 +3164,10 @@ msgstr "Otomatik durum güncellemeleri (isteğe bağlı)"
 msgid ""
 "In your Steadfast account, set this web address and token as the webhook, "
 "and Steadfast tells your store when a parcel is delivered or cancelled."
-msgstr "Steadfast hesabınızda bu web adresini ve jetonu webhook olarak ayarlayın; paket teslim edildiğinde veya iptal edildiğinde Steadfast mağazanıza haber verir."
+msgstr ""
+"Steadfast hesabınızda bu web adresini ve jetonu webhook olarak ayarlayın; "
+"paket teslim edildiğinde veya iptal edildiğinde Steadfast mağazanıza haber "
+"verir."
 
 #: modules/shipping/Module.php:146
 msgid "Web address"
@@ -3206,13 +3331,16 @@ msgstr "Steadfast'a ulaşılamadı: %s"
 #: modules/shipping/Steadfast.php:173
 msgid ""
 "Steadfast did not accept the keys. Check them in your Steadfast account."
-msgstr "Steadfast anahtarları kabul etmedi. Steadfast hesabınızda kontrol edin."
+msgstr ""
+"Steadfast anahtarları kabul etmedi. Steadfast hesabınızda kontrol edin."
 
 #: modules/shipping/Steadfast.php:184
 msgid ""
 "Steadfast sent a reply this plugin does not understand. Please try again in "
 "a moment."
-msgstr "Steadfast bu eklentinin anlamadığı bir yanıt gönderdi. Lütfen biraz sonra tekrar deneyin."
+msgstr ""
+"Steadfast bu eklentinin anlamadığı bir yanıt gönderdi. Lütfen biraz sonra "
+"tekrar deneyin."
 
 #: modules/shipping/SteadfastCourier.php:37
 msgid "Cash to collect (leave empty for the usual amount)"
@@ -3221,12 +3349,6 @@ msgstr "Tahsil edilecek nakit (olağan tutar için boş bırakın)"
 #: modules/shipping/SteadfastCourier.php:43
 msgid "Note for the delivery person (optional)"
 msgstr "Kurye için not (isteğe bağlı)"
-
-#: modules/shipping/SteadfastCourier.php:53
-msgid ""
-"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
-"the order first."
-msgstr "Steadfast 01XXXXXXXXX gibi bir cep telefonu numarası ister. Önce siparişteki telefon numarasını düzeltin."
 
 #: modules/shipping/SteadfastCourier.php:62
 msgid "The order needs the customer name and address before it can be sent."
@@ -3266,17 +3388,9 @@ msgstr "Yolda"
 msgid "On hold"
 msgstr "Beklemede"
 
-#: modules/shipping/SteadfastCourier.php:189
-msgid "Delivered"
-msgstr "Teslim edildi"
-
 #: modules/shipping/SteadfastCourier.php:190
 msgid "Partly delivered"
 msgstr "Kısmen teslim edildi"
-
-#: modules/shipping/SteadfastCourier.php:191
-msgid "Cancelled"
-msgstr "İptal edildi"
 
 #: modules/shipping/SteadfastCourier.php:192
 msgid "Delivered, waiting for approval"
@@ -3300,7 +3414,8 @@ msgstr "Durum bilinmiyor"
 
 #: modules/shipping/SteadfastCourier.php:213
 msgid "Enter the cash to collect as a number, like 1250 (or 0 for none)."
-msgstr "Tahsil edilecek nakdi sayı olarak girin, örneğin 1250 (veya hiç yoksa 0)."
+msgstr ""
+"Tahsil edilecek nakdi sayı olarak girin, örneğin 1250 (veya hiç yoksa 0)."
 
 #: modules/stock-history/Module.php:45
 msgid "No stock changes recorded yet. Changes are recorded from now on."

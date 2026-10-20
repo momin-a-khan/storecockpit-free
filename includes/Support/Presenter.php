@@ -18,7 +18,7 @@ final class Presenter {
 	public static function order_summary( \WC_Order $order ): array {
 		$name = trim( $order->get_formatted_billing_full_name() );
 
-		return array(
+		$summary = array(
 			'id'           => $order->get_id(),
 			'number'       => (string) $order->get_order_number(),
 			'status'       => $order->get_status(),
@@ -29,6 +29,14 @@ final class Presenter {
 			'total'        => Format::money( $order->get_total(), $order->get_currency() ),
 			'items'        => (int) $order->get_item_count(),
 		);
+
+		/**
+		 * Lets modules add small coloured `tags` ({ label, tone: success|warning|danger|info, title }) to an order's row.
+		 *
+		 * @param array     $summary The order's row.
+		 * @param \WC_Order $order   The order.
+		 */
+		return (array) apply_filters( 'stcp_order_summary', $summary, $order );
 	}
 
 	/**

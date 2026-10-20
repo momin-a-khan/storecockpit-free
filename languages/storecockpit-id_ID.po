@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
+"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: id_ID\n"
@@ -176,10 +176,10 @@ msgid "Close"
 msgstr "Tutup"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/fake-order/Module.php:80
-#: modules/products/Module.php:86 modules/products/Module.php:151
-#: modules/receipts/Module.php:80 modules/shipping/Module.php:85
-#: modules/stock/Module.php:58
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/fake-order/Module.php:80 modules/products/Module.php:86
+#: modules/products/Module.php:151 modules/receipts/Module.php:80
+#: modules/shipping/Module.php:85 modules/stock/Module.php:58
 msgid "Save"
 msgstr "Simpan"
 
@@ -343,12 +343,23 @@ msgstr ""
 "Impor produk dari berkas, ekspor, dan buat produk dengan variasi seperti "
 "ukuran dan warna."
 
-#: includes/Edition.php:47 modules/bulk-edit/Module.php:21
+#: includes/Edition.php:47 modules/courier-score/Module.php:27
+#: modules/courier-score/Module.php:56
+msgid "Customer delivery history"
+msgstr "Riwayat pengiriman pelanggan"
+
+#: includes/Edition.php:48 modules/courier-score/Module.php:31
+msgid ""
+"See how many of a customer's earlier parcels Steadfast delivered, on every "
+"order, and put risky orders on hold."
+msgstr "Lihat di setiap pesanan berapa paket sebelumnya milik pelanggan yang dikirim Steadfast, dan tahan pesanan berisiko."
+
+#: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
 msgid "Bulk edit"
 msgstr "Edit massal"
 
-#: includes/Edition.php:48 modules/bulk-edit/Module.php:25
+#: includes/Edition.php:54 modules/bulk-edit/Module.php:25
 msgid ""
 "Change the status of many orders, or the price, stock and visibility of many "
 "products, in one go."
@@ -356,12 +367,12 @@ msgstr ""
 "Ubah status banyak pesanan, atau harga, stok, dan visibilitas banyak produk, "
 "sekaligus."
 
-#: includes/Edition.php:53 modules/stock-history/Module.php:21
+#: includes/Edition.php:59 modules/stock-history/Module.php:21
 #: modules/stock-history/Module.php:35
 msgid "Stock history"
 msgstr "Riwayat stok"
 
-#: includes/Edition.php:54 modules/stock-history/Module.php:25
+#: includes/Edition.php:60 modules/stock-history/Module.php:25
 msgid ""
 "See every stock change: the old and new quantity, when, and who or what "
 "changed it."
@@ -369,11 +380,11 @@ msgstr ""
 "Lihat setiap perubahan stok: jumlah lama dan baru, kapan, serta siapa atau "
 "apa yang mengubahnya."
 
-#: includes/Edition.php:59 modules/receipts-pro/Module.php:21
+#: includes/Edition.php:65 modules/receipts-pro/Module.php:21
 msgid "Thermal receipts and bulk print"
 msgstr "Nota thermal dan cetak massal"
 
-#: includes/Edition.php:60 modules/receipts-pro/Module.php:25
+#: includes/Edition.php:66 modules/receipts-pro/Module.php:25
 msgid ""
 "Print an 80 mm thermal receipt, and print invoices or packing slips for many "
 "orders at once."
@@ -385,17 +396,17 @@ msgstr ""
 msgid "This language is not available."
 msgstr "Bahasa ini tidak tersedia."
 
-#: includes/ModuleManager.php:126
+#: includes/ModuleManager.php:127
 msgid "This module does not exist."
 msgstr "Modul ini tidak ada."
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:142
+#: includes/ModuleManager.php:143
 msgid "Switch on \"%s\" first."
 msgstr "Aktifkan \"%s\" terlebih dahulu."
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:158
+#: includes/ModuleManager.php:159
 msgid "Switch off \"%s\" first, because it needs this module."
 msgstr ""
 "Nonaktifkan \"%s\" terlebih dahulu, karena modul itu memerlukan modul ini."
@@ -490,7 +501,7 @@ msgstr "Pengaturan ini tidak ada."
 msgid "Guest"
 msgstr "Tamu"
 
-#: includes/Support/Presenter.php:65
+#: includes/Support/Presenter.php:73
 msgid "System"
 msgstr "Sistem"
 
@@ -1310,6 +1321,116 @@ msgstr "Catatan pesanan"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "Masukkan nomor ponsel yang valid, misalnya 01712345678."
 
+#: modules/courier-score/Module.php:57
+msgid "Check new orders automatically"
+msgstr "Periksa pesanan baru secara otomatis"
+
+#: modules/courier-score/Module.php:58
+msgid ""
+"When an order comes in, Steadfast is asked how many of the customer's "
+"earlier parcels were delivered, and the answer is noted on the order."
+msgstr "Saat pesanan masuk, Steadfast ditanya berapa paket sebelumnya milik pelanggan yang terkirim, dan jawabannya dicatat pada pesanan."
+
+#: modules/courier-score/Module.php:59
+msgid "Put risky orders on hold"
+msgstr "Tahan pesanan berisiko"
+
+#: modules/courier-score/Module.php:60
+msgid ""
+"A new order whose customer's delivery rate is below the number below is put "
+"on hold, so you can call the customer first."
+msgstr "Pesanan baru yang pelanggannya memiliki tingkat pengiriman di bawah angka di bawah ini ditahan, agar Anda bisa menelepon pelanggan terlebih dahulu."
+
+#: modules/courier-score/Module.php:61
+msgid "Risky below (percent)"
+msgstr "Berisiko di bawah (persen)"
+
+#: modules/courier-score/Module.php:102
+msgid "Delivery success rate"
+msgstr "Tingkat keberhasilan pengiriman"
+
+#: modules/courier-score/Module.php:103
+msgid "No earlier parcels"
+msgstr "Belum ada paket sebelumnya"
+
+#: modules/courier-score/Module.php:108
+msgid "Parcels"
+msgstr "Paket"
+
+#: modules/courier-score/Module.php:114
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "Terkirim"
+
+#: modules/courier-score/Module.php:120
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#: modules/courier-score/Module.php:125
+msgid "Checked"
+msgstr "Diperiksa"
+
+#: modules/courier-score/Module.php:130
+msgid "Delivery history (Steadfast)"
+msgstr "Riwayat pengiriman (Steadfast)"
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "Hanya %s paket Steadfast sebelumnya milik pelanggan ini yang terkirim."
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "About %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "Sekitar %s paket Steadfast sebelumnya milik pelanggan ini yang terkirim."
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history again"
+msgstr "Periksa lagi riwayat pengiriman"
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history"
+msgstr "Periksa riwayat pengiriman"
+
+#: modules/courier-score/Module.php:182
+msgid "Delivery success rate (Steadfast)"
+msgstr "Tingkat keberhasilan pengiriman (Steadfast)"
+
+#: modules/courier-score/Module.php:216
+msgid "Steadfast delivery history: no earlier parcels for this customer."
+msgstr "Riwayat pengiriman Steadfast: pelanggan ini belum punya paket sebelumnya."
+
+#. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
+#: modules/courier-score/Module.php:224
+msgid ""
+"Steadfast delivery history: %s of this customer's earlier parcels were "
+"delivered."
+msgstr "Riwayat pengiriman Steadfast: %s paket sebelumnya milik pelanggan ini terkirim."
+
+#. translators: 1: delivery success rate, 2: the limit set in the settings
+#: modules/courier-score/Module.php:234
+msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
+msgstr "Ditahan: tingkat keberhasilan pengiriman (%1$s) di bawah %2$s."
+
+#: modules/courier-score/Rest.php:36 modules/dashboard/OrdersRest.php:212
+#: modules/fake-order/Rest.php:158 modules/receipts/Receipt.php:33
+#: modules/shipping/Rest.php:320
+msgid "This order does not exist."
+msgstr "Pesanan ini tidak ada."
+
+#: modules/courier-score/Score.php:34 modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr ""
+"Steadfast memerlukan nomor ponsel seperti 01XXXXXXXXX. Perbaiki dulu nomor "
+"telepon pada pesanan."
+
+#: modules/courier-score/Score.php:37
+msgid "Connect Steadfast under Delivery first."
+msgstr "Hubungkan Steadfast dulu di Pengiriman."
+
 #: modules/dashboard/Module.php:25
 msgid ""
 "Today's sales, orders that need you, and order handling from your phone."
@@ -1531,11 +1652,6 @@ msgstr "Status diubah dari StoreCockpit."
 #: modules/dashboard/OrdersRest.php:197
 msgid "Please write a note first."
 msgstr "Tulis catatan terlebih dahulu."
-
-#: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
-msgid "This order does not exist."
-msgstr "Pesanan ini tidak ada."
 
 #. translators: %s: time since, e.g. "3 days"
 #: modules/dashboard/Summary.php:119
@@ -2976,7 +3092,9 @@ msgstr "Kurir"
 #: modules/shipping/Module.php:125
 msgid ""
 "Open an order to send it to a courier, or to save a tracking number by hand."
-msgstr "Buka pesanan untuk mengirimkannya ke kurir, atau untuk menyimpan nomor pelacakan secara manual."
+msgstr ""
+"Buka pesanan untuk mengirimkannya ke kurir, atau untuk menyimpan nomor "
+"pelacakan secara manual."
 
 #: modules/shipping/Module.php:126 modules/shipping/SteadfastCourier.php:26
 msgid "Steadfast Courier"
@@ -2987,7 +3105,10 @@ msgid ""
 "Connect your Steadfast merchant account to book parcels from the order "
 "screen. You find the API key and the secret key in your Steadfast account, "
 "under API settings."
-msgstr "Hubungkan akun merchant Steadfast Anda untuk memesan pengiriman dari layar pesanan. Kunci API dan kunci rahasia ada di akun Steadfast Anda, di pengaturan API."
+msgstr ""
+"Hubungkan akun merchant Steadfast Anda untuk memesan pengiriman dari layar "
+"pesanan. Kunci API dan kunci rahasia ada di akun Steadfast Anda, di "
+"pengaturan API."
 
 #: modules/shipping/Module.php:128
 msgid "API key"
@@ -3046,7 +3167,8 @@ msgstr "Putuskan Steadfast?"
 #: modules/shipping/Module.php:143
 msgid ""
 "The keys are removed from your site. Parcels already sent are not affected."
-msgstr "Kunci dihapus dari situs Anda. Paket yang sudah dikirim tidak terpengaruh."
+msgstr ""
+"Kunci dihapus dari situs Anda. Paket yang sudah dikirim tidak terpengaruh."
 
 #: modules/shipping/Module.php:144
 msgid "Automatic status updates (optional)"
@@ -3056,7 +3178,9 @@ msgstr "Pembaruan status otomatis (opsional)"
 msgid ""
 "In your Steadfast account, set this web address and token as the webhook, "
 "and Steadfast tells your store when a parcel is delivered or cancelled."
-msgstr "Di akun Steadfast Anda, atur alamat web dan token ini sebagai webhook, maka Steadfast akan memberi tahu toko Anda saat paket terkirim atau dibatalkan."
+msgstr ""
+"Di akun Steadfast Anda, atur alamat web dan token ini sebagai webhook, maka "
+"Steadfast akan memberi tahu toko Anda saat paket terkirim atau dibatalkan."
 
 #: modules/shipping/Module.php:146
 msgid "Web address"
@@ -3221,13 +3345,16 @@ msgstr "Tidak dapat menjangkau Steadfast: %s"
 #: modules/shipping/Steadfast.php:173
 msgid ""
 "Steadfast did not accept the keys. Check them in your Steadfast account."
-msgstr "Steadfast tidak menerima kunci tersebut. Periksa di akun Steadfast Anda."
+msgstr ""
+"Steadfast tidak menerima kunci tersebut. Periksa di akun Steadfast Anda."
 
 #: modules/shipping/Steadfast.php:184
 msgid ""
 "Steadfast sent a reply this plugin does not understand. Please try again in "
 "a moment."
-msgstr "Steadfast mengirim balasan yang tidak dipahami plugin ini. Coba lagi sebentar lagi."
+msgstr ""
+"Steadfast mengirim balasan yang tidak dipahami plugin ini. Coba lagi "
+"sebentar lagi."
 
 #: modules/shipping/SteadfastCourier.php:37
 msgid "Cash to collect (leave empty for the usual amount)"
@@ -3236,12 +3363,6 @@ msgstr "Uang tunai yang ditagih (kosongkan untuk jumlah biasa)"
 #: modules/shipping/SteadfastCourier.php:43
 msgid "Note for the delivery person (optional)"
 msgstr "Catatan untuk kurir (opsional)"
-
-#: modules/shipping/SteadfastCourier.php:53
-msgid ""
-"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
-"the order first."
-msgstr "Steadfast memerlukan nomor ponsel seperti 01XXXXXXXXX. Perbaiki dulu nomor telepon pada pesanan."
 
 #: modules/shipping/SteadfastCourier.php:62
 msgid "The order needs the customer name and address before it can be sent."
@@ -3281,17 +3402,9 @@ msgstr "Dalam perjalanan"
 msgid "On hold"
 msgstr "Ditahan"
 
-#: modules/shipping/SteadfastCourier.php:189
-msgid "Delivered"
-msgstr "Terkirim"
-
 #: modules/shipping/SteadfastCourier.php:190
 msgid "Partly delivered"
 msgstr "Terkirim sebagian"
-
-#: modules/shipping/SteadfastCourier.php:191
-msgid "Cancelled"
-msgstr "Dibatalkan"
 
 #: modules/shipping/SteadfastCourier.php:192
 msgid "Delivered, waiting for approval"
@@ -3315,7 +3428,9 @@ msgstr "Status tidak diketahui"
 
 #: modules/shipping/SteadfastCourier.php:213
 msgid "Enter the cash to collect as a number, like 1250 (or 0 for none)."
-msgstr "Masukkan uang tunai yang ditagih sebagai angka, misalnya 1250 (atau 0 jika tidak ada)."
+msgstr ""
+"Masukkan uang tunai yang ditagih sebagai angka, misalnya 1250 (atau 0 jika "
+"tidak ada)."
 
 #: modules/stock-history/Module.php:45
 msgid "No stock changes recorded yet. Changes are recorded from now on."

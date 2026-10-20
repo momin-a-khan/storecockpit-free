@@ -10,6 +10,15 @@ export function OrderRow( { order } ) {
 					{ '#' + order.number + ' · ' + order.customer }
 				</div>
 				<div className="stcp-muted">{ order.date }</div>
+				{ ( order.tags || [] ).length > 0 && (
+					<div className="stcp-tags">
+						{ order.tags.map( ( tag, i ) => (
+							<span key={ i } title={ tag.title }>
+								<Badge tone={ tag.tone }>{ tag.label }</Badge>
+							</span>
+						) ) }
+					</div>
+				) }
 			</div>
 			<div className="stcp-row__end">
 				<strong>{ order.total }</strong>

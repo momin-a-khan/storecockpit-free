@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import {
 	ConfirmSheet,
 	ErrorState,
+	Extension,
 	Icon,
 	Select,
 	Sheet,
@@ -849,6 +850,7 @@ function SteadfastCard() {
 							</strong>
 						</p>
 					) }
+					<Extension name="courier-score/settings" />
 					<details className="stcp-sf-hook">
 						<summary>{ t( 'dlSfHookTitle' ) }</summary>
 						<p className="stcp-muted">{ t( 'dlSfHookHelp' ) }</p>

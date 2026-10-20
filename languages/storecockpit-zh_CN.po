@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
+"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: zh_CN\n"
@@ -169,10 +169,10 @@ msgid "Close"
 msgstr "关闭"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/fake-order/Module.php:80
-#: modules/products/Module.php:86 modules/products/Module.php:151
-#: modules/receipts/Module.php:80 modules/shipping/Module.php:85
-#: modules/stock/Module.php:58
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/fake-order/Module.php:80 modules/products/Module.php:86
+#: modules/products/Module.php:151 modules/receipts/Module.php:80
+#: modules/shipping/Module.php:85 modules/stock/Module.php:58
 msgid "Save"
 msgstr "保存"
 
@@ -331,33 +331,44 @@ msgid ""
 "such as size and colour."
 msgstr "从文件导入商品、导出商品，并创建带有尺码和颜色等变体的商品。"
 
-#: includes/Edition.php:47 modules/bulk-edit/Module.php:21
+#: includes/Edition.php:47 modules/courier-score/Module.php:27
+#: modules/courier-score/Module.php:56
+msgid "Customer delivery history"
+msgstr "客户配送记录"
+
+#: includes/Edition.php:48 modules/courier-score/Module.php:31
+msgid ""
+"See how many of a customer's earlier parcels Steadfast delivered, on every "
+"order, and put risky orders on hold."
+msgstr "在每个订单上查看该客户以前的包裹有多少已由 Steadfast 送达，并把有风险的订单暂缓处理。"
+
+#: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
 msgid "Bulk edit"
 msgstr "批量编辑"
 
-#: includes/Edition.php:48 modules/bulk-edit/Module.php:25
+#: includes/Edition.php:54 modules/bulk-edit/Module.php:25
 msgid ""
 "Change the status of many orders, or the price, stock and visibility of many "
 "products, in one go."
 msgstr "一次性更改多个订单的状态，或多个产品的价格、库存和可见性。"
 
-#: includes/Edition.php:53 modules/stock-history/Module.php:21
+#: includes/Edition.php:59 modules/stock-history/Module.php:21
 #: modules/stock-history/Module.php:35
 msgid "Stock history"
 msgstr "库存历史"
 
-#: includes/Edition.php:54 modules/stock-history/Module.php:25
+#: includes/Edition.php:60 modules/stock-history/Module.php:25
 msgid ""
 "See every stock change: the old and new quantity, when, and who or what "
 "changed it."
 msgstr "查看每次库存变动：原数量和新数量、变动时间，以及由谁或什么更改。"
 
-#: includes/Edition.php:59 modules/receipts-pro/Module.php:21
+#: includes/Edition.php:65 modules/receipts-pro/Module.php:21
 msgid "Thermal receipts and bulk print"
 msgstr "热敏收据和批量打印"
 
-#: includes/Edition.php:60 modules/receipts-pro/Module.php:25
+#: includes/Edition.php:66 modules/receipts-pro/Module.php:25
 msgid ""
 "Print an 80 mm thermal receipt, and print invoices or packing slips for many "
 "orders at once."
@@ -367,17 +378,17 @@ msgstr "打印 80 mm 热敏收据，并一次为多个订单打印发票或装�
 msgid "This language is not available."
 msgstr "此语言不可用。"
 
-#: includes/ModuleManager.php:126
+#: includes/ModuleManager.php:127
 msgid "This module does not exist."
 msgstr "此模块不存在。"
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:142
+#: includes/ModuleManager.php:143
 msgid "Switch on \"%s\" first."
 msgstr "请先开启“%s”。"
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:158
+#: includes/ModuleManager.php:159
 msgid "Switch off \"%s\" first, because it needs this module."
 msgstr "请先关闭“%s”，因为它依赖此模块。"
 
@@ -466,7 +477,7 @@ msgstr "这些设置不存在。"
 msgid "Guest"
 msgstr "访客"
 
-#: includes/Support/Presenter.php:65
+#: includes/Support/Presenter.php:73
 msgid "System"
 msgstr "系统"
 
@@ -1266,6 +1277,114 @@ msgstr "订单备注"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "请输入有效的手机号码，例如 01712345678。"
 
+#: modules/courier-score/Module.php:57
+msgid "Check new orders automatically"
+msgstr "自动检查新订单"
+
+#: modules/courier-score/Module.php:58
+msgid ""
+"When an order comes in, Steadfast is asked how many of the customer's "
+"earlier parcels were delivered, and the answer is noted on the order."
+msgstr "订单进来时，会向 Steadfast 询问该客户以前的包裹有多少已送达，并把结果记在订单上。"
+
+#: modules/courier-score/Module.php:59
+msgid "Put risky orders on hold"
+msgstr "把有风险的订单暂缓处理"
+
+#: modules/courier-score/Module.php:60
+msgid ""
+"A new order whose customer's delivery rate is below the number below is put "
+"on hold, so you can call the customer first."
+msgstr "客户的送达率低于下面数字的新订单会被暂缓处理，方便您先给客户打电话。"
+
+#: modules/courier-score/Module.php:61
+msgid "Risky below (percent)"
+msgstr "低于多少算有风险（百分比）"
+
+#: modules/courier-score/Module.php:102
+msgid "Delivery success rate"
+msgstr "送达成功率"
+
+#: modules/courier-score/Module.php:103
+msgid "No earlier parcels"
+msgstr "没有以前的包裹"
+
+#: modules/courier-score/Module.php:108
+msgid "Parcels"
+msgstr "包裹"
+
+#: modules/courier-score/Module.php:114
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "已送达"
+
+#: modules/courier-score/Module.php:120
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "已取消"
+
+#: modules/courier-score/Module.php:125
+msgid "Checked"
+msgstr "检查时间"
+
+#: modules/courier-score/Module.php:130
+msgid "Delivery history (Steadfast)"
+msgstr "配送记录（Steadfast）"
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "该客户以前的 Steadfast 包裹只有 %s 已送达。"
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "About %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "该客户以前的 Steadfast 包裹约有 %s 已送达。"
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history again"
+msgstr "重新检查配送记录"
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history"
+msgstr "检查配送记录"
+
+#: modules/courier-score/Module.php:182
+msgid "Delivery success rate (Steadfast)"
+msgstr "送达成功率（Steadfast）"
+
+#: modules/courier-score/Module.php:216
+msgid "Steadfast delivery history: no earlier parcels for this customer."
+msgstr "Steadfast 配送记录：该客户没有以前的包裹。"
+
+#. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
+#: modules/courier-score/Module.php:224
+msgid ""
+"Steadfast delivery history: %s of this customer's earlier parcels were "
+"delivered."
+msgstr "Steadfast 配送记录：该客户以前的包裹有 %s 已送达。"
+
+#. translators: 1: delivery success rate, 2: the limit set in the settings
+#: modules/courier-score/Module.php:234
+msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
+msgstr "已暂缓处理：送达成功率（%1$s）低于 %2$s。"
+
+#: modules/courier-score/Rest.php:36 modules/dashboard/OrdersRest.php:212
+#: modules/fake-order/Rest.php:158 modules/receipts/Receipt.php:33
+#: modules/shipping/Rest.php:320
+msgid "This order does not exist."
+msgstr "此订单不存在。"
+
+#: modules/courier-score/Score.php:34 modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr "Steadfast 需要 01XXXXXXXXX 这样的手机号。请先修正订单上的电话号码。"
+
+#: modules/courier-score/Score.php:37
+msgid "Connect Steadfast under Delivery first."
+msgstr "请先在“配送”中连接 Steadfast。"
+
 #: modules/dashboard/Module.php:25
 msgid ""
 "Today's sales, orders that need you, and order handling from your phone."
@@ -1485,11 +1604,6 @@ msgstr "状态已通过 StoreCockpit 更改。"
 #: modules/dashboard/OrdersRest.php:197
 msgid "Please write a note first."
 msgstr "请先填写备注。"
-
-#: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
-msgid "This order does not exist."
-msgstr "此订单不存在。"
 
 #. translators: %s: time since, e.g. "3 days"
 #: modules/dashboard/Summary.php:119
@@ -2882,7 +2996,9 @@ msgid ""
 "Connect your Steadfast merchant account to book parcels from the order "
 "screen. You find the API key and the secret key in your Steadfast account, "
 "under API settings."
-msgstr "连接您的 Steadfast 商家账户，即可在订单页面预约包裹。API 密钥和私密密钥在您的 Steadfast 账户的 API 设置中。"
+msgstr ""
+"连接您的 Steadfast 商家账户，即可在订单页面预约包裹。API 密钥和私密密钥在您"
+"的 Steadfast 账户的 API 设置中。"
 
 #: modules/shipping/Module.php:128
 msgid "API key"
@@ -2951,7 +3067,9 @@ msgstr "自动状态更新（可选）"
 msgid ""
 "In your Steadfast account, set this web address and token as the webhook, "
 "and Steadfast tells your store when a parcel is delivered or cancelled."
-msgstr "在您的 Steadfast 账户中，把此网址和令牌设为 Webhook，包裹签收或取消时 Steadfast 会通知您的商店。"
+msgstr ""
+"在您的 Steadfast 账户中，把此网址和令牌设为 Webhook，包裹签收或取消时 "
+"Steadfast 会通知您的商店。"
 
 #: modules/shipping/Module.php:146
 msgid "Web address"
@@ -3129,12 +3247,6 @@ msgstr "代收款（留空则按通常金额）"
 msgid "Note for the delivery person (optional)"
 msgstr "给派送员的备注（可选）"
 
-#: modules/shipping/SteadfastCourier.php:53
-msgid ""
-"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
-"the order first."
-msgstr "Steadfast 需要 01XXXXXXXXX 这样的手机号。请先修正订单上的电话号码。"
-
 #: modules/shipping/SteadfastCourier.php:62
 msgid "The order needs the customer name and address before it can be sent."
 msgstr "订单发送前需要有客户姓名和地址。"
@@ -3173,17 +3285,9 @@ msgstr "运送中"
 msgid "On hold"
 msgstr "暂停"
 
-#: modules/shipping/SteadfastCourier.php:189
-msgid "Delivered"
-msgstr "已送达"
-
 #: modules/shipping/SteadfastCourier.php:190
 msgid "Partly delivered"
 msgstr "部分送达"
-
-#: modules/shipping/SteadfastCourier.php:191
-msgid "Cancelled"
-msgstr "已取消"
 
 #: modules/shipping/SteadfastCourier.php:192
 msgid "Delivered, waiting for approval"

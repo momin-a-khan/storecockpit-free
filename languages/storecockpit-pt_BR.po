@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
+"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: pt_BR\n"
@@ -179,10 +179,10 @@ msgid "Close"
 msgstr "Fechar"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/fake-order/Module.php:80
-#: modules/products/Module.php:86 modules/products/Module.php:151
-#: modules/receipts/Module.php:80 modules/shipping/Module.php:85
-#: modules/stock/Module.php:58
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/fake-order/Module.php:80 modules/products/Module.php:86
+#: modules/products/Module.php:151 modules/receipts/Module.php:80
+#: modules/shipping/Module.php:85 modules/stock/Module.php:58
 msgid "Save"
 msgstr "Salvar"
 
@@ -345,12 +345,23 @@ msgstr ""
 "Importe produtos de um arquivo, exporte-os e crie produtos com variações, "
 "como tamanho e cor."
 
-#: includes/Edition.php:47 modules/bulk-edit/Module.php:21
+#: includes/Edition.php:47 modules/courier-score/Module.php:27
+#: modules/courier-score/Module.php:56
+msgid "Customer delivery history"
+msgstr "Histórico de entregas do cliente"
+
+#: includes/Edition.php:48 modules/courier-score/Module.php:31
+msgid ""
+"See how many of a customer's earlier parcels Steadfast delivered, on every "
+"order, and put risky orders on hold."
+msgstr "Veja em cada pedido quantas encomendas anteriores do cliente a Steadfast entregou e coloque pedidos de risco em espera."
+
+#: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
 msgid "Bulk edit"
 msgstr "Edição em massa"
 
-#: includes/Edition.php:48 modules/bulk-edit/Module.php:25
+#: includes/Edition.php:54 modules/bulk-edit/Module.php:25
 msgid ""
 "Change the status of many orders, or the price, stock and visibility of many "
 "products, in one go."
@@ -358,12 +369,12 @@ msgstr ""
 "Altere de uma só vez o status de vários pedidos, ou o preço, o estoque e a "
 "visibilidade de vários produtos."
 
-#: includes/Edition.php:53 modules/stock-history/Module.php:21
+#: includes/Edition.php:59 modules/stock-history/Module.php:21
 #: modules/stock-history/Module.php:35
 msgid "Stock history"
 msgstr "Histórico de estoque"
 
-#: includes/Edition.php:54 modules/stock-history/Module.php:25
+#: includes/Edition.php:60 modules/stock-history/Module.php:25
 msgid ""
 "See every stock change: the old and new quantity, when, and who or what "
 "changed it."
@@ -371,11 +382,11 @@ msgstr ""
 "Veja cada alteração de estoque: a quantidade antiga e a nova, quando e quem "
 "ou o que a alterou."
 
-#: includes/Edition.php:59 modules/receipts-pro/Module.php:21
+#: includes/Edition.php:65 modules/receipts-pro/Module.php:21
 msgid "Thermal receipts and bulk print"
 msgstr "Recibos térmicos e impressão em massa"
 
-#: includes/Edition.php:60 modules/receipts-pro/Module.php:25
+#: includes/Edition.php:66 modules/receipts-pro/Module.php:25
 msgid ""
 "Print an 80 mm thermal receipt, and print invoices or packing slips for many "
 "orders at once."
@@ -387,17 +398,17 @@ msgstr ""
 msgid "This language is not available."
 msgstr "Este idioma não está disponível."
 
-#: includes/ModuleManager.php:126
+#: includes/ModuleManager.php:127
 msgid "This module does not exist."
 msgstr "Este módulo não existe."
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:142
+#: includes/ModuleManager.php:143
 msgid "Switch on \"%s\" first."
 msgstr "Ative \"%s\" primeiro."
 
 #. translators: %s: module name
-#: includes/ModuleManager.php:158
+#: includes/ModuleManager.php:159
 msgid "Switch off \"%s\" first, because it needs this module."
 msgstr "Desative \"%s\" primeiro, porque ele precisa deste módulo."
 
@@ -491,7 +502,7 @@ msgstr "Estas configurações não existem."
 msgid "Guest"
 msgstr "Visitante"
 
-#: includes/Support/Presenter.php:65
+#: includes/Support/Presenter.php:73
 msgid "System"
 msgstr "Sistema"
 
@@ -1307,6 +1318,116 @@ msgstr "Observações do pedido"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "Digite um número de celular válido, como 01712345678."
 
+#: modules/courier-score/Module.php:57
+msgid "Check new orders automatically"
+msgstr "Verificar novos pedidos automaticamente"
+
+#: modules/courier-score/Module.php:58
+msgid ""
+"When an order comes in, Steadfast is asked how many of the customer's "
+"earlier parcels were delivered, and the answer is noted on the order."
+msgstr "Quando entra um pedido, a Steadfast é consultada sobre quantas encomendas anteriores do cliente foram entregues, e a resposta fica anotada no pedido."
+
+#: modules/courier-score/Module.php:59
+msgid "Put risky orders on hold"
+msgstr "Colocar pedidos de risco em espera"
+
+#: modules/courier-score/Module.php:60
+msgid ""
+"A new order whose customer's delivery rate is below the number below is put "
+"on hold, so you can call the customer first."
+msgstr "Um novo pedido cujo cliente tem taxa de entrega abaixo do número abaixo fica em espera, para você ligar antes para o cliente."
+
+#: modules/courier-score/Module.php:61
+msgid "Risky below (percent)"
+msgstr "Risco abaixo de (porcentagem)"
+
+#: modules/courier-score/Module.php:102
+msgid "Delivery success rate"
+msgstr "Taxa de entregas bem-sucedidas"
+
+#: modules/courier-score/Module.php:103
+msgid "No earlier parcels"
+msgstr "Sem encomendas anteriores"
+
+#: modules/courier-score/Module.php:108
+msgid "Parcels"
+msgstr "Encomendas"
+
+#: modules/courier-score/Module.php:114
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "Entregue"
+
+#: modules/courier-score/Module.php:120
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#: modules/courier-score/Module.php:125
+msgid "Checked"
+msgstr "Verificado"
+
+#: modules/courier-score/Module.php:130
+msgid "Delivery history (Steadfast)"
+msgstr "Histórico de entregas (Steadfast)"
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "Apenas %s das encomendas anteriores deste cliente na Steadfast foram entregues."
+
+#. translators: %s: percent, e.g. 35%
+#: modules/courier-score/Module.php:138
+msgid "About %s of this customer's earlier Steadfast parcels were delivered."
+msgstr "Cerca de %s das encomendas anteriores deste cliente na Steadfast foram entregues."
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history again"
+msgstr "Verificar o histórico de entregas de novo"
+
+#: modules/courier-score/Module.php:148
+msgid "Check delivery history"
+msgstr "Verificar o histórico de entregas"
+
+#: modules/courier-score/Module.php:182
+msgid "Delivery success rate (Steadfast)"
+msgstr "Taxa de entregas bem-sucedidas (Steadfast)"
+
+#: modules/courier-score/Module.php:216
+msgid "Steadfast delivery history: no earlier parcels for this customer."
+msgstr "Histórico de entregas da Steadfast: este cliente não tem encomendas anteriores."
+
+#. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
+#: modules/courier-score/Module.php:224
+msgid ""
+"Steadfast delivery history: %s of this customer's earlier parcels were "
+"delivered."
+msgstr "Histórico de entregas da Steadfast: %s das encomendas anteriores deste cliente foram entregues."
+
+#. translators: 1: delivery success rate, 2: the limit set in the settings
+#: modules/courier-score/Module.php:234
+msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
+msgstr "Colocado em espera: a taxa de entregas bem-sucedidas (%1$s) está abaixo de %2$s."
+
+#: modules/courier-score/Rest.php:36 modules/dashboard/OrdersRest.php:212
+#: modules/fake-order/Rest.php:158 modules/receipts/Receipt.php:33
+#: modules/shipping/Rest.php:320
+msgid "This order does not exist."
+msgstr "Este pedido não existe."
+
+#: modules/courier-score/Score.php:34 modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr ""
+"A Steadfast precisa de um celular como 01XXXXXXXXX. Corrija antes o telefone "
+"do pedido."
+
+#: modules/courier-score/Score.php:37
+msgid "Connect Steadfast under Delivery first."
+msgstr "Conecte primeiro a Steadfast em Entrega."
+
 #: modules/dashboard/Module.php:25
 msgid ""
 "Today's sales, orders that need you, and order handling from your phone."
@@ -1528,11 +1649,6 @@ msgstr "Status alterado pelo StoreCockpit."
 #: modules/dashboard/OrdersRest.php:197
 msgid "Please write a note first."
 msgstr "Escreva uma nota primeiro."
-
-#: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
-msgid "This order does not exist."
-msgstr "Este pedido não existe."
 
 #. translators: %s: time since, e.g. "3 days"
 #: modules/dashboard/Summary.php:119
@@ -2974,7 +3090,9 @@ msgstr "Transportadoras"
 #: modules/shipping/Module.php:125
 msgid ""
 "Open an order to send it to a courier, or to save a tracking number by hand."
-msgstr "Abra um pedido para enviá-lo a uma transportadora ou para salvar um código de rastreio manualmente."
+msgstr ""
+"Abra um pedido para enviá-lo a uma transportadora ou para salvar um código "
+"de rastreio manualmente."
 
 #: modules/shipping/Module.php:126 modules/shipping/SteadfastCourier.php:26
 msgid "Steadfast Courier"
@@ -2985,7 +3103,10 @@ msgid ""
 "Connect your Steadfast merchant account to book parcels from the order "
 "screen. You find the API key and the secret key in your Steadfast account, "
 "under API settings."
-msgstr "Conecte sua conta de lojista da Steadfast para reservar encomendas na tela do pedido. A chave de API e a chave secreta estão na sua conta Steadfast, nas configurações de API."
+msgstr ""
+"Conecte sua conta de lojista da Steadfast para reservar encomendas na tela "
+"do pedido. A chave de API e a chave secreta estão na sua conta Steadfast, "
+"nas configurações de API."
 
 #: modules/shipping/Module.php:128
 msgid "API key"
@@ -3044,7 +3165,9 @@ msgstr "Desconectar a Steadfast?"
 #: modules/shipping/Module.php:143
 msgid ""
 "The keys are removed from your site. Parcels already sent are not affected."
-msgstr "As chaves são removidas do seu site. As encomendas já enviadas não são afetadas."
+msgstr ""
+"As chaves são removidas do seu site. As encomendas já enviadas não são "
+"afetadas."
 
 #: modules/shipping/Module.php:144
 msgid "Automatic status updates (optional)"
@@ -3054,7 +3177,10 @@ msgstr "Atualizações automáticas de status (opcional)"
 msgid ""
 "In your Steadfast account, set this web address and token as the webhook, "
 "and Steadfast tells your store when a parcel is delivered or cancelled."
-msgstr "Na sua conta Steadfast, defina este endereço web e este token como webhook, e a Steadfast avisará sua loja quando uma encomenda for entregue ou cancelada."
+msgstr ""
+"Na sua conta Steadfast, defina este endereço web e este token como webhook, "
+"e a Steadfast avisará sua loja quando uma encomenda for entregue ou "
+"cancelada."
 
 #: modules/shipping/Module.php:146
 msgid "Web address"
@@ -3222,7 +3348,9 @@ msgstr "A Steadfast não aceitou as chaves. Confira-as na sua conta Steadfast."
 msgid ""
 "Steadfast sent a reply this plugin does not understand. Please try again in "
 "a moment."
-msgstr "A Steadfast enviou uma resposta que este plugin não entende. Tente de novo em instantes."
+msgstr ""
+"A Steadfast enviou uma resposta que este plugin não entende. Tente de novo "
+"em instantes."
 
 #: modules/shipping/SteadfastCourier.php:37
 msgid "Cash to collect (leave empty for the usual amount)"
@@ -3232,15 +3360,10 @@ msgstr "Valor a cobrar (deixe vazio para o valor habitual)"
 msgid "Note for the delivery person (optional)"
 msgstr "Observação para o entregador (opcional)"
 
-#: modules/shipping/SteadfastCourier.php:53
-msgid ""
-"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
-"the order first."
-msgstr "A Steadfast precisa de um celular como 01XXXXXXXXX. Corrija antes o telefone do pedido."
-
 #: modules/shipping/SteadfastCourier.php:62
 msgid "The order needs the customer name and address before it can be sent."
-msgstr "O pedido precisa do nome e do endereço do cliente antes de ser enviado."
+msgstr ""
+"O pedido precisa do nome e do endereço do cliente antes de ser enviado."
 
 #. translators: %s: Steadfast's own message
 #: modules/shipping/SteadfastCourier.php:102
@@ -3276,17 +3399,9 @@ msgstr "A caminho"
 msgid "On hold"
 msgstr "Em espera"
 
-#: modules/shipping/SteadfastCourier.php:189
-msgid "Delivered"
-msgstr "Entregue"
-
 #: modules/shipping/SteadfastCourier.php:190
 msgid "Partly delivered"
 msgstr "Entregue em parte"
-
-#: modules/shipping/SteadfastCourier.php:191
-msgid "Cancelled"
-msgstr "Cancelado"
 
 #: modules/shipping/SteadfastCourier.php:192
 msgid "Delivered, waiting for approval"
@@ -3310,7 +3425,8 @@ msgstr "Status desconhecido"
 
 #: modules/shipping/SteadfastCourier.php:213
 msgid "Enter the cash to collect as a number, like 1250 (or 0 for none)."
-msgstr "Informe o valor a cobrar como número, por exemplo 1250 (ou 0 para nenhum)."
+msgstr ""
+"Informe o valor a cobrar como número, por exemplo 1250 (ou 0 para nenhum)."
 
 #: modules/stock-history/Module.php:45
 msgid "No stock changes recorded yet. Changes are recorded from now on."

@@ -34,6 +34,7 @@ final class ModuleManager {
 			\StoreCockpit\Modules\Stock\Module::class,
 			\StoreCockpit\Modules\Receipts\Module::class,
 			\StoreCockpit\Modules\Shipping\Module::class,
+			\StoreCockpit\Modules\CourierScore\Module::class,
 			\StoreCockpit\Modules\FakeOrder\Module::class,
 			\StoreCockpit\Modules\Checkout\Module::class,
 			\StoreCockpit\Modules\BulkEdit\Module::class,

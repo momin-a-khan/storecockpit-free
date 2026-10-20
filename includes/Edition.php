@@ -43,6 +43,12 @@ final class Edition {
 				'icon'        => 'upload',
 			),
 			array(
+				'id'          => 'courier-score',
+				'title'       => __( 'Customer delivery history', 'storecockpit' ),
+				'description' => __( 'See how many of a customer\'s earlier parcels Steadfast delivered, on every order, and put risky orders on hold.', 'storecockpit' ),
+				'icon'        => 'gauge',
+			),
+			array(
 				'id'          => 'bulk-edit',
 				'title'       => __( 'Bulk edit', 'storecockpit' ),
 				'description' => __( 'Change the status of many orders, or the price, stock and visibility of many products, in one go.', 'storecockpit' ),

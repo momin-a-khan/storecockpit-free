@@ -4670,3 +4670,17 @@ html.stcp-switching .stcp-main {
 		text-overflow: ellipsis;
 	}
 }
+
+/* Order rows: small tags (for example the delivery success rate); and the extra settings inside the Steadfast card. */
+.stcp-row__main .stcp-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 4px;
+}
+
+.stcp-cs {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--stcp-border);
+}
