@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:30:59+00:00\n"
+"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: hi_IN\n"
@@ -497,7 +497,7 @@ msgid "Date"
 msgstr "तारीख"
 
 #: modules/analytics/Export.php:99 modules/dashboard/Module.php:95
-#: modules/shipping/Module.php:47 modules/shipping/Module.php:191
+#: modules/shipping/Module.php:47 modules/shipping/Module.php:226
 msgid "Status"
 msgstr "स्टेटस"
 
@@ -1503,7 +1503,7 @@ msgid "Please write a note first."
 msgstr "कृपया पहले नोट लिखें।"
 
 #: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:276
+#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
 msgid "This order does not exist."
 msgstr "यह ऑर्डर मौजूद नहीं है।"
 
@@ -2909,64 +2909,149 @@ msgstr "कूरियर"
 
 #: modules/shipping/Module.php:125
 msgid ""
-"Open an order to send it to a courier. Add-on plugins can offer automatic "
-"booking with courier services."
-msgstr ""
-"किसी ऑर्डर को कूरियर को भेजने के लिए उसे खोलें। ऐड-ऑन प्लगइन कूरियर सेवाओं के साथ ऑटोमैटिक "
-"बुकिंग दे सकते हैं।"
+"Open an order to send it to a courier, or to save a tracking number by hand."
+msgstr "ऑर्डर खोलकर उसे कूरियर को भेजें, या ट्रैकिंग नंबर हाथ से सहेजें।"
 
-#: modules/shipping/Module.php:180 modules/shipping/Module.php:196
+#: modules/shipping/Module.php:126 modules/shipping/SteadfastCourier.php:26
+msgid "Steadfast Courier"
+msgstr "स्टेडफ़ास्ट कूरियर"
+
+#: modules/shipping/Module.php:127
+msgid ""
+"Connect your Steadfast merchant account to book parcels from the order "
+"screen. You find the API key and the secret key in your Steadfast account, "
+"under API settings."
+msgstr "ऑर्डर स्क्रीन से पार्सल बुक करने के लिए अपना स्टेडफ़ास्ट मर्चेंट खाता जोड़ें। API कुंजी और सीक्रेट कुंजी आपके स्टेडफ़ास्ट खाते की API सेटिंग्स में मिलेंगी।"
+
+#: modules/shipping/Module.php:128
+msgid "API key"
+msgstr "API कुंजी"
+
+#: modules/shipping/Module.php:129
+msgid "Secret key"
+msgstr "सीक्रेट कुंजी"
+
+#: modules/shipping/Module.php:130
+msgid "The keys stay on your site and are never shown again."
+msgstr "कुंजियाँ आपकी साइट पर ही रहती हैं और दोबारा कभी नहीं दिखाई जातीं।"
+
+#: modules/shipping/Module.php:131
+msgid "Save and test"
+msgstr "सहेजें और जाँचें"
+
+#: modules/shipping/Module.php:132
+msgid "Connected"
+msgstr "जुड़ा हुआ"
+
+#: modules/shipping/Module.php:133
+msgid "Not connected"
+msgstr "जुड़ा नहीं है"
+
+#. translators: %s: last four characters of the API key
+#: modules/shipping/Module.php:135
+msgid "API key ending in %s"
+msgstr "API कुंजी, अंत में %s"
+
+#: modules/shipping/Module.php:136
+msgid "Check balance"
+msgstr "बैलेंस देखें"
+
+#. translators: %s: the account balance with its currency
+#: modules/shipping/Module.php:138
+msgid "Balance: %s"
+msgstr "बैलेंस: %s"
+
+#: modules/shipping/Module.php:139
+msgid "Steadfast is connected"
+msgstr "स्टेडफ़ास्ट जुड़ गया है"
+
+#: modules/shipping/Module.php:140
+msgid "Steadfast disconnected"
+msgstr "स्टेडफ़ास्ट हटा दिया गया"
+
+#: modules/shipping/Module.php:141
+msgid "Disconnect"
+msgstr "हटाएँ"
+
+#: modules/shipping/Module.php:142
+msgid "Disconnect Steadfast?"
+msgstr "स्टेडफ़ास्ट हटाएँ?"
+
+#: modules/shipping/Module.php:143
+msgid ""
+"The keys are removed from your site. Parcels already sent are not affected."
+msgstr "कुंजियाँ आपकी साइट से हटा दी जाएँगी। पहले भेजे गए पार्सल पर कोई असर नहीं पड़ेगा।"
+
+#: modules/shipping/Module.php:144
+msgid "Automatic status updates (optional)"
+msgstr "स्वचालित स्थिति अपडेट (वैकल्पिक)"
+
+#: modules/shipping/Module.php:145
+msgid ""
+"In your Steadfast account, set this web address and token as the webhook, "
+"and Steadfast tells your store when a parcel is delivered or cancelled."
+msgstr "अपने स्टेडफ़ास्ट खाते में यह वेब पता और टोकन वेबहुक के रूप में डालें, तब पार्सल डिलीवर या रद्द होने पर स्टेडफ़ास्ट आपके स्टोर को बता देगा।"
+
+#: modules/shipping/Module.php:146
+msgid "Web address"
+msgstr "वेब पता"
+
+#: modules/shipping/Module.php:147
+msgid "Token"
+msgstr "टोकन"
+
+#: modules/shipping/Module.php:215 modules/shipping/Module.php:231
 msgid "Courier"
 msgstr "कूरियर"
 
-#: modules/shipping/Module.php:184
+#: modules/shipping/Module.php:219
 msgid "Tracking"
 msgstr "ट्रैकिंग"
 
-#: modules/shipping/Module.php:203
+#: modules/shipping/Module.php:238
 msgid "Check courier status"
 msgstr "कूरियर स्टेटस जाँचें"
 
-#: modules/shipping/Module.php:213
+#: modules/shipping/Module.php:248
 msgid "Cancel at courier"
 msgstr "कूरियर पर रद्द करें"
 
-#: modules/shipping/Module.php:213
+#: modules/shipping/Module.php:248
 msgid "Remove courier details"
 msgstr "कूरियर की जानकारी हटाएँ"
 
-#: modules/shipping/Module.php:220
+#: modules/shipping/Module.php:255
 msgid "Cancel this parcel?"
 msgstr "यह पार्सल रद्द करें?"
 
-#: modules/shipping/Module.php:221
+#: modules/shipping/Module.php:256
 msgid "The courier will be told to stop this delivery."
 msgstr "कूरियर को यह डिलीवरी रोकने के लिए कहा जाएगा।"
 
-#: modules/shipping/Module.php:222
+#: modules/shipping/Module.php:257
 msgid "Cancel parcel"
 msgstr "पार्सल रद्द करें"
 
-#: modules/shipping/Module.php:234
+#: modules/shipping/Module.php:269
 msgid "Add courier tracking"
 msgstr "कूरियर ट्रैकिंग जोड़ें"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:234
+#: modules/shipping/Module.php:269
 msgid "Send to %s"
 msgstr "%s को भेजें"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:245
+#: modules/shipping/Module.php:280
 msgid "Send to %s?"
 msgstr "%s को भेजें?"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:246
+#: modules/shipping/Module.php:281
 msgid "The parcel is booked with the courier now. This may cost money."
 msgstr "पार्सल अभी कूरियर के साथ बुक हो जाएगा। इसमें पैसे लग सकते हैं।"
 
-#: modules/shipping/Module.php:247
+#: modules/shipping/Module.php:282
 msgid "Send"
 msgstr "भेजें"
 
@@ -2974,7 +3059,7 @@ msgstr "भेजें"
 msgid "Delivery charge"
 msgstr "डिलीवरी चार्ज"
 
-#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:175
+#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:219
 msgid "Choose a country you ship to."
 msgstr "कोई ऐसा देश चुनें जहाँ आप डिलीवरी करते हैं।"
 
@@ -3017,6 +3102,14 @@ msgstr "%s एक से ज़्यादा एरिया में है�
 msgid "Free delivery"
 msgstr "फ़्री डिलीवरी"
 
+#: modules/shipping/Rest.php:405
+msgid "Steadfast is not connected yet."
+msgstr "स्टेडफ़ास्ट अभी जुड़ा नहीं है।"
+
+#: modules/shipping/Rest.php:430
+msgid "Not allowed."
+msgstr "अनुमति नहीं है।"
+
 #: modules/shipping/ShippingZones.php:90 modules/shipping/ShippingZones.php:114
 #: modules/shipping/ShippingZones.php:182
 msgid "Everywhere"
@@ -3046,6 +3139,114 @@ msgstr "ज़ोन की सूची बदल गई है। पेज �
 #: modules/shipping/ShippingZones.php:476
 msgid "The zone for everywhere else cannot be deleted."
 msgstr "बाकी सभी जगहों वाला ज़ोन हटाया नहीं जा सकता।"
+
+#: modules/shipping/Steadfast.php:137
+msgid "Enter both the API key and the secret key."
+msgstr "API कुंजी और सीक्रेट कुंजी दोनों भरें।"
+
+#. translators: %s: the technical reason, e.g. "cURL error 28: Operation timed out"
+#: modules/shipping/Steadfast.php:162
+msgid "Could not reach Steadfast: %s"
+msgstr "स्टेडफ़ास्ट तक नहीं पहुँचा जा सका: %s"
+
+#: modules/shipping/Steadfast.php:173
+msgid ""
+"Steadfast did not accept the keys. Check them in your Steadfast account."
+msgstr "स्टेडफ़ास्ट ने कुंजियाँ स्वीकार नहीं कीं। उन्हें अपने स्टेडफ़ास्ट खाते में जाँचें।"
+
+#: modules/shipping/Steadfast.php:184
+msgid ""
+"Steadfast sent a reply this plugin does not understand. Please try again in "
+"a moment."
+msgstr "स्टेडफ़ास्ट ने ऐसा उत्तर भेजा जिसे यह प्लगइन समझ नहीं पा रहा। थोड़ी देर बाद फिर कोशिश करें।"
+
+#: modules/shipping/SteadfastCourier.php:37
+msgid "Cash to collect (leave empty for the usual amount)"
+msgstr "वसूली जाने वाली नकद राशि (सामान्य राशि के लिए खाली छोड़ें)"
+
+#: modules/shipping/SteadfastCourier.php:43
+msgid "Note for the delivery person (optional)"
+msgstr "डिलीवरी करने वाले के लिए नोट (वैकल्पिक)"
+
+#: modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr "स्टेडफ़ास्ट को 01XXXXXXXXX जैसा मोबाइल नंबर चाहिए। पहले ऑर्डर का फ़ोन नंबर ठीक करें।"
+
+#: modules/shipping/SteadfastCourier.php:62
+msgid "The order needs the customer name and address before it can be sent."
+msgstr "भेजने से पहले ऑर्डर में ग्राहक का नाम और पता होना चाहिए।"
+
+#. translators: %s: Steadfast's own message
+#: modules/shipping/SteadfastCourier.php:102
+#: modules/shipping/SteadfastCourier.php:265
+#: modules/shipping/SteadfastCourier.php:271
+msgid "Steadfast did not take the parcel: %s"
+msgstr "स्टेडफ़ास्ट ने पार्सल नहीं लिया: %s"
+
+#. translators: %s: Steadfast's own message
+#: modules/shipping/SteadfastCourier.php:103
+#: modules/shipping/SteadfastCourier.php:274
+msgid "Steadfast did not take the parcel and gave no reason."
+msgstr "स्टेडफ़ास्ट ने पार्सल नहीं लिया और कोई कारण भी नहीं बताया।"
+
+#: modules/shipping/SteadfastCourier.php:130
+msgid "This booking has no Steadfast consignment number."
+msgstr "इस बुकिंग में स्टेडफ़ास्ट का कंसाइनमेंट नंबर नहीं है।"
+
+#. translators: %s: the delivery status, e.g. "Delivered"
+#: modules/shipping/SteadfastCourier.php:175
+msgid "Steadfast: %s"
+msgstr "स्टेडफ़ास्ट: %s"
+
+#: modules/shipping/SteadfastCourier.php:186
+msgid "Waiting to be reviewed"
+msgstr "समीक्षा की प्रतीक्षा में"
+
+#: modules/shipping/SteadfastCourier.php:187
+msgid "On its way"
+msgstr "रास्ते में"
+
+#: modules/shipping/SteadfastCourier.php:188
+msgid "On hold"
+msgstr "रोका हुआ"
+
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "डिलीवर हो गया"
+
+#: modules/shipping/SteadfastCourier.php:190
+msgid "Partly delivered"
+msgstr "आंशिक रूप से डिलीवर"
+
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "रद्द"
+
+#: modules/shipping/SteadfastCourier.php:192
+msgid "Delivered, waiting for approval"
+msgstr "डिलीवर हुआ, मंज़ूरी की प्रतीक्षा में"
+
+#: modules/shipping/SteadfastCourier.php:193
+msgid "Partly delivered, waiting for approval"
+msgstr "आंशिक रूप से डिलीवर, मंज़ूरी की प्रतीक्षा में"
+
+#: modules/shipping/SteadfastCourier.php:194
+msgid "Cancelled, waiting for approval"
+msgstr "रद्द, मंज़ूरी की प्रतीक्षा में"
+
+#: modules/shipping/SteadfastCourier.php:195
+msgid "Status unknown, waiting for approval"
+msgstr "स्थिति अज्ञात, मंज़ूरी की प्रतीक्षा में"
+
+#: modules/shipping/SteadfastCourier.php:196
+msgid "Status unknown"
+msgstr "स्थिति अज्ञात"
+
+#: modules/shipping/SteadfastCourier.php:213
+msgid "Enter the cash to collect as a number, like 1250 (or 0 for none)."
+msgstr "वसूली जाने वाली नकद राशि संख्या में लिखें, जैसे 1250 (या न लेने पर 0)।"
 
 #: modules/stock-history/Module.php:45
 msgid "No stock changes recorded yet. Changes are recorded from now on."
@@ -3117,6 +3318,13 @@ msgid ""
 "deactivate one of them."
 msgstr ""
 "StoreCockpit दो बार इंस्टॉल है और दोनों प्रतियाँ चालू हैं। कृपया एक को निष्क्रिय करें।"
+
+#~ msgid ""
+#~ "Open an order to send it to a courier. Add-on plugins can offer automatic "
+#~ "booking with courier services."
+#~ msgstr ""
+#~ "किसी ऑर्डर को कूरियर को भेजने के लिए उसे खोलें। ऐड-ऑन प्लगइन कूरियर सेवाओं के साथ "
+#~ "ऑटोमैटिक बुकिंग दे सकते हैं।"
 
 #~ msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
 #~ msgstr "StoreCockpit Pro – WooCommerce के लिए ऑल-इन-वन स्टोर मैनेजर"

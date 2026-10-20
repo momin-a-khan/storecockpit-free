@@ -749,6 +749,173 @@ function AreaRow( {
 	);
 }
 
+const NO_MANAGER = {
+	autoComplete: 'off',
+	'data-lpignore': 'true',
+	'data-1p-ignore': 'true',
+	'data-bwignore': 'true',
+};
+
+/** Steadfast Courier: connect the account (the keys are checked before they are saved), see the balance, disconnect. */
+function SteadfastCard() {
+	const { data, error, loading, reload } = useApi( '/shipping/steadfast' );
+	const [ apiKey, setApiKey ] = useState( '' );
+	const [ secret, setSecret ] = useState( '' );
+	const [ busy, setBusy ] = useState( false );
+	const [ balance, setBalance ] = useState( '' );
+	const [ leaving, setLeaving ] = useState( false );
+
+	if ( error ) {
+		return <ErrorState message={ error } onRetry={ reload } />;
+	}
+	if ( loading || ! data ) {
+		return <Skeleton rows={ 2 } />;
+	}
+
+	const connect = async () => {
+		setBusy( true );
+		try {
+			const reply = await api.post( '/shipping/steadfast', {
+				api_key: apiKey,
+				secret_key: secret,
+			} );
+			setBalance( reply.balance );
+			setApiKey( '' );
+			setSecret( '' );
+			toast( t( 'dlSfDone' ) );
+			reload();
+		} catch ( e ) {
+			toast( e.message, 'error' );
+		} finally {
+			setBusy( false );
+		}
+	};
+
+	const checkBalance = async () => {
+		setBusy( true );
+		try {
+			const reply = await api.get( '/shipping/steadfast/balance' );
+			setBalance( reply.balance );
+		} catch ( e ) {
+			toast( e.message, 'error' );
+		} finally {
+			setBusy( false );
+		}
+	};
+
+	const disconnect = async () => {
+		await api.delete( '/shipping/steadfast' );
+		setBalance( '' );
+		toast( t( 'dlSfGone' ) );
+		reload();
+	};
+
+	return (
+		<section className="stcp-card stcp-form">
+			<div className="stcp-row__title">
+				{ t( 'dlSfTitle' ) }
+				<span className="stcp-badge">
+					{ data.connected
+						? t( 'dlSfConnected' )
+						: t( 'dlSfNotConnected' ) }
+				</span>
+			</div>
+			{ data.connected ? (
+				<>
+					<p className="stcp-muted">
+						{ format( 'dlSfKeyEnds', data.key_hint ) }
+					</p>
+					<div className="stcp-actionrow">
+						<button
+							type="button"
+							className="stcp-btn stcp-btn--secondary"
+							disabled={ busy }
+							onClick={ checkBalance }
+						>
+							{ t( 'dlSfBalance' ) }
+						</button>
+						<button
+							type="button"
+							className="stcp-btn stcp-btn--secondary"
+							onClick={ () => setLeaving( true ) }
+						>
+							{ t( 'dlSfDisconnect' ) }
+						</button>
+					</div>
+					{ balance && (
+						<p>
+							<strong>
+								{ format( 'dlSfBalanceIs', balance ) }
+							</strong>
+						</p>
+					) }
+					<details className="stcp-sf-hook">
+						<summary>{ t( 'dlSfHookTitle' ) }</summary>
+						<p className="stcp-muted">{ t( 'dlSfHookHelp' ) }</p>
+						<TextField
+							id="stcp-sf-hook-url"
+							label={ t( 'dlSfHookUrl' ) }
+							value={ data.webhook_url }
+							readOnly
+							onChange={ () => {} }
+							inputProps={ {
+								onFocus: ( event ) => event.target.select(),
+							} }
+						/>
+						<TextField
+							id="stcp-sf-hook-token"
+							label={ t( 'dlSfHookToken' ) }
+							value={ data.webhook_token }
+							readOnly
+							onChange={ () => {} }
+							inputProps={ {
+								onFocus: ( event ) => event.target.select(),
+							} }
+						/>
+					</details>
+				</>
+			) : (
+				<>
+					<p className="stcp-muted">{ t( 'dlSfHelp' ) }</p>
+					<TextField
+						id="stcp-sf-key"
+						label={ t( 'dlSfApiKey' ) }
+						value={ apiKey }
+						onChange={ setApiKey }
+						inputProps={ NO_MANAGER }
+					/>
+					<TextField
+						id="stcp-sf-secret"
+						label={ t( 'dlSfSecretKey' ) }
+						type="password"
+						value={ secret }
+						onChange={ setSecret }
+						help={ t( 'dlSfSecretNote' ) }
+						inputProps={ NO_MANAGER }
+					/>
+					<button
+						type="button"
+						className="stcp-btn stcp-btn--primary"
+						disabled={ busy || ! apiKey.trim() || ! secret.trim() }
+						onClick={ connect }
+					>
+						{ t( 'dlSfConnect' ) }
+					</button>
+				</>
+			) }
+			{ leaving && (
+				<ConfirmSheet
+					title={ t( 'dlSfDisconnectTitle' ) }
+					text={ t( 'dlSfDisconnectText' ) }
+					confirmLabel={ t( 'dlSfDisconnect' ) }
+					onConfirm={ disconnect }
+					onClose={ () => setLeaving( false ) }
+				/>
+			) }
+		</section>
+	);
+}
+
 export function Delivery() {
 	const {
 		data: loaded,
@@ -1007,6 +1174,7 @@ export function Delivery() {
 				</span>
 				<p className="stcp-muted">{ t( 'dlCouriersHelp' ) }</p>
 			</section>
+			<SteadfastCard />
 			{ pickingRule && (
 				<DistrictPicker
 					districts={ regions }

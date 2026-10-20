@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:30:59+00:00\n"
+"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: tr_TR\n"
@@ -509,7 +509,7 @@ msgid "Date"
 msgstr "Tarih"
 
 #: modules/analytics/Export.php:99 modules/dashboard/Module.php:95
-#: modules/shipping/Module.php:47 modules/shipping/Module.php:191
+#: modules/shipping/Module.php:47 modules/shipping/Module.php:226
 msgid "Status"
 msgstr "Durum"
 
@@ -1525,7 +1525,7 @@ msgid "Please write a note first."
 msgstr "Lütfen önce bir not yazın."
 
 #: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:276
+#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
 msgid "This order does not exist."
 msgstr "Bu sipariş mevcut değil."
 
@@ -2961,64 +2961,149 @@ msgstr "Kargo firmaları"
 
 #: modules/shipping/Module.php:125
 msgid ""
-"Open an order to send it to a courier. Add-on plugins can offer automatic "
-"booking with courier services."
-msgstr ""
-"Bir siparişi kargo firmasına göndermek için açın. Eklentiler, kargo "
-"hizmetleriyle otomatik gönderi kaydı sunabilir."
+"Open an order to send it to a courier, or to save a tracking number by hand."
+msgstr "Siparişi bir kuryeye göndermek veya takip numarasını elle kaydetmek için siparişi açın."
 
-#: modules/shipping/Module.php:180 modules/shipping/Module.php:196
+#: modules/shipping/Module.php:126 modules/shipping/SteadfastCourier.php:26
+msgid "Steadfast Courier"
+msgstr "Steadfast Courier"
+
+#: modules/shipping/Module.php:127
+msgid ""
+"Connect your Steadfast merchant account to book parcels from the order "
+"screen. You find the API key and the secret key in your Steadfast account, "
+"under API settings."
+msgstr "Sipariş ekranından paket rezerve etmek için Steadfast satıcı hesabınızı bağlayın. API anahtarını ve gizli anahtarı Steadfast hesabınızda, API ayarlarında bulabilirsiniz."
+
+#: modules/shipping/Module.php:128
+msgid "API key"
+msgstr "API anahtarı"
+
+#: modules/shipping/Module.php:129
+msgid "Secret key"
+msgstr "Gizli anahtar"
+
+#: modules/shipping/Module.php:130
+msgid "The keys stay on your site and are never shown again."
+msgstr "Anahtarlar sitenizde kalır ve bir daha gösterilmez."
+
+#: modules/shipping/Module.php:131
+msgid "Save and test"
+msgstr "Kaydet ve dene"
+
+#: modules/shipping/Module.php:132
+msgid "Connected"
+msgstr "Bağlı"
+
+#: modules/shipping/Module.php:133
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+#. translators: %s: last four characters of the API key
+#: modules/shipping/Module.php:135
+msgid "API key ending in %s"
+msgstr "%s ile biten API anahtarı"
+
+#: modules/shipping/Module.php:136
+msgid "Check balance"
+msgstr "Bakiyeyi kontrol et"
+
+#. translators: %s: the account balance with its currency
+#: modules/shipping/Module.php:138
+msgid "Balance: %s"
+msgstr "Bakiye: %s"
+
+#: modules/shipping/Module.php:139
+msgid "Steadfast is connected"
+msgstr "Steadfast bağlandı"
+
+#: modules/shipping/Module.php:140
+msgid "Steadfast disconnected"
+msgstr "Steadfast bağlantısı kesildi"
+
+#: modules/shipping/Module.php:141
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+#: modules/shipping/Module.php:142
+msgid "Disconnect Steadfast?"
+msgstr "Steadfast bağlantısı kesilsin mi?"
+
+#: modules/shipping/Module.php:143
+msgid ""
+"The keys are removed from your site. Parcels already sent are not affected."
+msgstr "Anahtarlar sitenizden silinir. Daha önce gönderilen paketler etkilenmez."
+
+#: modules/shipping/Module.php:144
+msgid "Automatic status updates (optional)"
+msgstr "Otomatik durum güncellemeleri (isteğe bağlı)"
+
+#: modules/shipping/Module.php:145
+msgid ""
+"In your Steadfast account, set this web address and token as the webhook, "
+"and Steadfast tells your store when a parcel is delivered or cancelled."
+msgstr "Steadfast hesabınızda bu web adresini ve jetonu webhook olarak ayarlayın; paket teslim edildiğinde veya iptal edildiğinde Steadfast mağazanıza haber verir."
+
+#: modules/shipping/Module.php:146
+msgid "Web address"
+msgstr "Web adresi"
+
+#: modules/shipping/Module.php:147
+msgid "Token"
+msgstr "Jeton"
+
+#: modules/shipping/Module.php:215 modules/shipping/Module.php:231
 msgid "Courier"
 msgstr "Kargo firması"
 
-#: modules/shipping/Module.php:184
+#: modules/shipping/Module.php:219
 msgid "Tracking"
 msgstr "Takip"
 
-#: modules/shipping/Module.php:203
+#: modules/shipping/Module.php:238
 msgid "Check courier status"
 msgstr "Kargo durumunu kontrol et"
 
-#: modules/shipping/Module.php:213
+#: modules/shipping/Module.php:248
 msgid "Cancel at courier"
 msgstr "Kargo firmasında iptal et"
 
-#: modules/shipping/Module.php:213
+#: modules/shipping/Module.php:248
 msgid "Remove courier details"
 msgstr "Kargo bilgilerini kaldır"
 
-#: modules/shipping/Module.php:220
+#: modules/shipping/Module.php:255
 msgid "Cancel this parcel?"
 msgstr "Bu paket iptal edilsin mi?"
 
-#: modules/shipping/Module.php:221
+#: modules/shipping/Module.php:256
 msgid "The courier will be told to stop this delivery."
 msgstr "Kargo firmasına bu teslimatı durdurması bildirilecek."
 
-#: modules/shipping/Module.php:222
+#: modules/shipping/Module.php:257
 msgid "Cancel parcel"
 msgstr "Paketi iptal et"
 
-#: modules/shipping/Module.php:234
+#: modules/shipping/Module.php:269
 msgid "Add courier tracking"
 msgstr "Kargo takibi ekle"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:234
+#: modules/shipping/Module.php:269
 msgid "Send to %s"
 msgstr "%s ile gönder"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:245
+#: modules/shipping/Module.php:280
 msgid "Send to %s?"
 msgstr "%s ile gönderilsin mi?"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:246
+#: modules/shipping/Module.php:281
 msgid "The parcel is booked with the courier now. This may cost money."
 msgstr "Paket şimdi kargo firmasına kaydedilir. Bu işlem ücretli olabilir."
 
-#: modules/shipping/Module.php:247
+#: modules/shipping/Module.php:282
 msgid "Send"
 msgstr "Gönder"
 
@@ -3026,7 +3111,7 @@ msgstr "Gönder"
 msgid "Delivery charge"
 msgstr "Teslimat ücreti"
 
-#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:175
+#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:219
 msgid "Choose a country you ship to."
 msgstr "Gönderim yaptığınız bir ülke seçin."
 
@@ -3071,6 +3156,14 @@ msgstr ""
 msgid "Free delivery"
 msgstr "Ücretsiz teslimat"
 
+#: modules/shipping/Rest.php:405
+msgid "Steadfast is not connected yet."
+msgstr "Steadfast henüz bağlı değil."
+
+#: modules/shipping/Rest.php:430
+msgid "Not allowed."
+msgstr "İzin verilmedi."
+
 #: modules/shipping/ShippingZones.php:90 modules/shipping/ShippingZones.php:114
 #: modules/shipping/ShippingZones.php:182
 msgid "Everywhere"
@@ -3100,6 +3193,114 @@ msgstr "Bölge listesi değişmiş. Sayfayı yenileyip tekrar deneyin."
 #: modules/shipping/ShippingZones.php:476
 msgid "The zone for everywhere else cannot be deleted."
 msgstr "Diğer tüm yerler için olan bölge silinemez."
+
+#: modules/shipping/Steadfast.php:137
+msgid "Enter both the API key and the secret key."
+msgstr "API anahtarını ve gizli anahtarı girin."
+
+#. translators: %s: the technical reason, e.g. "cURL error 28: Operation timed out"
+#: modules/shipping/Steadfast.php:162
+msgid "Could not reach Steadfast: %s"
+msgstr "Steadfast'a ulaşılamadı: %s"
+
+#: modules/shipping/Steadfast.php:173
+msgid ""
+"Steadfast did not accept the keys. Check them in your Steadfast account."
+msgstr "Steadfast anahtarları kabul etmedi. Steadfast hesabınızda kontrol edin."
+
+#: modules/shipping/Steadfast.php:184
+msgid ""
+"Steadfast sent a reply this plugin does not understand. Please try again in "
+"a moment."
+msgstr "Steadfast bu eklentinin anlamadığı bir yanıt gönderdi. Lütfen biraz sonra tekrar deneyin."
+
+#: modules/shipping/SteadfastCourier.php:37
+msgid "Cash to collect (leave empty for the usual amount)"
+msgstr "Tahsil edilecek nakit (olağan tutar için boş bırakın)"
+
+#: modules/shipping/SteadfastCourier.php:43
+msgid "Note for the delivery person (optional)"
+msgstr "Kurye için not (isteğe bağlı)"
+
+#: modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr "Steadfast 01XXXXXXXXX gibi bir cep telefonu numarası ister. Önce siparişteki telefon numarasını düzeltin."
+
+#: modules/shipping/SteadfastCourier.php:62
+msgid "The order needs the customer name and address before it can be sent."
+msgstr "Sipariş gönderilmeden önce müşteri adı ve adresi gerekir."
+
+#. translators: %s: Steadfast's own message
+#: modules/shipping/SteadfastCourier.php:102
+#: modules/shipping/SteadfastCourier.php:265
+#: modules/shipping/SteadfastCourier.php:271
+msgid "Steadfast did not take the parcel: %s"
+msgstr "Steadfast paketi kabul etmedi: %s"
+
+#. translators: %s: Steadfast's own message
+#: modules/shipping/SteadfastCourier.php:103
+#: modules/shipping/SteadfastCourier.php:274
+msgid "Steadfast did not take the parcel and gave no reason."
+msgstr "Steadfast paketi kabul etmedi ve neden belirtmedi."
+
+#: modules/shipping/SteadfastCourier.php:130
+msgid "This booking has no Steadfast consignment number."
+msgstr "Bu rezervasyonun Steadfast gönderi numarası yok."
+
+#. translators: %s: the delivery status, e.g. "Delivered"
+#: modules/shipping/SteadfastCourier.php:175
+msgid "Steadfast: %s"
+msgstr "Steadfast: %s"
+
+#: modules/shipping/SteadfastCourier.php:186
+msgid "Waiting to be reviewed"
+msgstr "İncelenmeyi bekliyor"
+
+#: modules/shipping/SteadfastCourier.php:187
+msgid "On its way"
+msgstr "Yolda"
+
+#: modules/shipping/SteadfastCourier.php:188
+msgid "On hold"
+msgstr "Beklemede"
+
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "Teslim edildi"
+
+#: modules/shipping/SteadfastCourier.php:190
+msgid "Partly delivered"
+msgstr "Kısmen teslim edildi"
+
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#: modules/shipping/SteadfastCourier.php:192
+msgid "Delivered, waiting for approval"
+msgstr "Teslim edildi, onay bekliyor"
+
+#: modules/shipping/SteadfastCourier.php:193
+msgid "Partly delivered, waiting for approval"
+msgstr "Kısmen teslim edildi, onay bekliyor"
+
+#: modules/shipping/SteadfastCourier.php:194
+msgid "Cancelled, waiting for approval"
+msgstr "İptal edildi, onay bekliyor"
+
+#: modules/shipping/SteadfastCourier.php:195
+msgid "Status unknown, waiting for approval"
+msgstr "Durum bilinmiyor, onay bekliyor"
+
+#: modules/shipping/SteadfastCourier.php:196
+msgid "Status unknown"
+msgstr "Durum bilinmiyor"
+
+#: modules/shipping/SteadfastCourier.php:213
+msgid "Enter the cash to collect as a number, like 1250 (or 0 for none)."
+msgstr "Tahsil edilecek nakdi sayı olarak girin, örneğin 1250 (veya hiç yoksa 0)."
 
 #: modules/stock-history/Module.php:45
 msgid "No stock changes recorded yet. Changes are recorded from now on."
@@ -3174,6 +3375,13 @@ msgid ""
 msgstr ""
 "StoreCockpit iki kez kurulu ve iki kopya da etkin. Lütfen birini devre dışı "
 "bırakın."
+
+#~ msgid ""
+#~ "Open an order to send it to a courier. Add-on plugins can offer automatic "
+#~ "booking with courier services."
+#~ msgstr ""
+#~ "Bir siparişi kargo firmasına göndermek için açın. Eklentiler, kargo "
+#~ "hizmetleriyle otomatik gönderi kaydı sunabilir."
 
 #~ msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
 #~ msgstr ""

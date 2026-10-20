@@ -122,13 +122,37 @@ final class Module extends BaseModule {
 			/* translators: %s: country name */
 			'dlZoneNotCovered'    => __( 'The delivery charge is only offered for %s, so it will not appear in this zone.', 'storecockpit' ),
 			'dlCouriersTitle'     => __( 'Couriers', 'storecockpit' ),
-			'dlCouriersHelp'      => __( 'Open an order to send it to a courier. Add-on plugins can offer automatic booking with courier services.', 'storecockpit' ),
+			'dlCouriersHelp'      => __( 'Open an order to send it to a courier, or to save a tracking number by hand.', 'storecockpit' ),
+			'dlSfTitle'           => __( 'Steadfast Courier', 'storecockpit' ),
+			'dlSfHelp'            => __( 'Connect your Steadfast merchant account to book parcels from the order screen. You find the API key and the secret key in your Steadfast account, under API settings.', 'storecockpit' ),
+			'dlSfApiKey'          => __( 'API key', 'storecockpit' ),
+			'dlSfSecretKey'       => __( 'Secret key', 'storecockpit' ),
+			'dlSfSecretNote'      => __( 'The keys stay on your site and are never shown again.', 'storecockpit' ),
+			'dlSfConnect'         => __( 'Save and test', 'storecockpit' ),
+			'dlSfConnected'       => __( 'Connected', 'storecockpit' ),
+			'dlSfNotConnected'    => __( 'Not connected', 'storecockpit' ),
+			/* translators: %s: last four characters of the API key */
+			'dlSfKeyEnds'         => __( 'API key ending in %s', 'storecockpit' ),
+			'dlSfBalance'         => __( 'Check balance', 'storecockpit' ),
+			/* translators: %s: the account balance with its currency */
+			'dlSfBalanceIs'       => __( 'Balance: %s', 'storecockpit' ),
+			'dlSfDone'            => __( 'Steadfast is connected', 'storecockpit' ),
+			'dlSfGone'            => __( 'Steadfast disconnected', 'storecockpit' ),
+			'dlSfDisconnect'      => __( 'Disconnect', 'storecockpit' ),
+			'dlSfDisconnectTitle' => __( 'Disconnect Steadfast?', 'storecockpit' ),
+			'dlSfDisconnectText'  => __( 'The keys are removed from your site. Parcels already sent are not affected.', 'storecockpit' ),
+			'dlSfHookTitle'       => __( 'Automatic status updates (optional)', 'storecockpit' ),
+			'dlSfHookHelp'        => __( 'In your Steadfast account, set this web address and token as the webhook, and Steadfast tells your store when a parcel is delivered or cancelled.', 'storecockpit' ),
+			'dlSfHookUrl'         => __( 'Web address', 'storecockpit' ),
+			'dlSfHookToken'       => __( 'Token', 'storecockpit' ),
 		);
 	}
 
 	public function boot(): void {
 		add_filter( 'woocommerce_shipping_methods', array( $this, 'register_method' ) );
 		add_filter( 'stcp_couriers', array( $this, 'register_manual_courier' ), 5 );
+		add_filter( 'stcp_couriers', array( $this, 'register_steadfast' ), 6 );
+		add_filter( 'stcp_settings_defaults_' . Steadfast::SCOPE, array( Steadfast::class, 'defaults' ) );
 		add_filter( 'stcp_order_detail', array( $this, 'add_courier_section' ), 20, 2 );
 
 		add_action(
@@ -157,6 +181,17 @@ final class Module extends BaseModule {
 		$couriers[] = new ManualCourier();
 
 		return (array) $couriers;
+	}
+
+	/**
+	 * @param array<int, mixed> $couriers Couriers so far.
+	 * @return array<int, mixed>
+	 */
+	public function register_steadfast( $couriers ): array {
+		$couriers   = (array) $couriers;
+		$couriers[] = new SteadfastCourier();
+
+		return $couriers;
 	}
 
 	/**

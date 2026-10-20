@@ -4,6 +4,7 @@ Run your WooCommerce store from one mobile-friendly panel: orders, products, sto
 
 - Panel that works well on a phone (and on a computer), light and dark themes, 9 languages.
 - Orders, products (add, edit, gallery, categories, brands), stock, A4 invoice and packing slip, delivery zones and charges.
+- Steadfast Courier: connect your account once, then send an order to Steadfast with one tap and follow its delivery status (an outside service, used only when you connect it).
 - Fake-order protection: a blocklist and an order limit per phone number.
 - Analytics: Overview, Revenue, Products, Categories, Coupons, Taxes and Customers, compared with the period before or last year, with charts, sortable tables and CSV.
 - The paid **StoreCockpit Pro** adds bulk edit, product import and export, variable products, stock history and thermal receipts. Pro is a separate plugin; install both and switch both on: Pro does the work and this plugin pauses itself.

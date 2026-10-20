@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:30:59+00:00\n"
+"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: fr_FR\n"
@@ -17,7 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: storecockpit.php
 msgid "StoreCockpit – All-in-One Store Manager for WooCommerce Pro"
-msgstr "StoreCockpit – Gestionnaire de boutique tout-en-un pour WooCommerce Pro"
+msgstr ""
+"StoreCockpit – Gestionnaire de boutique tout-en-un pour WooCommerce Pro"
 
 #. Description of the plugin
 #: storecockpit.php
@@ -519,7 +520,7 @@ msgid "Date"
 msgstr "Date"
 
 #: modules/analytics/Export.php:99 modules/dashboard/Module.php:95
-#: modules/shipping/Module.php:47 modules/shipping/Module.php:191
+#: modules/shipping/Module.php:47 modules/shipping/Module.php:226
 msgid "Status"
 msgstr "État"
 
@@ -1540,7 +1541,7 @@ msgid "Please write a note first."
 msgstr "Veuillez d’abord rédiger une note."
 
 #: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:276
+#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
 msgid "This order does not exist."
 msgstr "Cette commande n’existe pas."
 
@@ -2995,67 +2996,151 @@ msgstr "Transporteurs"
 
 #: modules/shipping/Module.php:125
 msgid ""
-"Open an order to send it to a courier. Add-on plugins can offer automatic "
-"booking with courier services."
-msgstr ""
-"Ouvrez une commande pour l’envoyer à un transporteur. Des extensions "
-"complémentaires peuvent proposer la réservation automatique auprès de "
-"services de livraison."
+"Open an order to send it to a courier, or to save a tracking number by hand."
+msgstr "Ouvrez une commande pour l’envoyer à un transporteur, ou pour enregistrer un numéro de suivi à la main."
 
-#: modules/shipping/Module.php:180 modules/shipping/Module.php:196
+#: modules/shipping/Module.php:126 modules/shipping/SteadfastCourier.php:26
+msgid "Steadfast Courier"
+msgstr "Steadfast Courier"
+
+#: modules/shipping/Module.php:127
+msgid ""
+"Connect your Steadfast merchant account to book parcels from the order "
+"screen. You find the API key and the secret key in your Steadfast account, "
+"under API settings."
+msgstr "Connectez votre compte marchand Steadfast pour réserver des colis depuis l’écran de la commande. La clé API et la clé secrète se trouvent dans votre compte Steadfast, dans les paramètres API."
+
+#: modules/shipping/Module.php:128
+msgid "API key"
+msgstr "Clé API"
+
+#: modules/shipping/Module.php:129
+msgid "Secret key"
+msgstr "Clé secrète"
+
+#: modules/shipping/Module.php:130
+msgid "The keys stay on your site and are never shown again."
+msgstr "Les clés restent sur votre site et ne sont plus jamais affichées."
+
+#: modules/shipping/Module.php:131
+msgid "Save and test"
+msgstr "Enregistrer et tester"
+
+#: modules/shipping/Module.php:132
+msgid "Connected"
+msgstr "Connecté"
+
+#: modules/shipping/Module.php:133
+msgid "Not connected"
+msgstr "Non connecté"
+
+#. translators: %s: last four characters of the API key
+#: modules/shipping/Module.php:135
+msgid "API key ending in %s"
+msgstr "Clé API se terminant par %s"
+
+#: modules/shipping/Module.php:136
+msgid "Check balance"
+msgstr "Vérifier le solde"
+
+#. translators: %s: the account balance with its currency
+#: modules/shipping/Module.php:138
+msgid "Balance: %s"
+msgstr "Solde : %s"
+
+#: modules/shipping/Module.php:139
+msgid "Steadfast is connected"
+msgstr "Steadfast est connecté"
+
+#: modules/shipping/Module.php:140
+msgid "Steadfast disconnected"
+msgstr "Steadfast déconnecté"
+
+#: modules/shipping/Module.php:141
+msgid "Disconnect"
+msgstr "Déconnecter"
+
+#: modules/shipping/Module.php:142
+msgid "Disconnect Steadfast?"
+msgstr "Déconnecter Steadfast ?"
+
+#: modules/shipping/Module.php:143
+msgid ""
+"The keys are removed from your site. Parcels already sent are not affected."
+msgstr "Les clés sont supprimées de votre site. Les colis déjà envoyés ne sont pas touchés."
+
+#: modules/shipping/Module.php:144
+msgid "Automatic status updates (optional)"
+msgstr "Mises à jour automatiques du statut (facultatif)"
+
+#: modules/shipping/Module.php:145
+msgid ""
+"In your Steadfast account, set this web address and token as the webhook, "
+"and Steadfast tells your store when a parcel is delivered or cancelled."
+msgstr "Dans votre compte Steadfast, indiquez cette adresse web et ce jeton comme webhook, et Steadfast préviendra votre boutique quand un colis est livré ou annulé."
+
+#: modules/shipping/Module.php:146
+msgid "Web address"
+msgstr "Adresse web"
+
+#: modules/shipping/Module.php:147
+msgid "Token"
+msgstr "Jeton"
+
+#: modules/shipping/Module.php:215 modules/shipping/Module.php:231
 msgid "Courier"
 msgstr "Transporteur"
 
-#: modules/shipping/Module.php:184
+#: modules/shipping/Module.php:219
 msgid "Tracking"
 msgstr "Suivi"
 
-#: modules/shipping/Module.php:203
+#: modules/shipping/Module.php:238
 msgid "Check courier status"
 msgstr "Vérifier l’état chez le transporteur"
 
-#: modules/shipping/Module.php:213
+#: modules/shipping/Module.php:248
 msgid "Cancel at courier"
 msgstr "Annuler chez le transporteur"
 
-#: modules/shipping/Module.php:213
+#: modules/shipping/Module.php:248
 msgid "Remove courier details"
 msgstr "Retirer les informations du transporteur"
 
-#: modules/shipping/Module.php:220
+#: modules/shipping/Module.php:255
 msgid "Cancel this parcel?"
 msgstr "Annuler ce colis ?"
 
-#: modules/shipping/Module.php:221
+#: modules/shipping/Module.php:256
 msgid "The courier will be told to stop this delivery."
 msgstr "Le transporteur sera prié d’arrêter cette livraison."
 
-#: modules/shipping/Module.php:222
+#: modules/shipping/Module.php:257
 msgid "Cancel parcel"
 msgstr "Annuler le colis"
 
-#: modules/shipping/Module.php:234
+#: modules/shipping/Module.php:269
 msgid "Add courier tracking"
 msgstr "Ajouter un suivi transporteur"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:234
+#: modules/shipping/Module.php:269
 msgid "Send to %s"
 msgstr "Envoyer à %s"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:245
+#: modules/shipping/Module.php:280
 msgid "Send to %s?"
 msgstr "Envoyer à %s ?"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:246
+#: modules/shipping/Module.php:281
 msgid "The parcel is booked with the courier now. This may cost money."
 msgstr ""
 "Le colis est réservé auprès du transporteur dès maintenant. Cela peut être "
 "payant."
 
-#: modules/shipping/Module.php:247
+#: modules/shipping/Module.php:282
 msgid "Send"
 msgstr "Envoyer"
 
@@ -3063,7 +3148,7 @@ msgstr "Envoyer"
 msgid "Delivery charge"
 msgstr "Frais de livraison"
 
-#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:175
+#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:219
 msgid "Choose a country you ship to."
 msgstr "Choisissez un pays vers lequel vous livrez."
 
@@ -3109,6 +3194,14 @@ msgstr ""
 msgid "Free delivery"
 msgstr "Livraison gratuite"
 
+#: modules/shipping/Rest.php:405
+msgid "Steadfast is not connected yet."
+msgstr "Steadfast n’est pas encore connecté."
+
+#: modules/shipping/Rest.php:430
+msgid "Not allowed."
+msgstr "Non autorisé."
+
 #: modules/shipping/ShippingZones.php:90 modules/shipping/ShippingZones.php:114
 #: modules/shipping/ShippingZones.php:182
 msgid "Everywhere"
@@ -3138,6 +3231,114 @@ msgstr "La liste des zones a changé. Rechargez la page et réessayez."
 #: modules/shipping/ShippingZones.php:476
 msgid "The zone for everywhere else cannot be deleted."
 msgstr "La zone pour tous les autres lieux ne peut pas être supprimée."
+
+#: modules/shipping/Steadfast.php:137
+msgid "Enter both the API key and the secret key."
+msgstr "Saisissez la clé API et la clé secrète."
+
+#. translators: %s: the technical reason, e.g. "cURL error 28: Operation timed out"
+#: modules/shipping/Steadfast.php:162
+msgid "Could not reach Steadfast: %s"
+msgstr "Impossible de joindre Steadfast : %s"
+
+#: modules/shipping/Steadfast.php:173
+msgid ""
+"Steadfast did not accept the keys. Check them in your Steadfast account."
+msgstr "Steadfast n’a pas accepté les clés. Vérifiez-les dans votre compte Steadfast."
+
+#: modules/shipping/Steadfast.php:184
+msgid ""
+"Steadfast sent a reply this plugin does not understand. Please try again in "
+"a moment."
+msgstr "Steadfast a envoyé une réponse que ce plugin ne comprend pas. Réessayez dans un instant."
+
+#: modules/shipping/SteadfastCourier.php:37
+msgid "Cash to collect (leave empty for the usual amount)"
+msgstr "Somme à encaisser (laisser vide pour le montant habituel)"
+
+#: modules/shipping/SteadfastCourier.php:43
+msgid "Note for the delivery person (optional)"
+msgstr "Note pour le livreur (facultatif)"
+
+#: modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr "Steadfast exige un numéro de mobile du type 01XXXXXXXXX. Corrigez d’abord le téléphone de la commande."
+
+#: modules/shipping/SteadfastCourier.php:62
+msgid "The order needs the customer name and address before it can be sent."
+msgstr "La commande doit avoir le nom et l’adresse du client avant d’être envoyée."
+
+#. translators: %s: Steadfast's own message
+#: modules/shipping/SteadfastCourier.php:102
+#: modules/shipping/SteadfastCourier.php:265
+#: modules/shipping/SteadfastCourier.php:271
+msgid "Steadfast did not take the parcel: %s"
+msgstr "Steadfast n’a pas pris le colis : %s"
+
+#. translators: %s: Steadfast's own message
+#: modules/shipping/SteadfastCourier.php:103
+#: modules/shipping/SteadfastCourier.php:274
+msgid "Steadfast did not take the parcel and gave no reason."
+msgstr "Steadfast n’a pas pris le colis et n’a donné aucune raison."
+
+#: modules/shipping/SteadfastCourier.php:130
+msgid "This booking has no Steadfast consignment number."
+msgstr "Cette réservation n’a pas de numéro d’expédition Steadfast."
+
+#. translators: %s: the delivery status, e.g. "Delivered"
+#: modules/shipping/SteadfastCourier.php:175
+msgid "Steadfast: %s"
+msgstr "Steadfast : %s"
+
+#: modules/shipping/SteadfastCourier.php:186
+msgid "Waiting to be reviewed"
+msgstr "En attente de vérification"
+
+#: modules/shipping/SteadfastCourier.php:187
+msgid "On its way"
+msgstr "En route"
+
+#: modules/shipping/SteadfastCourier.php:188
+msgid "On hold"
+msgstr "En attente"
+
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "Livré"
+
+#: modules/shipping/SteadfastCourier.php:190
+msgid "Partly delivered"
+msgstr "Livré en partie"
+
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "Annulé"
+
+#: modules/shipping/SteadfastCourier.php:192
+msgid "Delivered, waiting for approval"
+msgstr "Livré, en attente d’approbation"
+
+#: modules/shipping/SteadfastCourier.php:193
+msgid "Partly delivered, waiting for approval"
+msgstr "Livré en partie, en attente d’approbation"
+
+#: modules/shipping/SteadfastCourier.php:194
+msgid "Cancelled, waiting for approval"
+msgstr "Annulé, en attente d’approbation"
+
+#: modules/shipping/SteadfastCourier.php:195
+msgid "Status unknown, waiting for approval"
+msgstr "Statut inconnu, en attente d’approbation"
+
+#: modules/shipping/SteadfastCourier.php:196
+msgid "Status unknown"
+msgstr "Statut inconnu"
+
+#: modules/shipping/SteadfastCourier.php:213
+msgid "Enter the cash to collect as a number, like 1250 (or 0 for none)."
+msgstr "Saisissez la somme à encaisser sous forme de nombre, par exemple 1250 (ou 0 pour aucune)."
 
 #: modules/stock-history/Module.php:45
 msgid "No stock changes recorded yet. Changes are recorded from now on."
@@ -3212,6 +3413,14 @@ msgid ""
 msgstr ""
 "StoreCockpit est installé deux fois et les deux copies sont activées. "
 "Veuillez en désactiver une."
+
+#~ msgid ""
+#~ "Open an order to send it to a courier. Add-on plugins can offer automatic "
+#~ "booking with courier services."
+#~ msgstr ""
+#~ "Ouvrez une commande pour l’envoyer à un transporteur. Des extensions "
+#~ "complémentaires peuvent proposer la réservation automatique auprès de "
+#~ "services de livraison."
 
 #~ msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
 #~ msgstr ""

@@ -8,6 +8,7 @@
 namespace StoreCockpit\Modules\Shipping;
 
 use StoreCockpit\Rest\Controller;
+use StoreCockpit\Support\Format;
 use StoreCockpit\Support\Presenter;
 
 defined( 'ABSPATH' ) || exit;
@@ -103,6 +104,49 @@ final class Rest extends Controller {
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'setup_zone' ),
 				'permission_callback' => array( $this, 'check_permission' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/shipping/steadfast',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'steadfast_state' ),
+					'permission_callback' => array( $this, 'check_permission' ),
+				),
+				array(
+					'methods'             => \WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'steadfast_connect' ),
+					'permission_callback' => array( $this, 'check_permission' ),
+				),
+				array(
+					'methods'             => \WP_REST_Server::DELETABLE,
+					'callback'            => array( $this, 'steadfast_disconnect' ),
+					'permission_callback' => array( $this, 'check_permission' ),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/shipping/steadfast/balance',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'steadfast_balance' ),
+				'permission_callback' => array( $this, 'check_permission' ),
+			)
+		);
+
+		// Steadfast calls this one itself, so it cannot use a login: it is guarded by a secret token instead.
+		register_rest_route(
+			self::NAMESPACE,
+			'/webhooks/steadfast',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'steadfast_webhook' ),
+				'permission_callback' => '__return_true', // The token is checked inside, see steadfast_webhook().
 			)
 		);
 
@@ -319,5 +363,88 @@ final class Rest extends Controller {
 		$order = $this->order( $request );
 
 		return is_wp_error( $order ) ? $order : $this->respond( CourierService::cancel( $order ), $order );
+	}
+
+	/**
+	 * @return \WP_REST_Response
+	 */
+	public function steadfast_state() {
+		return rest_ensure_response( Steadfast::state() );
+	}
+
+	/**
+	 * Save the keys, but only after Steadfast has accepted them.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function steadfast_connect( \WP_REST_Request $request ) {
+		$body    = (array) $request->get_json_params();
+		$balance = Steadfast::connect( (string) ( $body['api_key'] ?? '' ), (string) ( $body['secret_key'] ?? '' ) );
+
+		if ( is_wp_error( $balance ) ) {
+			return $balance;
+		}
+
+		return rest_ensure_response( array_merge( Steadfast::state(), array( 'balance' => Format::money( $balance ) ) ) );
+	}
+
+	/**
+	 * @return \WP_REST_Response
+	 */
+	public function steadfast_disconnect() {
+		Steadfast::disconnect();
+
+		return rest_ensure_response( Steadfast::state() );
+	}
+
+	/**
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function steadfast_balance() {
+		if ( ! Steadfast::has_keys() ) {
+			return $this->error( 'stcp_sf_not_connected', __( 'Steadfast is not connected yet.', 'storecockpit' ), 409 );
+		}
+
+		$balance = Steadfast::balance();
+
+		return is_wp_error( $balance ) ? $balance : rest_ensure_response( array( 'balance' => Format::money( $balance ) ) );
+	}
+
+	/**
+	 * A status message from Steadfast. The token comes as "Authorization: Bearer …" (or ?token=… for hosts that strip
+	 * that header) and is compared in constant time; without a saved token nothing is accepted.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function steadfast_webhook( \WP_REST_Request $request ) {
+		$saved = (string) \StoreCockpit\Settings::get( 'webhook_token', '', Steadfast::SCOPE );
+		$given = '';
+
+		if ( preg_match( '/^Bearer\s+(.+)$/i', (string) $request->get_header( 'authorization' ), $match ) ) {
+			$given = trim( $match[1] );
+		} elseif ( is_scalar( $request->get_param( 'token' ) ) ) {
+			$given = (string) $request->get_param( 'token' );
+		}
+
+		if ( '' === $saved || '' === $given || ! hash_equals( $saved, $given ) ) {
+			return $this->error( 'stcp_sf_webhook_denied', __( 'Not allowed.', 'storecockpit' ), 401 );
+		}
+
+		$params = (array) $request->get_json_params();
+		$params = $params ? $params : (array) $request->get_body_params();
+		$cid    = isset( $params['consignment_id'] ) && is_scalar( $params['consignment_id'] ) ? sanitize_text_field( (string) $params['consignment_id'] ) : '';
+		$status = isset( $params['status'] ) && is_scalar( $params['status'] ) ? sanitize_key( (string) $params['status'] ) : '';
+		$order  = Booking::find( 'steadfast', $cid );
+
+		if ( null !== $order && '' !== $status ) {
+			SteadfastCourier::apply_status( $order, $status );
+		}
+
+		return rest_ensure_response(
+			array(
+				'status'  => 'success',
+				'message' => 'Webhook received successfully.',
+			)
+		);
 	}
 }

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T05:30:59+00:00\n"
+"POT-Creation-Date: 2026-10-20T05:44:14+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: zh_CN\n"
@@ -485,7 +485,7 @@ msgid "Date"
 msgstr "日期"
 
 #: modules/analytics/Export.php:99 modules/dashboard/Module.php:95
-#: modules/shipping/Module.php:47 modules/shipping/Module.php:191
+#: modules/shipping/Module.php:47 modules/shipping/Module.php:226
 msgid "Status"
 msgstr "状态"
 
@@ -1487,7 +1487,7 @@ msgid "Please write a note first."
 msgstr "请先填写备注。"
 
 #: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
-#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:276
+#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:320
 msgid "This order does not exist."
 msgstr "此订单不存在。"
 
@@ -2870,62 +2870,149 @@ msgstr "快递"
 
 #: modules/shipping/Module.php:125
 msgid ""
-"Open an order to send it to a courier. Add-on plugins can offer automatic "
-"booking with courier services."
-msgstr "打开订单即可将其发送给快递。附加插件可提供与快递服务的自动预约。"
+"Open an order to send it to a courier, or to save a tracking number by hand."
+msgstr "打开订单，将其发送给快递公司，或手动保存运单号。"
 
-#: modules/shipping/Module.php:180 modules/shipping/Module.php:196
+#: modules/shipping/Module.php:126 modules/shipping/SteadfastCourier.php:26
+msgid "Steadfast Courier"
+msgstr "Steadfast Courier"
+
+#: modules/shipping/Module.php:127
+msgid ""
+"Connect your Steadfast merchant account to book parcels from the order "
+"screen. You find the API key and the secret key in your Steadfast account, "
+"under API settings."
+msgstr "连接您的 Steadfast 商家账户，即可在订单页面预约包裹。API 密钥和私密密钥在您的 Steadfast 账户的 API 设置中。"
+
+#: modules/shipping/Module.php:128
+msgid "API key"
+msgstr "API 密钥"
+
+#: modules/shipping/Module.php:129
+msgid "Secret key"
+msgstr "私密密钥"
+
+#: modules/shipping/Module.php:130
+msgid "The keys stay on your site and are never shown again."
+msgstr "密钥只保存在您的网站上，不会再次显示。"
+
+#: modules/shipping/Module.php:131
+msgid "Save and test"
+msgstr "保存并测试"
+
+#: modules/shipping/Module.php:132
+msgid "Connected"
+msgstr "已连接"
+
+#: modules/shipping/Module.php:133
+msgid "Not connected"
+msgstr "未连接"
+
+#. translators: %s: last four characters of the API key
+#: modules/shipping/Module.php:135
+msgid "API key ending in %s"
+msgstr "以 %s 结尾的 API 密钥"
+
+#: modules/shipping/Module.php:136
+msgid "Check balance"
+msgstr "查看余额"
+
+#. translators: %s: the account balance with its currency
+#: modules/shipping/Module.php:138
+msgid "Balance: %s"
+msgstr "余额：%s"
+
+#: modules/shipping/Module.php:139
+msgid "Steadfast is connected"
+msgstr "Steadfast 已连接"
+
+#: modules/shipping/Module.php:140
+msgid "Steadfast disconnected"
+msgstr "Steadfast 已断开"
+
+#: modules/shipping/Module.php:141
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: modules/shipping/Module.php:142
+msgid "Disconnect Steadfast?"
+msgstr "断开 Steadfast？"
+
+#: modules/shipping/Module.php:143
+msgid ""
+"The keys are removed from your site. Parcels already sent are not affected."
+msgstr "密钥将从您的网站中删除。已发出的包裹不受影响。"
+
+#: modules/shipping/Module.php:144
+msgid "Automatic status updates (optional)"
+msgstr "自动状态更新（可选）"
+
+#: modules/shipping/Module.php:145
+msgid ""
+"In your Steadfast account, set this web address and token as the webhook, "
+"and Steadfast tells your store when a parcel is delivered or cancelled."
+msgstr "在您的 Steadfast 账户中，把此网址和令牌设为 Webhook，包裹签收或取消时 Steadfast 会通知您的商店。"
+
+#: modules/shipping/Module.php:146
+msgid "Web address"
+msgstr "网址"
+
+#: modules/shipping/Module.php:147
+msgid "Token"
+msgstr "令牌"
+
+#: modules/shipping/Module.php:215 modules/shipping/Module.php:231
 msgid "Courier"
 msgstr "快递"
 
-#: modules/shipping/Module.php:184
+#: modules/shipping/Module.php:219
 msgid "Tracking"
 msgstr "跟踪"
 
-#: modules/shipping/Module.php:203
+#: modules/shipping/Module.php:238
 msgid "Check courier status"
 msgstr "查询快递状态"
 
-#: modules/shipping/Module.php:213
+#: modules/shipping/Module.php:248
 msgid "Cancel at courier"
 msgstr "在快递处取消"
 
-#: modules/shipping/Module.php:213
+#: modules/shipping/Module.php:248
 msgid "Remove courier details"
 msgstr "移除快递信息"
 
-#: modules/shipping/Module.php:220
+#: modules/shipping/Module.php:255
 msgid "Cancel this parcel?"
 msgstr "取消此包裹？"
 
-#: modules/shipping/Module.php:221
+#: modules/shipping/Module.php:256
 msgid "The courier will be told to stop this delivery."
 msgstr "将通知快递停止此次配送。"
 
-#: modules/shipping/Module.php:222
+#: modules/shipping/Module.php:257
 msgid "Cancel parcel"
 msgstr "取消包裹"
 
-#: modules/shipping/Module.php:234
+#: modules/shipping/Module.php:269
 msgid "Add courier tracking"
 msgstr "添加快递跟踪"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:234
+#: modules/shipping/Module.php:269
 msgid "Send to %s"
 msgstr "发送至 %s"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:245
+#: modules/shipping/Module.php:280
 msgid "Send to %s?"
 msgstr "发送至 %s？"
 
 #. translators: %s: courier name
-#: modules/shipping/Module.php:246
+#: modules/shipping/Module.php:281
 msgid "The parcel is booked with the courier now. This may cost money."
 msgstr "包裹将立即向快递预约。这可能会产生费用。"
 
-#: modules/shipping/Module.php:247
+#: modules/shipping/Module.php:282
 msgid "Send"
 msgstr "发送"
 
@@ -2933,7 +3020,7 @@ msgstr "发送"
 msgid "Delivery charge"
 msgstr "运费"
 
-#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:175
+#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:219
 msgid "Choose a country you ship to."
 msgstr "请选择您配送到的国家/地区。"
 
@@ -2976,6 +3063,14 @@ msgstr "%s 属于多个分区。一个地区只能属于一个分区。"
 msgid "Free delivery"
 msgstr "免运费"
 
+#: modules/shipping/Rest.php:405
+msgid "Steadfast is not connected yet."
+msgstr "Steadfast 尚未连接。"
+
+#: modules/shipping/Rest.php:430
+msgid "Not allowed."
+msgstr "不允许。"
+
 #: modules/shipping/ShippingZones.php:90 modules/shipping/ShippingZones.php:114
 #: modules/shipping/ShippingZones.php:182
 msgid "Everywhere"
@@ -3005,6 +3100,114 @@ msgstr "区域列表已变化。请刷新页面后重试。"
 #: modules/shipping/ShippingZones.php:476
 msgid "The zone for everywhere else cannot be deleted."
 msgstr "“其他所有地区”的区域无法删除。"
+
+#: modules/shipping/Steadfast.php:137
+msgid "Enter both the API key and the secret key."
+msgstr "请同时填写 API 密钥和私密密钥。"
+
+#. translators: %s: the technical reason, e.g. "cURL error 28: Operation timed out"
+#: modules/shipping/Steadfast.php:162
+msgid "Could not reach Steadfast: %s"
+msgstr "无法连接 Steadfast：%s"
+
+#: modules/shipping/Steadfast.php:173
+msgid ""
+"Steadfast did not accept the keys. Check them in your Steadfast account."
+msgstr "Steadfast 没有接受这些密钥。请在您的 Steadfast 账户中核对。"
+
+#: modules/shipping/Steadfast.php:184
+msgid ""
+"Steadfast sent a reply this plugin does not understand. Please try again in "
+"a moment."
+msgstr "Steadfast 返回了此插件无法理解的回复。请稍后再试。"
+
+#: modules/shipping/SteadfastCourier.php:37
+msgid "Cash to collect (leave empty for the usual amount)"
+msgstr "代收款（留空则按通常金额）"
+
+#: modules/shipping/SteadfastCourier.php:43
+msgid "Note for the delivery person (optional)"
+msgstr "给派送员的备注（可选）"
+
+#: modules/shipping/SteadfastCourier.php:53
+msgid ""
+"Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on "
+"the order first."
+msgstr "Steadfast 需要 01XXXXXXXXX 这样的手机号。请先修正订单上的电话号码。"
+
+#: modules/shipping/SteadfastCourier.php:62
+msgid "The order needs the customer name and address before it can be sent."
+msgstr "订单发送前需要有客户姓名和地址。"
+
+#. translators: %s: Steadfast's own message
+#: modules/shipping/SteadfastCourier.php:102
+#: modules/shipping/SteadfastCourier.php:265
+#: modules/shipping/SteadfastCourier.php:271
+msgid "Steadfast did not take the parcel: %s"
+msgstr "Steadfast 未接收该包裹：%s"
+
+#. translators: %s: Steadfast's own message
+#: modules/shipping/SteadfastCourier.php:103
+#: modules/shipping/SteadfastCourier.php:274
+msgid "Steadfast did not take the parcel and gave no reason."
+msgstr "Steadfast 未接收该包裹，且未说明原因。"
+
+#: modules/shipping/SteadfastCourier.php:130
+msgid "This booking has no Steadfast consignment number."
+msgstr "此预约没有 Steadfast 的运单号。"
+
+#. translators: %s: the delivery status, e.g. "Delivered"
+#: modules/shipping/SteadfastCourier.php:175
+msgid "Steadfast: %s"
+msgstr "Steadfast：%s"
+
+#: modules/shipping/SteadfastCourier.php:186
+msgid "Waiting to be reviewed"
+msgstr "等待审核"
+
+#: modules/shipping/SteadfastCourier.php:187
+msgid "On its way"
+msgstr "运送中"
+
+#: modules/shipping/SteadfastCourier.php:188
+msgid "On hold"
+msgstr "暂停"
+
+#: modules/shipping/SteadfastCourier.php:189
+msgid "Delivered"
+msgstr "已送达"
+
+#: modules/shipping/SteadfastCourier.php:190
+msgid "Partly delivered"
+msgstr "部分送达"
+
+#: modules/shipping/SteadfastCourier.php:191
+msgid "Cancelled"
+msgstr "已取消"
+
+#: modules/shipping/SteadfastCourier.php:192
+msgid "Delivered, waiting for approval"
+msgstr "已送达，等待确认"
+
+#: modules/shipping/SteadfastCourier.php:193
+msgid "Partly delivered, waiting for approval"
+msgstr "部分送达，等待确认"
+
+#: modules/shipping/SteadfastCourier.php:194
+msgid "Cancelled, waiting for approval"
+msgstr "已取消，等待确认"
+
+#: modules/shipping/SteadfastCourier.php:195
+msgid "Status unknown, waiting for approval"
+msgstr "状态未知，等待确认"
+
+#: modules/shipping/SteadfastCourier.php:196
+msgid "Status unknown"
+msgstr "状态未知"
+
+#: modules/shipping/SteadfastCourier.php:213
+msgid "Enter the cash to collect as a number, like 1250 (or 0 for none)."
+msgstr "请用数字输入代收款，例如 1250（没有则填 0）。"
 
 #: modules/stock-history/Module.php:45
 msgid "No stock changes recorded yet. Changes are recorded from now on."
@@ -3073,6 +3276,11 @@ msgid ""
 "StoreCockpit is installed twice and both copies are switched on. Please "
 "deactivate one of them."
 msgstr "StoreCockpit 被安装了两次，且两份都已启用。请停用其中一份。"
+
+#~ msgid ""
+#~ "Open an order to send it to a courier. Add-on plugins can offer automatic "
+#~ "booking with courier services."
+#~ msgstr "打开订单即可将其发送给快递。附加插件可提供与快递服务的自动预约。"
 
 #~ msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
 #~ msgstr "StoreCockpit Pro – WooCommerce 一体化店铺管理器"

@@ -49,7 +49,8 @@ Everything is a module you can switch on or off. A switched-off module loads no 
 **Delivery and couriers**
 
 * Delivery charge by district or area (for example inside and outside Dhaka) as a WooCommerce shipping method, with an optional free-delivery amount.
-* Delivery zones with their own charges, managed in the panel, and a courier name and tracking number on each order. Couriers can be added by other plugins through a documented interface.
+* Delivery zones with their own charges, managed in the panel.
+* Send an order to Steadfast Courier from the order screen with one tap (connect your Steadfast account once under Delivery), check the parcel's delivery status, or let Steadfast report it automatically. Save the tracking number of any other courier by hand. Other couriers can be added by plugins through a documented interface.
 
 **Analytics**
 
@@ -59,7 +60,7 @@ Everything is a module you can switch on or off. A switched-off module loads no 
 
 **StoreCockpit Pro**
 
-The Pro edition adds bulk edit, product import and export, variable products, stock history and thermal receipts, and is where one-click courier booking and stronger fake-order checks will come. The free edition is complete on its own and has no time limit.
+The Pro edition adds bulk edit, product import and export, variable products, stock history and thermal receipts, and is where stronger fake-order checks will come. The free edition is complete on its own and has no time limit.
 
 **Works like an app**
 
@@ -86,7 +87,7 @@ On a phone, open the same page and use your browser's "Add to Home Screen".
 
 = What is the difference between StoreCockpit and StoreCockpit Pro? =
 
-The free plugin is complete on its own and has no time limit. Pro adds bulk edit, product import and export, variable products, stock history and thermal receipts, and is where one-click courier booking and stronger fake-order checks will come. Pro is a separate plugin; you can keep both installed and switched on, and while Pro is on, the free plugin pauses itself and Pro does the work.
+The free plugin is complete on its own and has no time limit. Pro adds bulk edit, product import and export, variable products, stock history and thermal receipts, and is where stronger fake-order checks will come. Pro is a separate plugin; you can keep both installed and switched on, and while Pro is on, the free plugin pauses itself and Pro does the work.
 
 = Does Analytics need anything special? =
 
@@ -114,14 +115,23 @@ Nothing is deleted by default. In the General settings you can choose to remove 
 
 == Privacy ==
 
-StoreCockpit does not send any data to external servers, does not load scripts, fonts or images from other sites, and does not track visitors.
+StoreCockpit does not load scripts, fonts or images from other sites and does not track visitors. It contacts an outside service only when you connect a courier (see External services).
 
 It stores this on your own site:
 
 * The blocklist you create (phone numbers, IP addresses or email addresses and your reason).
 * While the fake-order module is active, the phone number (in a standard form) and the visitor's IP address are saved with each new order as order meta, so repeat orders can be counted. Please mention this in your store's privacy policy.
-* Courier name and tracking number you enter for an order.
+* Courier name and tracking number you enter for an order, and, if you connect Steadfast Courier, your Steadfast API key and secret key (stored in the options table of your own site).
 * Its settings.
+
+== External services ==
+
+**Steadfast Courier** (optional; nothing is sent until you save your Steadfast keys under Delivery). It books parcels and tells you their delivery status.
+
+* When: when you save the keys (a balance request), when you press "Check balance", when you send an order to Steadfast Courier, and when you check a parcel's status.
+* What is sent: your API key and secret key (as request headers); for a parcel, the order number (as the invoice code), the customer's name, mobile number and delivery address, the amount to collect and the delivery note. Nothing else.
+* Where: Steadfast Courier's merchant API at portal.packzy.com, run by Steadfast Courier Ltd (https://steadfast.com.bd/). Their terms and privacy policy are on their website.
+* Coming back: if you set the web address and token shown under Delivery as the webhook in your Steadfast account, Steadfast sends the consignment number and the new status to your site when a parcel changes state. Requests without the token are refused.
 
 == Source code ==
 

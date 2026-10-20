@@ -1086,6 +1086,8 @@ export function TextField( {
 	inputMode,
 	type = 'text',
 	placeholder,
+	inputProps = {},
+	readOnly = false,
 } ) {
 	return (
 		<div className="stcp-field">
@@ -1108,8 +1110,10 @@ export function TextField( {
 					type={ type }
 					inputMode={ inputMode }
 					placeholder={ placeholder }
+					readOnly={ readOnly }
 					value={ value ?? '' }
 					onChange={ ( event ) => onChange( event.target.value ) }
+					{ ...inputProps }
 				/>
 			) }
 			{ help && <div className="stcp-muted">{ help }</div> }
