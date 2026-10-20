@@ -130,7 +130,7 @@ It stores this on your own site:
 
 * When: when you save the keys (a balance request), when you press "Check balance", when you send an order to Steadfast Courier, and when you check a parcel's status.
 * What is sent: your API key and secret key (as request headers); for a parcel, the order number (as the invoice code), the customer's name, mobile number and delivery address, the amount to collect and the delivery note. Nothing else.
-* Where: Steadfast Courier's merchant API at portal.packzy.com, run by Steadfast Courier Ltd (https://steadfast.com.bd/). Their terms and privacy policy are on their website.
+* Where: Steadfast Courier's merchant API at portal.packzy.com, run by Steadfast Courier Ltd (https://steadfast.com.bd/). Terms of service: https://steadfast.com.bd/terms-and-condition - Privacy policy: https://steadfast.com.bd/privacy
 * Coming back: if you set the web address and token shown under Delivery as the webhook in your Steadfast account, Steadfast sends the consignment number and the new status to your site when a parcel changes state. Requests without the token are refused.
 
 == Source code ==
