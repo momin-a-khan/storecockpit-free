@@ -18,36 +18,42 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Lite and Pro are the same plugin in two builds. Both can be installed side by side; only one can be active.
-// Activating one switches the other off (this runs even when the other one is already loaded, which is why it is
-// registered before the check below).
-register_activation_hook(
-	__FILE__,
-	static function () {
-		$self   = plugin_basename( __FILE__ );
-		$others = array();
+// Lite and Pro are the same plugin in two builds. Both can be installed and both can be switched on: when Pro is on,
+// Lite steps aside (it loads nothing and its row on the Plugins screen says so), so there is never a second copy of the
+// code. The Pro build is the one that has the folder modules/products-pro.
+$stcp_is_pro = is_dir( plugin_dir_path( __FILE__ ) . 'modules/products-pro' );
 
-		foreach ( (array) get_option( 'active_plugins', array() ) as $active ) {
-			if ( $active !== $self && 'storecockpit.php' === basename( $active ) ) {
-				$others[] = $active;
-			}
-		}
+if ( ! $stcp_is_pro ) {
+	foreach ( (array) get_option( 'active_plugins', array() ) as $stcp_active ) {
+		if ( plugin_basename( __FILE__ ) !== $stcp_active && 'storecockpit.php' === basename( $stcp_active ) && is_dir( WP_PLUGIN_DIR . '/' . dirname( $stcp_active ) . '/modules/products-pro' ) ) {
+			add_filter(
+				'plugin_row_meta',
+				static function ( $meta, $file ) {
+					if ( plugin_basename( __FILE__ ) === $file ) {
+						$meta[] = esc_html__( 'Paused: StoreCockpit Pro is active and does the work.', 'storecockpit' );
+					}
 
-		if ( $others ) {
-			deactivate_plugins( $others );
+					return $meta;
+				},
+				10,
+				2
+			);
+
+			return;
 		}
 	}
-);
+}
 
-// If the other edition is somehow active and loaded first (for example both were switched on from the command
-// line), it wins, and this one says so instead of loading a second copy of the same code.
+// Two copies of the same edition (for example the same plugin in two folders): the first one wins, the second says so.
 if ( defined( 'STCP_VERSION' ) ) {
-	add_action(
-		'admin_notices',
-		static function () {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please deactivate one of them.', 'storecockpit' ) . '</p></div>';
-		}
-	);
+	if ( is_dir( STCP_PATH . 'modules/products-pro' ) === $stcp_is_pro ) {
+		add_action(
+			'admin_notices',
+			static function () {
+				echo '<div class="notice notice-error"><p>' . esc_html__( 'StoreCockpit is installed twice and both copies are switched on. Please deactivate one of them.', 'storecockpit' ) . '</p></div>';
+			}
+		);
+	}
 	return;
 }
 
