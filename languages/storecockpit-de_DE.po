@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
+"POT-Creation-Date: 2026-10-20T07:04:52+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: de_DE\n"
@@ -183,7 +183,7 @@ msgid "Close"
 msgstr "Schließen"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:65
 #: modules/fake-order/Module.php:80 modules/products/Module.php:86
 #: modules/products/Module.php:151 modules/receipts/Module.php:80
 #: modules/shipping/Module.php:85 modules/stock/Module.php:58
@@ -350,16 +350,18 @@ msgstr ""
 "Importieren Sie Produkte aus einer Datei, exportieren Sie sie und legen Sie "
 "Produkte mit Varianten wie Größe und Farbe an."
 
-#: includes/Edition.php:47 modules/courier-score/Module.php:27
-#: modules/courier-score/Module.php:56
+#: includes/Edition.php:47 modules/courier-score/Module.php:30
+#: modules/courier-score/Module.php:59
 msgid "Customer delivery history"
 msgstr "Zustellhistorie des Kunden"
 
-#: includes/Edition.php:48 modules/courier-score/Module.php:31
+#: includes/Edition.php:48 modules/courier-score/Module.php:34
 msgid ""
 "See how many of a customer's earlier parcels Steadfast delivered, on every "
 "order, and put risky orders on hold."
-msgstr "Sehen Sie bei jeder Bestellung, wie viele frühere Pakete des Kunden Steadfast zugestellt hat, und stellen Sie riskante Bestellungen zurück."
+msgstr ""
+"Sehen Sie bei jeder Bestellung, wie viele frühere Pakete des Kunden "
+"Steadfast zugestellt hat, und stellen Sie riskante Bestellungen zurück."
 
 #: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
@@ -1330,95 +1332,121 @@ msgstr "Bestellnotizen"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "Bitte geben Sie eine gültige Mobilnummer ein, z. B. 01712345678."
 
-#: modules/courier-score/Module.php:57
+#: modules/courier-score/Module.php:60
 msgid "Check new orders automatically"
 msgstr "Neue Bestellungen automatisch prüfen"
 
-#: modules/courier-score/Module.php:58
+#: modules/courier-score/Module.php:61
 msgid ""
 "When an order comes in, Steadfast is asked how many of the customer's "
 "earlier parcels were delivered, and the answer is noted on the order."
-msgstr "Wenn eine Bestellung eingeht, wird Steadfast gefragt, wie viele frühere Pakete des Kunden zugestellt wurden, und die Antwort wird an der Bestellung vermerkt."
+msgstr ""
+"Wenn eine Bestellung eingeht, wird Steadfast gefragt, wie viele frühere "
+"Pakete des Kunden zugestellt wurden, und die Antwort wird an der Bestellung "
+"vermerkt."
 
-#: modules/courier-score/Module.php:59
+#: modules/courier-score/Module.php:62
 msgid "Put risky orders on hold"
 msgstr "Riskante Bestellungen zurückstellen"
 
-#: modules/courier-score/Module.php:60
+#: modules/courier-score/Module.php:63
 msgid ""
 "A new order whose customer's delivery rate is below the number below is put "
 "on hold, so you can call the customer first."
-msgstr "Eine neue Bestellung, deren Kunde eine Zustellquote unter der Zahl unten hat, wird zurückgestellt, damit Sie den Kunden zuerst anrufen können."
+msgstr ""
+"Eine neue Bestellung, deren Kunde eine Zustellquote unter der Zahl unten "
+"hat, wird zurückgestellt, damit Sie den Kunden zuerst anrufen können."
 
-#: modules/courier-score/Module.php:61
+#: modules/courier-score/Module.php:64
 msgid "Risky below (percent)"
 msgstr "Riskant unter (Prozent)"
 
-#: modules/courier-score/Module.php:102
+#: modules/courier-score/Module.php:105
 msgid "Delivery success rate"
 msgstr "Zustellerfolgsquote"
 
-#: modules/courier-score/Module.php:103
+#: modules/courier-score/Module.php:106
 msgid "No earlier parcels"
 msgstr "Keine früheren Pakete"
 
-#: modules/courier-score/Module.php:108
+#: modules/courier-score/Module.php:111
 msgid "Parcels"
 msgstr "Pakete"
 
-#: modules/courier-score/Module.php:114
+#: modules/courier-score/Module.php:117
 #: modules/shipping/SteadfastCourier.php:189
 msgid "Delivered"
 msgstr "Zugestellt"
 
-#: modules/courier-score/Module.php:120
+#: modules/courier-score/Module.php:123
 #: modules/shipping/SteadfastCourier.php:191
 msgid "Cancelled"
 msgstr "Storniert"
 
-#: modules/courier-score/Module.php:125
+#: modules/courier-score/Module.php:128
 msgid "Checked"
 msgstr "Geprüft"
 
-#: modules/courier-score/Module.php:130
+#: modules/courier-score/Module.php:133
 msgid "Delivery history (Steadfast)"
 msgstr "Zustellhistorie (Steadfast)"
 
 #. translators: %s: percent, e.g. 35%
-#: modules/courier-score/Module.php:138
+#: modules/courier-score/Module.php:141
 msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
 msgstr "Nur %s der früheren Steadfast-Pakete dieses Kunden wurden zugestellt."
 
 #. translators: %s: percent, e.g. 35%
-#: modules/courier-score/Module.php:138
+#: modules/courier-score/Module.php:141
 msgid "About %s of this customer's earlier Steadfast parcels were delivered."
 msgstr "Etwa %s der früheren Steadfast-Pakete dieses Kunden wurden zugestellt."
 
-#: modules/courier-score/Module.php:148
+#: modules/courier-score/Module.php:161
 msgid "Check delivery history again"
 msgstr "Zustellhistorie erneut prüfen"
 
-#: modules/courier-score/Module.php:148
+#: modules/courier-score/Module.php:161
 msgid "Check delivery history"
 msgstr "Zustellhistorie prüfen"
 
-#: modules/courier-score/Module.php:182
+#: modules/courier-score/Module.php:190 modules/fake-order/Module.php:128
+msgid "Block this phone"
+msgstr "Diese Telefonnummer sperren"
+
+#: modules/courier-score/Module.php:198
+msgid "Block this phone?"
+msgstr "Dieses Telefon sperren?"
+
+#: modules/courier-score/Module.php:199
+msgid ""
+"New orders from this number are refused. You can unblock it later under "
+"Blocklist."
+msgstr "Neue Bestellungen von dieser Nummer werden abgelehnt. Sie können sie später unter Sperrliste wieder freigeben."
+
+#: modules/courier-score/Module.php:200 modules/fake-order/Module.php:65
+msgid "Block"
+msgstr "Sperren"
+
+#: modules/courier-score/Module.php:226
 msgid "Delivery success rate (Steadfast)"
 msgstr "Zustellerfolgsquote (Steadfast)"
 
-#: modules/courier-score/Module.php:216
+#: modules/courier-score/Module.php:260
 msgid "Steadfast delivery history: no earlier parcels for this customer."
-msgstr "Steadfast-Zustellhistorie: Für diesen Kunden gibt es keine früheren Pakete."
+msgstr ""
+"Steadfast-Zustellhistorie: Für diesen Kunden gibt es keine früheren Pakete."
 
 #. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
-#: modules/courier-score/Module.php:224
+#: modules/courier-score/Module.php:268
 msgid ""
 "Steadfast delivery history: %s of this customer's earlier parcels were "
 "delivered."
-msgstr "Steadfast-Zustellhistorie: %s der früheren Pakete dieses Kunden wurden zugestellt."
+msgstr ""
+"Steadfast-Zustellhistorie: %s der früheren Pakete dieses Kunden wurden "
+"zugestellt."
 
 #. translators: 1: delivery success rate, 2: the limit set in the settings
-#: modules/courier-score/Module.php:234
+#: modules/courier-score/Module.php:278
 msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
 msgstr "Zurückgestellt: Die Zustellerfolgsquote (%1$s) liegt unter %2$s."
 
@@ -1738,10 +1766,6 @@ msgstr "Telefon, IP-Adresse oder E-Mail"
 msgid "Reason (optional)"
 msgstr "Grund (optional)"
 
-#: modules/fake-order/Module.php:65
-msgid "Block"
-msgstr "Sperren"
-
 #: modules/fake-order/Module.php:66
 msgid "Blocked"
 msgstr "Gesperrt"
@@ -1815,10 +1839,6 @@ msgstr "Stornierte, fehlgeschlagene und erstattete Bestellungen zählen nicht."
 #: modules/fake-order/Module.php:84
 msgid "Leave empty to use a polite default message."
 msgstr "Leer lassen, um eine höfliche Standardnachricht zu verwenden."
-
-#: modules/fake-order/Module.php:128
-msgid "Block this phone"
-msgstr "Diese Telefonnummer sperren"
 
 #: modules/fake-order/Module.php:128
 msgid "Unblock this phone"

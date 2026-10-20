@@ -215,6 +215,46 @@ function ExtraActions( { actions, run } ) {
 	);
 }
 
+/** A button inside a notice (for example "Block this phone" under a delivery-history warning). It may ask first. */
+function NoticeAction( { action, run } ) {
+	const [ open, setOpen ] = useState( false );
+	const [ busy, setBusy ] = useState( false );
+
+	const go = async () => {
+		setBusy( true );
+		try {
+			await run( action );
+		} catch {
+			// run() already showed why.
+		} finally {
+			setBusy( false );
+		}
+	};
+
+	return (
+		<div className="stcp-notice__action">
+			<button
+				type="button"
+				className="stcp-btn stcp-btn--small stcp-btn--danger-soft"
+				disabled={ busy }
+				onClick={ () => ( action.confirm ? setOpen( true ) : go() ) }
+			>
+				{ action.label }
+			</button>
+			{ open && action.confirm && (
+				<ConfirmSheet
+					title={ action.confirm.title }
+					text={ action.confirm.text }
+					confirmLabel={ action.confirm.label }
+					tone="danger"
+					onConfirm={ () => run( action ) }
+					onClose={ () => setOpen( false ) }
+				/>
+			) }
+		</div>
+	);
+}
+
 /** Info blocks other modules add (e.g. the courier booking). */
 function ExtraSections( { sections } ) {
 	return sections.map( ( section ) => (
@@ -385,6 +425,12 @@ function OrderDetail( { id } ) {
 						role="status"
 					>
 						{ notice.text }
+						{ notice.action && (
+							<NoticeAction
+								action={ notice.action }
+								run={ run }
+							/>
+						) }
 					</div>
 				) ) }
 				<ExtraActions actions={ order.actions || [] } run={ run } />

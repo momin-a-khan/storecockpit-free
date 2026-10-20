@@ -4684,3 +4684,7 @@ html.stcp-switching .stcp-main {
 	padding-top: 16px;
 	border-top: 1px solid var(--stcp-border);
 }
+
+.stcp-notice__action {
+	margin-top: 8px;
+}

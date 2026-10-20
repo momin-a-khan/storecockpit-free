@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
+"POT-Creation-Date: 2026-10-20T07:04:52+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: tr_TR\n"
@@ -175,7 +175,7 @@ msgid "Close"
 msgstr "Kapat"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:65
 #: modules/fake-order/Module.php:80 modules/products/Module.php:86
 #: modules/products/Module.php:151 modules/receipts/Module.php:80
 #: modules/shipping/Module.php:85 modules/stock/Module.php:58
@@ -341,16 +341,18 @@ msgstr ""
 "Ürünleri dosyadan içe aktarın, dışa aktarın ve beden ve renk gibi "
 "varyasyonlu ürünler oluşturun."
 
-#: includes/Edition.php:47 modules/courier-score/Module.php:27
-#: modules/courier-score/Module.php:56
+#: includes/Edition.php:47 modules/courier-score/Module.php:30
+#: modules/courier-score/Module.php:59
 msgid "Customer delivery history"
 msgstr "Müşterinin teslimat geçmişi"
 
-#: includes/Edition.php:48 modules/courier-score/Module.php:31
+#: includes/Edition.php:48 modules/courier-score/Module.php:34
 msgid ""
 "See how many of a customer's earlier parcels Steadfast delivered, on every "
 "order, and put risky orders on hold."
-msgstr "Her siparişte müşterinin önceki paketlerinden kaçını Steadfast'ın teslim ettiğini görün ve riskli siparişleri beklemeye alın."
+msgstr ""
+"Her siparişte müşterinin önceki paketlerinden kaçını Steadfast'ın teslim "
+"ettiğini görün ve riskli siparişleri beklemeye alın."
 
 #: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
@@ -1313,97 +1315,124 @@ msgstr "Sipariş notları"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "Lütfen 01712345678 gibi geçerli bir cep telefonu numarası girin."
 
-#: modules/courier-score/Module.php:57
+#: modules/courier-score/Module.php:60
 msgid "Check new orders automatically"
 msgstr "Yeni siparişleri otomatik kontrol et"
 
-#: modules/courier-score/Module.php:58
+#: modules/courier-score/Module.php:61
 msgid ""
 "When an order comes in, Steadfast is asked how many of the customer's "
 "earlier parcels were delivered, and the answer is noted on the order."
-msgstr "Bir sipariş geldiğinde Steadfast'a müşterinin önceki paketlerinden kaçının teslim edildiği sorulur ve yanıt siparişe not edilir."
+msgstr ""
+"Bir sipariş geldiğinde Steadfast'a müşterinin önceki paketlerinden kaçının "
+"teslim edildiği sorulur ve yanıt siparişe not edilir."
 
-#: modules/courier-score/Module.php:59
+#: modules/courier-score/Module.php:62
 msgid "Put risky orders on hold"
 msgstr "Riskli siparişleri beklemeye al"
 
-#: modules/courier-score/Module.php:60
+#: modules/courier-score/Module.php:63
 msgid ""
 "A new order whose customer's delivery rate is below the number below is put "
 "on hold, so you can call the customer first."
-msgstr "Müşterisinin teslimat oranı aşağıdaki sayının altında olan yeni sipariş beklemeye alınır, böylece önce müşteriyi arayabilirsiniz."
+msgstr ""
+"Müşterisinin teslimat oranı aşağıdaki sayının altında olan yeni sipariş "
+"beklemeye alınır, böylece önce müşteriyi arayabilirsiniz."
 
-#: modules/courier-score/Module.php:61
+#: modules/courier-score/Module.php:64
 msgid "Risky below (percent)"
 msgstr "Şunun altı riskli (yüzde)"
 
-#: modules/courier-score/Module.php:102
+#: modules/courier-score/Module.php:105
 msgid "Delivery success rate"
 msgstr "Teslimat başarı oranı"
 
-#: modules/courier-score/Module.php:103
+#: modules/courier-score/Module.php:106
 msgid "No earlier parcels"
 msgstr "Önceki paket yok"
 
-#: modules/courier-score/Module.php:108
+#: modules/courier-score/Module.php:111
 msgid "Parcels"
 msgstr "Paketler"
 
-#: modules/courier-score/Module.php:114
+#: modules/courier-score/Module.php:117
 #: modules/shipping/SteadfastCourier.php:189
 msgid "Delivered"
 msgstr "Teslim edildi"
 
-#: modules/courier-score/Module.php:120
+#: modules/courier-score/Module.php:123
 #: modules/shipping/SteadfastCourier.php:191
 msgid "Cancelled"
 msgstr "İptal edildi"
 
-#: modules/courier-score/Module.php:125
+#: modules/courier-score/Module.php:128
 msgid "Checked"
 msgstr "Kontrol edildi"
 
-#: modules/courier-score/Module.php:130
+#: modules/courier-score/Module.php:133
 msgid "Delivery history (Steadfast)"
 msgstr "Teslimat geçmişi (Steadfast)"
 
 #. translators: %s: percent, e.g. 35%
-#: modules/courier-score/Module.php:138
+#: modules/courier-score/Module.php:141
 msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
-msgstr "Bu müşterinin önceki Steadfast paketlerinin yalnızca %s kadarı teslim edildi."
+msgstr ""
+"Bu müşterinin önceki Steadfast paketlerinin yalnızca %s kadarı teslim edildi."
 
 #. translators: %s: percent, e.g. 35%
-#: modules/courier-score/Module.php:138
+#: modules/courier-score/Module.php:141
 msgid "About %s of this customer's earlier Steadfast parcels were delivered."
-msgstr "Bu müşterinin önceki Steadfast paketlerinin yaklaşık %s kadarı teslim edildi."
+msgstr ""
+"Bu müşterinin önceki Steadfast paketlerinin yaklaşık %s kadarı teslim edildi."
 
-#: modules/courier-score/Module.php:148
+#: modules/courier-score/Module.php:161
 msgid "Check delivery history again"
 msgstr "Teslimat geçmişini yeniden kontrol et"
 
-#: modules/courier-score/Module.php:148
+#: modules/courier-score/Module.php:161
 msgid "Check delivery history"
 msgstr "Teslimat geçmişini kontrol et"
 
-#: modules/courier-score/Module.php:182
+#: modules/courier-score/Module.php:190 modules/fake-order/Module.php:128
+msgid "Block this phone"
+msgstr "Bu telefonu engelle"
+
+#: modules/courier-score/Module.php:198
+msgid "Block this phone?"
+msgstr "Bu telefon engellensin mi?"
+
+#: modules/courier-score/Module.php:199
+msgid ""
+"New orders from this number are refused. You can unblock it later under "
+"Blocklist."
+msgstr "Bu numaradan gelen yeni siparişler reddedilir. Daha sonra Engel listesinden engeli kaldırabilirsiniz."
+
+#: modules/courier-score/Module.php:200 modules/fake-order/Module.php:65
+msgid "Block"
+msgstr "Engelle"
+
+#: modules/courier-score/Module.php:226
 msgid "Delivery success rate (Steadfast)"
 msgstr "Teslimat başarı oranı (Steadfast)"
 
-#: modules/courier-score/Module.php:216
+#: modules/courier-score/Module.php:260
 msgid "Steadfast delivery history: no earlier parcels for this customer."
 msgstr "Steadfast teslimat geçmişi: bu müşterinin önceki paketi yok."
 
 #. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
-#: modules/courier-score/Module.php:224
+#: modules/courier-score/Module.php:268
 msgid ""
 "Steadfast delivery history: %s of this customer's earlier parcels were "
 "delivered."
-msgstr "Steadfast teslimat geçmişi: bu müşterinin önceki paketlerinin %s kadarı teslim edildi."
+msgstr ""
+"Steadfast teslimat geçmişi: bu müşterinin önceki paketlerinin %s kadarı "
+"teslim edildi."
 
 #. translators: 1: delivery success rate, 2: the limit set in the settings
-#: modules/courier-score/Module.php:234
+#: modules/courier-score/Module.php:278
 msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
-msgstr "Beklemeye alındı: teslimat başarı oranı (%1$s), %2$s değerinin altında."
+msgstr ""
+"Beklemeye alındı: teslimat başarı oranı (%1$s), %2$s değerinin altında."
 
 #: modules/courier-score/Rest.php:36 modules/dashboard/OrdersRest.php:212
 #: modules/fake-order/Rest.php:158 modules/receipts/Receipt.php:33
@@ -1720,10 +1749,6 @@ msgstr "Telefon, IP adresi veya e-posta"
 msgid "Reason (optional)"
 msgstr "Neden (isteğe bağlı)"
 
-#: modules/fake-order/Module.php:65
-msgid "Block"
-msgstr "Engelle"
-
 #: modules/fake-order/Module.php:66
 msgid "Blocked"
 msgstr "Engellendi"
@@ -1797,10 +1822,6 @@ msgstr "İptal edilen, başarısız ve iade edilen siparişler sayılmaz."
 #: modules/fake-order/Module.php:84
 msgid "Leave empty to use a polite default message."
 msgstr "Kibar bir varsayılan mesaj kullanmak için boş bırakın."
-
-#: modules/fake-order/Module.php:128
-msgid "Block this phone"
-msgstr "Bu telefonu engelle"
 
 #: modules/fake-order/Module.php:128
 msgid "Unblock this phone"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
+"POT-Creation-Date: 2026-10-20T07:04:52+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: id_ID\n"
@@ -176,7 +176,7 @@ msgid "Close"
 msgstr "Tutup"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:65
 #: modules/fake-order/Module.php:80 modules/products/Module.php:86
 #: modules/products/Module.php:151 modules/receipts/Module.php:80
 #: modules/shipping/Module.php:85 modules/stock/Module.php:58
@@ -343,16 +343,18 @@ msgstr ""
 "Impor produk dari berkas, ekspor, dan buat produk dengan variasi seperti "
 "ukuran dan warna."
 
-#: includes/Edition.php:47 modules/courier-score/Module.php:27
-#: modules/courier-score/Module.php:56
+#: includes/Edition.php:47 modules/courier-score/Module.php:30
+#: modules/courier-score/Module.php:59
 msgid "Customer delivery history"
 msgstr "Riwayat pengiriman pelanggan"
 
-#: includes/Edition.php:48 modules/courier-score/Module.php:31
+#: includes/Edition.php:48 modules/courier-score/Module.php:34
 msgid ""
 "See how many of a customer's earlier parcels Steadfast delivered, on every "
 "order, and put risky orders on hold."
-msgstr "Lihat di setiap pesanan berapa paket sebelumnya milik pelanggan yang dikirim Steadfast, dan tahan pesanan berisiko."
+msgstr ""
+"Lihat di setiap pesanan berapa paket sebelumnya milik pelanggan yang dikirim "
+"Steadfast, dan tahan pesanan berisiko."
 
 #: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
@@ -1321,95 +1323,121 @@ msgstr "Catatan pesanan"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "Masukkan nomor ponsel yang valid, misalnya 01712345678."
 
-#: modules/courier-score/Module.php:57
+#: modules/courier-score/Module.php:60
 msgid "Check new orders automatically"
 msgstr "Periksa pesanan baru secara otomatis"
 
-#: modules/courier-score/Module.php:58
+#: modules/courier-score/Module.php:61
 msgid ""
 "When an order comes in, Steadfast is asked how many of the customer's "
 "earlier parcels were delivered, and the answer is noted on the order."
-msgstr "Saat pesanan masuk, Steadfast ditanya berapa paket sebelumnya milik pelanggan yang terkirim, dan jawabannya dicatat pada pesanan."
+msgstr ""
+"Saat pesanan masuk, Steadfast ditanya berapa paket sebelumnya milik "
+"pelanggan yang terkirim, dan jawabannya dicatat pada pesanan."
 
-#: modules/courier-score/Module.php:59
+#: modules/courier-score/Module.php:62
 msgid "Put risky orders on hold"
 msgstr "Tahan pesanan berisiko"
 
-#: modules/courier-score/Module.php:60
+#: modules/courier-score/Module.php:63
 msgid ""
 "A new order whose customer's delivery rate is below the number below is put "
 "on hold, so you can call the customer first."
-msgstr "Pesanan baru yang pelanggannya memiliki tingkat pengiriman di bawah angka di bawah ini ditahan, agar Anda bisa menelepon pelanggan terlebih dahulu."
+msgstr ""
+"Pesanan baru yang pelanggannya memiliki tingkat pengiriman di bawah angka di "
+"bawah ini ditahan, agar Anda bisa menelepon pelanggan terlebih dahulu."
 
-#: modules/courier-score/Module.php:61
+#: modules/courier-score/Module.php:64
 msgid "Risky below (percent)"
 msgstr "Berisiko di bawah (persen)"
 
-#: modules/courier-score/Module.php:102
+#: modules/courier-score/Module.php:105
 msgid "Delivery success rate"
 msgstr "Tingkat keberhasilan pengiriman"
 
-#: modules/courier-score/Module.php:103
+#: modules/courier-score/Module.php:106
 msgid "No earlier parcels"
 msgstr "Belum ada paket sebelumnya"
 
-#: modules/courier-score/Module.php:108
+#: modules/courier-score/Module.php:111
 msgid "Parcels"
 msgstr "Paket"
 
-#: modules/courier-score/Module.php:114
+#: modules/courier-score/Module.php:117
 #: modules/shipping/SteadfastCourier.php:189
 msgid "Delivered"
 msgstr "Terkirim"
 
-#: modules/courier-score/Module.php:120
+#: modules/courier-score/Module.php:123
 #: modules/shipping/SteadfastCourier.php:191
 msgid "Cancelled"
 msgstr "Dibatalkan"
 
-#: modules/courier-score/Module.php:125
+#: modules/courier-score/Module.php:128
 msgid "Checked"
 msgstr "Diperiksa"
 
-#: modules/courier-score/Module.php:130
+#: modules/courier-score/Module.php:133
 msgid "Delivery history (Steadfast)"
 msgstr "Riwayat pengiriman (Steadfast)"
 
 #. translators: %s: percent, e.g. 35%
-#: modules/courier-score/Module.php:138
+#: modules/courier-score/Module.php:141
 msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
 msgstr "Hanya %s paket Steadfast sebelumnya milik pelanggan ini yang terkirim."
 
 #. translators: %s: percent, e.g. 35%
-#: modules/courier-score/Module.php:138
+#: modules/courier-score/Module.php:141
 msgid "About %s of this customer's earlier Steadfast parcels were delivered."
-msgstr "Sekitar %s paket Steadfast sebelumnya milik pelanggan ini yang terkirim."
+msgstr ""
+"Sekitar %s paket Steadfast sebelumnya milik pelanggan ini yang terkirim."
 
-#: modules/courier-score/Module.php:148
+#: modules/courier-score/Module.php:161
 msgid "Check delivery history again"
 msgstr "Periksa lagi riwayat pengiriman"
 
-#: modules/courier-score/Module.php:148
+#: modules/courier-score/Module.php:161
 msgid "Check delivery history"
 msgstr "Periksa riwayat pengiriman"
 
-#: modules/courier-score/Module.php:182
+#: modules/courier-score/Module.php:190 modules/fake-order/Module.php:128
+msgid "Block this phone"
+msgstr "Blokir telepon ini"
+
+#: modules/courier-score/Module.php:198
+msgid "Block this phone?"
+msgstr "Blokir telepon ini?"
+
+#: modules/courier-score/Module.php:199
+msgid ""
+"New orders from this number are refused. You can unblock it later under "
+"Blocklist."
+msgstr "Pesanan baru dari nomor ini ditolak. Anda bisa membukanya lagi nanti di Daftar blokir."
+
+#: modules/courier-score/Module.php:200 modules/fake-order/Module.php:65
+msgid "Block"
+msgstr "Blokir"
+
+#: modules/courier-score/Module.php:226
 msgid "Delivery success rate (Steadfast)"
 msgstr "Tingkat keberhasilan pengiriman (Steadfast)"
 
-#: modules/courier-score/Module.php:216
+#: modules/courier-score/Module.php:260
 msgid "Steadfast delivery history: no earlier parcels for this customer."
-msgstr "Riwayat pengiriman Steadfast: pelanggan ini belum punya paket sebelumnya."
+msgstr ""
+"Riwayat pengiriman Steadfast: pelanggan ini belum punya paket sebelumnya."
 
 #. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
-#: modules/courier-score/Module.php:224
+#: modules/courier-score/Module.php:268
 msgid ""
 "Steadfast delivery history: %s of this customer's earlier parcels were "
 "delivered."
-msgstr "Riwayat pengiriman Steadfast: %s paket sebelumnya milik pelanggan ini terkirim."
+msgstr ""
+"Riwayat pengiriman Steadfast: %s paket sebelumnya milik pelanggan ini "
+"terkirim."
 
 #. translators: 1: delivery success rate, 2: the limit set in the settings
-#: modules/courier-score/Module.php:234
+#: modules/courier-score/Module.php:278
 msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
 msgstr "Ditahan: tingkat keberhasilan pengiriman (%1$s) di bawah %2$s."
 
@@ -1725,10 +1753,6 @@ msgstr "Telepon, alamat IP, atau email"
 msgid "Reason (optional)"
 msgstr "Alasan (opsional)"
 
-#: modules/fake-order/Module.php:65
-msgid "Block"
-msgstr "Blokir"
-
 #: modules/fake-order/Module.php:66
 msgid "Blocked"
 msgstr "Diblokir"
@@ -1803,10 +1827,6 @@ msgstr ""
 #: modules/fake-order/Module.php:84
 msgid "Leave empty to use a polite default message."
 msgstr "Biarkan kosong untuk menggunakan pesan bawaan yang sopan."
-
-#: modules/fake-order/Module.php:128
-msgid "Block this phone"
-msgstr "Blokir telepon ini"
 
 #: modules/fake-order/Module.php:128
 msgid "Unblock this phone"

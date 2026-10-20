@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit 0.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
-"POT-Creation-Date: 2026-10-20T06:23:38+00:00\n"
+"POT-Creation-Date: 2026-10-20T07:04:52+00:00\n"
 "PO-Revision-Date: 2026-10-04 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: Bengali\n"
@@ -175,7 +175,7 @@ msgid "Close"
 msgstr "বন্ধ করুন"
 
 #: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
-#: modules/checkout/Module.php:112 modules/courier-score/Module.php:62
+#: modules/checkout/Module.php:112 modules/courier-score/Module.php:65
 #: modules/fake-order/Module.php:80 modules/products/Module.php:86
 #: modules/products/Module.php:151 modules/receipts/Module.php:80
 #: modules/shipping/Module.php:85 modules/stock/Module.php:58
@@ -341,16 +341,18 @@ msgstr ""
 "ফাইল থেকে পণ্য ইমপোর্ট করুন, এক্সপোর্ট করুন, আর সাইজ ও রঙের মতো ভ্যারিয়েশনসহ পণ্য "
 "বানান।"
 
-#: includes/Edition.php:47 modules/courier-score/Module.php:27
-#: modules/courier-score/Module.php:56
+#: includes/Edition.php:47 modules/courier-score/Module.php:30
+#: modules/courier-score/Module.php:59
 msgid "Customer delivery history"
 msgstr "গ্রাহকের ডেলিভারির ইতিহাস"
 
-#: includes/Edition.php:48 modules/courier-score/Module.php:31
+#: includes/Edition.php:48 modules/courier-score/Module.php:34
 msgid ""
 "See how many of a customer's earlier parcels Steadfast delivered, on every "
 "order, and put risky orders on hold."
-msgstr "প্রতিটি অর্ডারে দেখুন গ্রাহকের আগের কতগুলো পার্সেল স্টেডফাস্ট পৌঁছে দিয়েছে, আর ঝুঁকিপূর্ণ অর্ডার স্থগিত রাখুন।"
+msgstr ""
+"প্রতিটি অর্ডারে দেখুন গ্রাহকের আগের কতগুলো পার্সেল স্টেডফাস্ট পৌঁছে দিয়েছে, আর ঝুঁকিপূর্ণ "
+"অর্ডার স্থগিত রাখুন।"
 
 #: includes/Edition.php:53 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
@@ -1302,95 +1304,117 @@ msgstr "অর্ডারের নোট"
 msgid "Please enter a valid mobile number, like 01712345678."
 msgstr "অনুগ্রহ করে একটি সঠিক মোবাইল নম্বর দিন, যেমন 01712345678।"
 
-#: modules/courier-score/Module.php:57
+#: modules/courier-score/Module.php:60
 msgid "Check new orders automatically"
 msgstr "নতুন অর্ডার নিজে থেকে যাচাই করুন"
 
-#: modules/courier-score/Module.php:58
+#: modules/courier-score/Module.php:61
 msgid ""
 "When an order comes in, Steadfast is asked how many of the customer's "
 "earlier parcels were delivered, and the answer is noted on the order."
-msgstr "অর্ডার এলে স্টেডফাস্টকে জিজ্ঞেস করা হয় গ্রাহকের আগের কতগুলো পার্সেল পৌঁছেছে, আর উত্তরটি অর্ডারে লিখে রাখা হয়।"
+msgstr ""
+"অর্ডার এলে স্টেডফাস্টকে জিজ্ঞেস করা হয় গ্রাহকের আগের কতগুলো পার্সেল পৌঁছেছে, আর "
+"উত্তরটি অর্ডারে লিখে রাখা হয়।"
 
-#: modules/courier-score/Module.php:59
+#: modules/courier-score/Module.php:62
 msgid "Put risky orders on hold"
 msgstr "ঝুঁকিপূর্ণ অর্ডার স্থগিত রাখুন"
 
-#: modules/courier-score/Module.php:60
+#: modules/courier-score/Module.php:63
 msgid ""
 "A new order whose customer's delivery rate is below the number below is put "
 "on hold, so you can call the customer first."
-msgstr "যে নতুন অর্ডারের গ্রাহকের ডেলিভারির হার নিচের সংখ্যার চেয়ে কম, সেটি স্থগিত থাকে, যাতে আগে গ্রাহককে ফোন করতে পারেন।"
+msgstr ""
+"যে নতুন অর্ডারের গ্রাহকের ডেলিভারির হার নিচের সংখ্যার চেয়ে কম, সেটি স্থগিত থাকে, "
+"যাতে আগে গ্রাহককে ফোন করতে পারেন।"
 
-#: modules/courier-score/Module.php:61
+#: modules/courier-score/Module.php:64
 msgid "Risky below (percent)"
 msgstr "ঝুঁকিপূর্ণ (শতাংশের নিচে)"
 
-#: modules/courier-score/Module.php:102
+#: modules/courier-score/Module.php:105
 msgid "Delivery success rate"
 msgstr "ডেলিভারি সাফল্যের হার"
 
-#: modules/courier-score/Module.php:103
+#: modules/courier-score/Module.php:106
 msgid "No earlier parcels"
 msgstr "আগের কোনো পার্সেল নেই"
 
-#: modules/courier-score/Module.php:108
+#: modules/courier-score/Module.php:111
 msgid "Parcels"
 msgstr "পার্সেল"
 
-#: modules/courier-score/Module.php:114
+#: modules/courier-score/Module.php:117
 #: modules/shipping/SteadfastCourier.php:189
 msgid "Delivered"
 msgstr "পৌঁছে গেছে"
 
-#: modules/courier-score/Module.php:120
+#: modules/courier-score/Module.php:123
 #: modules/shipping/SteadfastCourier.php:191
 msgid "Cancelled"
 msgstr "বাতিল"
 
-#: modules/courier-score/Module.php:125
+#: modules/courier-score/Module.php:128
 msgid "Checked"
 msgstr "যাচাই করা হয়েছে"
 
-#: modules/courier-score/Module.php:130
+#: modules/courier-score/Module.php:133
 msgid "Delivery history (Steadfast)"
 msgstr "ডেলিভারির ইতিহাস (স্টেডফাস্ট)"
 
 #. translators: %s: percent, e.g. 35%
-#: modules/courier-score/Module.php:138
+#: modules/courier-score/Module.php:141
 msgid "Only %s of this customer's earlier Steadfast parcels were delivered."
 msgstr "এই গ্রাহকের আগের স্টেডফাস্ট পার্সেলের মাত্র %s পৌঁছেছে।"
 
 #. translators: %s: percent, e.g. 35%
-#: modules/courier-score/Module.php:138
+#: modules/courier-score/Module.php:141
 msgid "About %s of this customer's earlier Steadfast parcels were delivered."
 msgstr "এই গ্রাহকের আগের স্টেডফাস্ট পার্সেলের প্রায় %s পৌঁছেছে।"
 
-#: modules/courier-score/Module.php:148
+#: modules/courier-score/Module.php:161
 msgid "Check delivery history again"
 msgstr "ডেলিভারির ইতিহাস আবার যাচাই করুন"
 
-#: modules/courier-score/Module.php:148
+#: modules/courier-score/Module.php:161
 msgid "Check delivery history"
 msgstr "ডেলিভারির ইতিহাস যাচাই করুন"
 
-#: modules/courier-score/Module.php:182
+#: modules/courier-score/Module.php:190 modules/fake-order/Module.php:128
+msgid "Block this phone"
+msgstr "এই ফোন ব্লক করুন"
+
+#: modules/courier-score/Module.php:198
+msgid "Block this phone?"
+msgstr "এই ফোন ব্লক করবেন?"
+
+#: modules/courier-score/Module.php:199
+msgid ""
+"New orders from this number are refused. You can unblock it later under "
+"Blocklist."
+msgstr "এই নম্বর থেকে নতুন অর্ডার নেওয়া হবে না। পরে ব্লকলিস্ট থেকে আবার খুলে দিতে পারবেন।"
+
+#: modules/courier-score/Module.php:200 modules/fake-order/Module.php:65
+msgid "Block"
+msgstr "ব্লক করুন"
+
+#: modules/courier-score/Module.php:226
 msgid "Delivery success rate (Steadfast)"
 msgstr "ডেলিভারি সাফল্যের হার (স্টেডফাস্ট)"
 
-#: modules/courier-score/Module.php:216
+#: modules/courier-score/Module.php:260
 msgid "Steadfast delivery history: no earlier parcels for this customer."
 msgstr "স্টেডফাস্টের ডেলিভারি ইতিহাস: এই গ্রাহকের আগের কোনো পার্সেল নেই।"
 
 #. translators: %s: percent of earlier parcels that were delivered, e.g. 82%
-#: modules/courier-score/Module.php:224
+#: modules/courier-score/Module.php:268
 msgid ""
 "Steadfast delivery history: %s of this customer's earlier parcels were "
 "delivered."
 msgstr "স্টেডফাস্টের ডেলিভারি ইতিহাস: এই গ্রাহকের আগের পার্সেলের %s পৌঁছেছে।"
 
 #. translators: 1: delivery success rate, 2: the limit set in the settings
-#: modules/courier-score/Module.php:234
+#: modules/courier-score/Module.php:278
 msgid "Put on hold: the delivery success rate (%1$s) is below %2$s."
 msgstr "স্থগিত করা হলো: ডেলিভারি সাফল্যের হার (%1$s) %2$s-এর নিচে।"
 
@@ -1705,10 +1729,6 @@ msgstr "ফোন, আইপি ঠিকানা বা ইমেইল"
 msgid "Reason (optional)"
 msgstr "কারণ (ঐচ্ছিক)"
 
-#: modules/fake-order/Module.php:65
-msgid "Block"
-msgstr "ব্লক করুন"
-
 #: modules/fake-order/Module.php:66
 msgid "Blocked"
 msgstr "ব্লক করা হয়েছে"
@@ -1781,10 +1801,6 @@ msgstr "বাতিল, ব্যর্থ ও ফেরত দেওয়া 
 #: modules/fake-order/Module.php:84
 msgid "Leave empty to use a polite default message."
 msgstr "ফাঁকা রাখলে একটি ভদ্র ডিফল্ট বার্তা ব্যবহার হবে।"
-
-#: modules/fake-order/Module.php:128
-msgid "Block this phone"
-msgstr "এই ফোন ব্লক করুন"
 
 #: modules/fake-order/Module.php:128
 msgid "Unblock this phone"
