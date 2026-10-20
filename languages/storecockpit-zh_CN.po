@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T04:30:54+00:00\n"
+"POT-Creation-Date: 2026-10-20T04:37:26+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: zh_CN\n"
@@ -3060,11 +3060,15 @@ msgstr "增加库存"
 msgid "Choose how many units to add or remove."
 msgstr "选择要增加或减少的件数。"
 
-#: storecockpit.php:33
+#: storecockpit.php:31
+msgid "Settings"
+msgstr "设置"
+
+#: storecockpit.php:45
 msgid "Paused: StoreCockpit Pro is active and does the work."
 msgstr "已暂停：StoreCockpit Pro 已启用并负责运行。"
 
-#: storecockpit.php:53
+#: storecockpit.php:65
 msgid ""
 "StoreCockpit is installed twice and both copies are switched on. Please "
 "deactivate one of them."

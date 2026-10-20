@@ -5,7 +5,7 @@ Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.4.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,27 +129,13 @@ The panel's JavaScript in `assets/bundle/` is compiled from the readable sources
 
 == Changelog ==
 
-= 0.5.0 (in development) =
-* The panel is built with React (on the React that WordPress ships); every screen was rebuilt.
+= 1.0.0 =
+* First release: a mobile-friendly panel for orders, products, stock, receipts, delivery, fake-order protection and analytics.
 * Analytics (Overview, Revenue, Products, Categories, Coupons, Taxes, Customers) with compare, charts, sortable tables and CSV.
 * Delivery zones, product add and edit, categories and brands in the panel.
 * Language switch without reloading, light and dark themes, notifications, and translations for 9 languages.
 
-
-= 0.4.0 =
-* Bengali translation.
-
-= 0.3.0 =
-* Delivery charge by district and area (a WooCommerce shipping method).
-* Courier framework: send an order to a courier from the order screen; manual tracking numbers.
-
-= 0.2.0 =
-* Fake-order protection (blocklist, order limit) and checkout tools.
-
-= 0.1.0 =
-* Dashboard, orders, products, stock and receipts in a mobile-first panel.
-
 == Upgrade Notice ==
 
-= 0.4.0 =
-Adds a Bengali translation.
+= 1.0.0 =
+First release.

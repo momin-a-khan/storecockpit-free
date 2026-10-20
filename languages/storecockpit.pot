@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: StoreCockpit Pro – All-in-One Store Manager for WooCommerce 0.4.0\n"
+"Project-Id-Version: StoreCockpit Pro – All-in-One Store Manager for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T04:30:54+00:00\n"
+"POT-Creation-Date: 2026-10-20T04:37:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: storecockpit\n"
@@ -3054,10 +3054,14 @@ msgstr ""
 msgid "Choose how many units to add or remove."
 msgstr ""
 
-#: storecockpit.php:33
+#: storecockpit.php:31
+msgid "Settings"
+msgstr ""
+
+#: storecockpit.php:45
 msgid "Paused: StoreCockpit Pro is active and does the work."
 msgstr ""
 
-#: storecockpit.php:53
+#: storecockpit.php:65
 msgid "StoreCockpit is installed twice and both copies are switched on. Please deactivate one of them."
 msgstr ""

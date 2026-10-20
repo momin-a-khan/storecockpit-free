@@ -1,6 +1,6 @@
 {
 	"name": "storecockpit",
-	"version": "0.4.0",
+	"version": "1.0.0",
 	"private": true,
 	"description": "StoreCockpit panel (React, on the React that WordPress ships).",
 	"license": "GPL-2.0-or-later",

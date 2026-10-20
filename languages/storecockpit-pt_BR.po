@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T04:30:54+00:00\n"
+"POT-Creation-Date: 2026-10-20T04:37:26+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: pt_BR\n"
@@ -3169,15 +3169,21 @@ msgstr "Aumentar estoque"
 msgid "Choose how many units to add or remove."
 msgstr "Escolha quantas unidades adicionar ou remover."
 
-#: storecockpit.php:33
+#: storecockpit.php:31
+msgid "Settings"
+msgstr "Configurações"
+
+#: storecockpit.php:45
 msgid "Paused: StoreCockpit Pro is active and does the work."
 msgstr "Em pausa: o StoreCockpit Pro está ativo e faz o trabalho."
 
-#: storecockpit.php:53
+#: storecockpit.php:65
 msgid ""
 "StoreCockpit is installed twice and both copies are switched on. Please "
 "deactivate one of them."
-msgstr "O StoreCockpit está instalado duas vezes e as duas cópias estão ativadas. Desative uma delas."
+msgstr ""
+"O StoreCockpit está instalado duas vezes e as duas cópias estão ativadas. "
+"Desative uma delas."
 
 #~ msgid ""
 #~ "StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "

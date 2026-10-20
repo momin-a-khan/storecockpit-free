@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       StoreCockpit – Store Manager for WooCommerce
  * Description:       Run your WooCommerce store from one mobile-friendly panel: orders, products, stock, receipts, fake-order protection, delivery charges and analytics.
- * Version:           0.4.0
+ * Version:           1.0.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -22,6 +22,18 @@ defined( 'ABSPATH' ) || exit;
 // Lite steps aside (it loads nothing and its row on the Plugins screen says so), so there is never a second copy of the
 // code. The Pro build is the one that has the folder modules/products-pro.
 $stcp_is_pro = is_dir( plugin_dir_path( __FILE__ ) . 'modules/products-pro' );
+
+// "Settings" on the plugin's row of the Plugins screen: opens the panel on its Modules screen.
+add_filter(
+	'plugin_action_links_' . plugin_basename( __FILE__ ),
+	static function ( $links ) {
+		if ( current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce's own capability.
+			array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=storecockpit#/modules' ) ) . '">' . esc_html__( 'Settings', 'storecockpit' ) . '</a>' );
+		}
+
+		return $links;
+	}
+);
 
 if ( ! $stcp_is_pro ) {
 	foreach ( (array) get_option( 'active_plugins', array() ) as $stcp_active ) {
@@ -57,7 +69,7 @@ if ( defined( 'STCP_VERSION' ) ) {
 	return;
 }
 
-define( 'STCP_VERSION', '0.4.0' );
+define( 'STCP_VERSION', '1.0.0' );
 define( 'STCP_MIN_WC', '8.2' );
 define( 'STCP_FILE', __FILE__ );
 define( 'STCP_PATH', plugin_dir_path( __FILE__ ) );
