@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T03:00:19+00:00\n"
+"POT-Creation-Date: 2026-10-20T04:30:54+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: de_DE\n"
@@ -25,7 +25,11 @@ msgid ""
 "Run your whole WooCommerce store from one panel, on desktop or phone: "
 "orders, products, stock, receipts, fake-order protection, checkout, "
 "delivery, analytics, bulk edit and stock history."
-msgstr "Verwalten Sie Ihren gesamten WooCommerce-Shop in einem Bereich, am Computer oder am Smartphone: Bestellungen, Produkte, Bestand, Belege, Schutz vor Fake-Bestellungen, Kasse, Versand, Analysen, Massenbearbeitung und Bestandsverlauf."
+msgstr ""
+"Verwalten Sie Ihren gesamten WooCommerce-Shop in einem Bereich, am Computer "
+"oder am Smartphone: Bestellungen, Produkte, Bestand, Belege, Schutz vor Fake-"
+"Bestellungen, Kasse, Versand, Analysen, Massenbearbeitung und "
+"Bestandsverlauf."
 
 #. Author of the plugin
 #: storecockpit.php modules/stock-history/Module.php:48
@@ -342,7 +346,9 @@ msgstr "Produktimport, -export und Varianten"
 msgid ""
 "Import products from a file, export them, and make products with variations "
 "such as size and colour."
-msgstr "Importieren Sie Produkte aus einer Datei, exportieren Sie sie und legen Sie Produkte mit Varianten wie Größe und Farbe an."
+msgstr ""
+"Importieren Sie Produkte aus einer Datei, exportieren Sie sie und legen Sie "
+"Produkte mit Varianten wie Größe und Farbe an."
 
 #: includes/Edition.php:47 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
@@ -2258,7 +2264,8 @@ msgstr ""
 
 #: modules/products/Module.php:106
 msgid "Add a product: its name, price, stock, pictures and categories."
-msgstr "Fügen Sie ein Produkt hinzu: Name, Preis, Bestand, Bilder und Kategorien."
+msgstr ""
+"Fügen Sie ein Produkt hinzu: Name, Preis, Bestand, Bilder und Kategorien."
 
 #: modules/products/Module.php:108 modules/products/Module.php:159
 msgid "Edit"
@@ -3195,11 +3202,22 @@ msgstr "Bestand erhöhen"
 msgid "Choose how many units to add or remove."
 msgstr "Wählen Sie, wie viele Stück hinzugefügt oder entfernt werden sollen."
 
-#: storecockpit.php:26
+#: storecockpit.php:33
+msgid "Paused: StoreCockpit Pro is active and does the work."
+msgstr "Pausiert: StoreCockpit Pro ist aktiv und erledigt die Arbeit."
+
+#: storecockpit.php:53
 msgid ""
-"StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+"StoreCockpit is installed twice and both copies are switched on. Please "
 "deactivate one of them."
-msgstr "StoreCockpit Lite und StoreCockpit Pro können nicht gleichzeitig aktiv sein. Bitte deaktivieren Sie eines davon."
+msgstr "StoreCockpit ist doppelt installiert und beide Kopien sind aktiviert. Bitte deaktivieren Sie eine davon."
+
+#~ msgid ""
+#~ "StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+#~ "deactivate one of them."
+#~ msgstr ""
+#~ "StoreCockpit Lite und StoreCockpit Pro können nicht gleichzeitig aktiv "
+#~ "sein. Bitte deaktivieren Sie eines davon."
 
 #~ msgid "StoreCockpit – All-in-One Store Manager for WooCommerce"
 #~ msgstr "StoreCockpit – All-in-One-Shop-Manager für WooCommerce"

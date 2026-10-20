@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T03:00:19+00:00\n"
+"POT-Creation-Date: 2026-10-20T04:30:54+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: zh_CN\n"
@@ -25,7 +25,9 @@ msgid ""
 "Run your whole WooCommerce store from one panel, on desktop or phone: "
 "orders, products, stock, receipts, fake-order protection, checkout, "
 "delivery, analytics, bulk edit and stock history."
-msgstr "在一个面板中管理您的整个 WooCommerce 店铺，电脑或手机均可：订单、商品、库存、收据、虚假订单防护、结账、配送、分析、批量编辑和库存记录。"
+msgstr ""
+"在一个面板中管理您的整个 WooCommerce 店铺，电脑或手机均可：订单、商品、库存、"
+"收据、虚假订单防护、结账、配送、分析、批量编辑和库存记录。"
 
 #. Author of the plugin
 #: storecockpit.php modules/stock-history/Module.php:48
@@ -3058,11 +3060,21 @@ msgstr "增加库存"
 msgid "Choose how many units to add or remove."
 msgstr "选择要增加或减少的件数。"
 
-#: storecockpit.php:26
+#: storecockpit.php:33
+msgid "Paused: StoreCockpit Pro is active and does the work."
+msgstr "已暂停：StoreCockpit Pro 已启用并负责运行。"
+
+#: storecockpit.php:53
 msgid ""
-"StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+"StoreCockpit is installed twice and both copies are switched on. Please "
 "deactivate one of them."
-msgstr "StoreCockpit Lite 与 StoreCockpit Pro 不能同时启用。请停用其中一个。"
+msgstr "StoreCockpit 被安装了两次，且两份都已启用。请停用其中一份。"
+
+#~ msgid ""
+#~ "StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+#~ "deactivate one of them."
+#~ msgstr ""
+#~ "StoreCockpit Lite 与 StoreCockpit Pro 不能同时启用。请停用其中一个。"
 
 #~ msgid "StoreCockpit – All-in-One Store Manager for WooCommerce"
 #~ msgstr "StoreCockpit – WooCommerce 一站式商店管理器"

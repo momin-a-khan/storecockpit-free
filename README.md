@@ -6,7 +6,7 @@ Run your WooCommerce store from one mobile-friendly panel: orders, products, sto
 - Orders, products (add, edit, gallery, categories, brands), stock, A4 invoice and packing slip, delivery zones and charges.
 - Fake-order protection: a blocklist and an order limit per phone number.
 - Analytics: Overview, Revenue, Products, Categories, Coupons, Taxes and Customers, compared with the period before or last year, with charts, sortable tables and CSV.
-- The paid **StoreCockpit Pro** adds bulk edit, product import and export, variable products, stock history and thermal receipts. Pro is a separate plugin; install either one, and activating one switches the other off.
+- The paid **StoreCockpit Pro** adds bulk edit, product import and export, variable products, stock history and thermal receipts. Pro is a separate plugin; install both and switch both on: Pro does the work and this plugin pauses itself.
 
 ## Install
 

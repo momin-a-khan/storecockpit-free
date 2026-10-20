@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T03:00:19+00:00\n"
+"POT-Creation-Date: 2026-10-20T04:30:54+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: hi_IN\n"
@@ -25,7 +25,10 @@ msgid ""
 "Run your whole WooCommerce store from one panel, on desktop or phone: "
 "orders, products, stock, receipts, fake-order protection, checkout, "
 "delivery, analytics, bulk edit and stock history."
-msgstr "अपना पूरा WooCommerce स्टोर एक पैनल से चलाएँ, डेस्कटॉप या फ़ोन पर: ऑर्डर, उत्पाद, स्टॉक, रसीदें, फ़र्ज़ी ऑर्डर से सुरक्षा, चेकआउट, डिलीवरी, एनालिटिक्स, बल्क एडिट और स्टॉक इतिहास।"
+msgstr ""
+"अपना पूरा WooCommerce स्टोर एक पैनल से चलाएँ, डेस्कटॉप या फ़ोन पर: ऑर्डर, उत्पाद, "
+"स्टॉक, रसीदें, फ़र्ज़ी ऑर्डर से सुरक्षा, चेकआउट, डिलीवरी, एनालिटिक्स, बल्क एडिट और स्टॉक "
+"इतिहास।"
 
 #. Author of the plugin
 #: storecockpit.php modules/stock-history/Module.php:48
@@ -332,7 +335,8 @@ msgstr "उत्पाद आयात, निर्यात और वेर�
 msgid ""
 "Import products from a file, export them, and make products with variations "
 "such as size and colour."
-msgstr "फ़ाइल से उत्पाद आयात करें, निर्यात करें, और साइज़ व रंग जैसे वेरिएशन वाले उत्पाद बनाएँ।"
+msgstr ""
+"फ़ाइल से उत्पाद आयात करें, निर्यात करें, और साइज़ व रंग जैसे वेरिएशन वाले उत्पाद बनाएँ।"
 
 #: includes/Edition.php:47 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
@@ -3099,11 +3103,22 @@ msgstr "स्टॉक बढ़ाएँ"
 msgid "Choose how many units to add or remove."
 msgstr "चुनें कि कितनी यूनिट जोड़नी या हटानी हैं।"
 
-#: storecockpit.php:26
+#: storecockpit.php:33
+msgid "Paused: StoreCockpit Pro is active and does the work."
+msgstr "रुका हुआ: StoreCockpit Pro सक्रिय है और काम कर रहा है।"
+
+#: storecockpit.php:53
 msgid ""
-"StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+"StoreCockpit is installed twice and both copies are switched on. Please "
 "deactivate one of them."
-msgstr "StoreCockpit Lite और StoreCockpit Pro एक साथ सक्रिय नहीं रह सकते। कृपया उनमें से एक को निष्क्रिय करें।"
+msgstr "StoreCockpit दो बार इंस्टॉल है और दोनों प्रतियाँ चालू हैं। कृपया एक को निष्क्रिय करें।"
+
+#~ msgid ""
+#~ "StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+#~ "deactivate one of them."
+#~ msgstr ""
+#~ "StoreCockpit Lite और StoreCockpit Pro एक साथ सक्रिय नहीं रह सकते। कृपया उनमें से "
+#~ "एक को निष्क्रिय करें।"
 
 #~ msgid "StoreCockpit – All-in-One Store Manager for WooCommerce"
 #~ msgstr "StoreCockpit – WooCommerce के लिए ऑल-इन-वन स्टोर मैनेजर"

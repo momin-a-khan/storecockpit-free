@@ -77,7 +77,7 @@ The Pro edition adds bulk edit, product import and export, variable products, st
 == Installation ==
 
 1. Install and activate WooCommerce (version 8.2 or newer).
-2. Upload the `storecockpit` folder to `/wp-content/plugins/`, or install it from the Plugins screen, and activate it. (The free and the Pro edition cannot be active at the same time.)
+2. Upload the `storecockpit` folder to `/wp-content/plugins/`, or install it from the Plugins screen, and activate it. (If you also install StoreCockpit Pro, switch both on: Pro does the work and the free plugin pauses itself.)
 3. Open **StoreCockpit** in the admin menu. On the **Modules** screen switch on what you need.
 
 On a phone, open the same page and use your browser's "Add to Home Screen".
@@ -86,7 +86,7 @@ On a phone, open the same page and use your browser's "Add to Home Screen".
 
 = What is the difference between StoreCockpit and StoreCockpit Pro? =
 
-The free plugin is complete on its own and has no time limit. Pro adds bulk edit, product import and export, variable products, stock history and thermal receipts, and is where one-click courier booking and stronger fake-order checks will come. Pro is a separate plugin; the two cannot be active at the same time.
+The free plugin is complete on its own and has no time limit. Pro adds bulk edit, product import and export, variable products, stock history and thermal receipts, and is where one-click courier booking and stronger fake-order checks will come. Pro is a separate plugin; you can keep both installed and switched on, and while Pro is on, the free plugin pauses itself and Pro does the work.
 
 = Does Analytics need anything special? =
 

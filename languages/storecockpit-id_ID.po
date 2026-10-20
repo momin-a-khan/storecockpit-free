@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T03:00:19+00:00\n"
+"POT-Creation-Date: 2026-10-20T04:30:54+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: id_ID\n"
@@ -25,7 +25,10 @@ msgid ""
 "Run your whole WooCommerce store from one panel, on desktop or phone: "
 "orders, products, stock, receipts, fake-order protection, checkout, "
 "delivery, analytics, bulk edit and stock history."
-msgstr "Kelola seluruh toko WooCommerce Anda dari satu panel, di komputer atau ponsel: pesanan, produk, stok, tanda terima, perlindungan pesanan palsu, checkout, pengiriman, analitik, edit massal, dan riwayat stok."
+msgstr ""
+"Kelola seluruh toko WooCommerce Anda dari satu panel, di komputer atau "
+"ponsel: pesanan, produk, stok, tanda terima, perlindungan pesanan palsu, "
+"checkout, pengiriman, analitik, edit massal, dan riwayat stok."
 
 #. Author of the plugin
 #: storecockpit.php modules/stock-history/Module.php:48
@@ -336,7 +339,9 @@ msgstr "Impor, ekspor, dan variasi produk"
 msgid ""
 "Import products from a file, export them, and make products with variations "
 "such as size and colour."
-msgstr "Impor produk dari berkas, ekspor, dan buat produk dengan variasi seperti ukuran dan warna."
+msgstr ""
+"Impor produk dari berkas, ekspor, dan buat produk dengan variasi seperti "
+"ukuran dan warna."
 
 #: includes/Edition.php:47 modules/bulk-edit/Module.php:21
 #: modules/bulk-edit/Module.php:35
@@ -3168,11 +3173,22 @@ msgstr "Tambah stok"
 msgid "Choose how many units to add or remove."
 msgstr "Pilih berapa unit yang akan ditambah atau dikurangi."
 
-#: storecockpit.php:26
+#: storecockpit.php:33
+msgid "Paused: StoreCockpit Pro is active and does the work."
+msgstr "Dijeda: StoreCockpit Pro aktif dan menjalankan tugasnya."
+
+#: storecockpit.php:53
 msgid ""
-"StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+"StoreCockpit is installed twice and both copies are switched on. Please "
 "deactivate one of them."
-msgstr "StoreCockpit Lite dan StoreCockpit Pro tidak dapat aktif bersamaan. Nonaktifkan salah satunya."
+msgstr "StoreCockpit terpasang dua kali dan kedua salinan aktif. Nonaktifkan salah satunya."
+
+#~ msgid ""
+#~ "StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+#~ "deactivate one of them."
+#~ msgstr ""
+#~ "StoreCockpit Lite dan StoreCockpit Pro tidak dapat aktif bersamaan. "
+#~ "Nonaktifkan salah satunya."
 
 #~ msgid "StoreCockpit – All-in-One Store Manager for WooCommerce"
 #~ msgstr "StoreCockpit – Pengelola Toko Serba Ada untuk WooCommerce"
