@@ -1,4 +1,4 @@
-=== StoreCockpit – Store Manager for WooCommerce ===
+=== StoreCockpit – All-in-One Store Manager for WooCommerce ===
 Contributors: storecockpit
 Tags: woocommerce, order management, inventory, invoice, bangladesh
 Requires at least: 6.6

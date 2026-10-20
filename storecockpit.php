@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       StoreCockpit – Store Manager for WooCommerce
+ * Plugin Name:       StoreCockpit – All-in-One Store Manager for WooCommerce
  * Description:       Run your WooCommerce store from one mobile-friendly panel: orders, products, stock, receipts, fake-order protection, delivery charges and analytics.
  * Version:           1.0.0
  * Requires at least: 6.6

@@ -1,4 +1,4 @@
-# StoreCockpit (free)
+# StoreCockpit – All-in-One Store Manager for WooCommerce (free)
 
 Run your WooCommerce store from one mobile-friendly panel: orders, products, stock, invoices, fake-order blocking, delivery charges and analytics. This is the free edition; it is complete on its own and has no time limit.
 

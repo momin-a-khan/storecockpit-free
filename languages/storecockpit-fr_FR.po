@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T04:37:26+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
+"POT-Creation-Date: 2026-10-20T05:30:59+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: fr_FR\n"
@@ -16,9 +16,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: storecockpit.php
-msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
-msgstr ""
-"StoreCockpit Pro – Gestionnaire de boutique tout-en-un pour WooCommerce"
+msgid "StoreCockpit – All-in-One Store Manager for WooCommerce Pro"
+msgstr "StoreCockpit – Gestionnaire de boutique tout-en-un pour WooCommerce Pro"
 
 #. Description of the plugin
 #: storecockpit.php
@@ -3213,6 +3212,10 @@ msgid ""
 msgstr ""
 "StoreCockpit est installé deux fois et les deux copies sont activées. "
 "Veuillez en désactiver une."
+
+#~ msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
+#~ msgstr ""
+#~ "StoreCockpit Pro – Gestionnaire de boutique tout-en-un pour WooCommerce"
 
 #~ msgid ""
 #~ "StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "

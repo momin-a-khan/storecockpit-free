@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit 0.4.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T04:37:26+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
+"POT-Creation-Date: 2026-10-20T05:30:59+00:00\n"
 "PO-Revision-Date: 2026-10-04 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: Bengali\n"
@@ -18,8 +18,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: storecockpit.php
-msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
-msgstr "StoreCockpit Pro – WooCommerce-এর অল-ইন-ওয়ান স্টোর ম্যানেজার"
+msgid "StoreCockpit – All-in-One Store Manager for WooCommerce Pro"
+msgstr "StoreCockpit – WooCommerce-এর অল-ইন-ওয়ান স্টোর ম্যানেজার Pro"
 
 #. Description of the plugin
 #: storecockpit.php
@@ -3137,6 +3137,9 @@ msgid ""
 "StoreCockpit is installed twice and both copies are switched on. Please "
 "deactivate one of them."
 msgstr "StoreCockpit দুবার ইনস্টল করা এবং দুটোই চালু। অনুগ্রহ করে একটি বন্ধ করুন।"
+
+#~ msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
+#~ msgstr "StoreCockpit Pro – WooCommerce-এর অল-ইন-ওয়ান স্টোর ম্যানেজার"
 
 #~ msgid ""
 #~ "StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "

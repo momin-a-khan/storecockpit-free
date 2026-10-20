@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: StoreCockpit\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
-"POT-Creation-Date: 2026-10-20T04:37:26+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit-pro\n"
+"POT-Creation-Date: 2026-10-20T05:30:59+00:00\n"
 "PO-Revision-Date: 2026-10-05 12:00+0000\n"
 "Last-Translator: StoreCockpit\n"
 "Language-Team: id_ID\n"
@@ -16,8 +16,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: storecockpit.php
-msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
-msgstr "StoreCockpit Pro – Pengelola Toko Serba Ada untuk WooCommerce"
+msgid "StoreCockpit – All-in-One Store Manager for WooCommerce Pro"
+msgstr "StoreCockpit – Pengelola Toko Serba Ada untuk WooCommerce Pro"
 
 #. Description of the plugin
 #: storecockpit.php
@@ -3188,6 +3188,9 @@ msgid ""
 msgstr ""
 "StoreCockpit terpasang dua kali dan kedua salinan aktif. Nonaktifkan salah "
 "satunya."
+
+#~ msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
+#~ msgstr "StoreCockpit Pro – Pengelola Toko Serba Ada untuk WooCommerce"
 
 #~ msgid ""
 #~ "StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
