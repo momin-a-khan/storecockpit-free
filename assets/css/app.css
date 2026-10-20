@@ -1,0 +1,4672 @@
+/* StoreCockpit panel. Everything is scoped to .stcp-app / body.stcp-page. Colours only via tokens. */
+
+.stcp-app {
+	--stcp-primary: #1f5eff;
+	--stcp-primary-dark: #1746c2;
+	--stcp-bg: #f4f6fa;
+	--stcp-surface: #fff;
+	--stcp-text: #111827;
+	--stcp-text-muted: #6b7280;
+	--stcp-border: #e5e7eb;
+	--stcp-success: #16a34a;
+	--stcp-warning: #d97706;
+	--stcp-danger: #dc2626;
+	--stcp-info: #0284c7;
+	--stcp-primary-fill: #1f5eff;
+	--stcp-danger-fill: #dc2626;
+	--stcp-on-primary: #fff;
+	--stcp-inverse-text: #fff;
+	--stcp-toggle-off: #9ca3af;
+	--stcp-knob: #fff;
+	--stcp-skel-a: #e5e7eb;
+	--stcp-skel-b: #eef0f3;
+	--stcp-neutral-bg: #f3f4f6;
+	--stcp-neutral-fg: #374151;
+	--stcp-success-bg: #dcfce7;
+	--stcp-success-fg: #166534;
+	--stcp-warning-bg: #fef3c7;
+	--stcp-warning-fg: #92400e;
+	--stcp-danger-bg: #fee2e2;
+	--stcp-danger-fg: #991b1b;
+	--stcp-danger-border: #fecaca;
+	--stcp-info-bg: #e0f2fe;
+	--stcp-info-fg: #075985;
+	--stcp-accent-soft: #eef2ff;
+	--stcp-overlay: rgba(17, 24, 39, 0.5);
+	--stcp-shadow-sm: rgba(17, 24, 39, 0.04);
+	--stcp-shadow-lg: rgba(17, 24, 39, 0.12);
+	--stcp-spark: #9ca3af;
+	--stcp-axis: #d1d5db;
+	--stcp-hover: rgba(31, 94, 255, 0.06);
+	--stcp-hero-a: #e8eeff;
+	--stcp-hero-b: #fff;
+	--stcp-violet-bg: #f3e8ff;
+	--stcp-violet-fg: #7e22ce;
+	--stcp-teal-bg: #ccfbf1;
+	--stcp-teal-fg: #0f766e;
+	--stcp-amber-fg: #b45309;
+	--stcp-chart-rest: #5c88ff;
+	--stcp-bar-warning: #d17005;
+	--stcp-radius-lg: 16px;
+
+	--stcp-radius: 12px;
+	--stcp-radius-sm: 8px;
+	--stcp-topbar-h: 56px;
+	--stcp-bottomnav-h: 60px;
+
+	font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--stcp-text);
+	background: var(--stcp-bg);
+	display: flex;
+	flex-direction: column;
+	color-scheme: light;
+}
+
+/* Dark theme: its own steps, each checked for contrast against the dark surface. Set on <html> by the panel. */
+html[data-scheme="dark"] .stcp-app {
+	--stcp-primary: #5b8cff;
+	--stcp-primary-dark: #2550c8;
+	--stcp-primary-fill: #2f5fe6;
+	--stcp-danger-fill: #c62828;
+	--stcp-bg: #0f1115;
+	--stcp-surface: #171a21;
+	--stcp-text: #e5e7eb;
+	--stcp-text-muted: #9ca3af;
+	--stcp-border: #2a2f3a;
+	--stcp-success: #4ade80;
+	--stcp-warning: #fbbf24;
+	--stcp-danger: #f87171;
+	--stcp-info: #38bdf8;
+	--stcp-inverse-text: #111827;
+	--stcp-toggle-off: #4b5563;
+	--stcp-knob: #f9fafb;
+	--stcp-skel-a: #1f232c;
+	--stcp-skel-b: #2a2f3a;
+	--stcp-neutral-bg: #262b36;
+	--stcp-neutral-fg: #d1d5db;
+	--stcp-success-bg: #173b26;
+	--stcp-success-fg: #86efac;
+	--stcp-warning-bg: #3d2f12;
+	--stcp-warning-fg: #fcd34d;
+	--stcp-danger-bg: #3f1d1d;
+	--stcp-danger-fg: #fca5a5;
+	--stcp-danger-border: #7f1d1d;
+	--stcp-info-bg: #123247;
+	--stcp-info-fg: #7dd3fc;
+	--stcp-accent-soft: #1c2742;
+	--stcp-overlay: rgba(0, 0, 0, 0.6);
+	--stcp-shadow-sm: rgba(0, 0, 0, 0.3);
+	--stcp-shadow-lg: rgba(0, 0, 0, 0.5);
+	--stcp-spark: #6b7280;
+	--stcp-axis: #3a404d;
+	--stcp-hover: rgba(91, 140, 255, 0.1);
+	--stcp-hero-a: #1c2742;
+	--stcp-hero-b: #171a21;
+	--stcp-violet-bg: #2e1f47;
+	--stcp-violet-fg: #c4a5f5;
+	--stcp-teal-bg: #12332f;
+	--stcp-teal-fg: #5eead4;
+	--stcp-amber-fg: #fcd34d;
+	--stcp-chart-rest: #4168c4;
+	--stcp-bar-warning: #fbbf24;
+	color-scheme: dark;
+}
+
+.stcp-app *,
+.stcp-app *::before,
+.stcp-app *::after {
+	box-sizing: border-box;
+}
+
+.stcp-app a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.stcp-app :focus-visible {
+	outline: 2px solid var(--stcp-primary);
+	outline-offset: 2px;
+}
+
+.stcp-app [hidden] {
+	display: none !important;
+}
+
+/* ---- Layout: phone first ---- */
+
+@media (max-width: 767px) {
+	/* Full-screen app feel on phones: cover wp-admin's own chrome. */
+	.stcp-app {
+		position: fixed;
+		inset: 0;
+		z-index: 100000;
+	}
+
+	body.stcp-page {
+		overflow: hidden;
+	}
+
+	body.stcp-page #wpadminbar,
+	body.stcp-page #adminmenumain,
+	body.stcp-page #wpfooter {
+		display: none;
+	}
+}
+
+.stcp-topbar {
+	flex: 0 0 var(--stcp-topbar-h);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 8px 0 16px;
+	background: var(--stcp-surface);
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+
+.stcp-iconbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--stcp-radius-sm);
+	background: transparent;
+	color: var(--stcp-text-muted);
+	cursor: pointer;
+}
+
+.stcp-body {
+	flex: 1 1 auto;
+	display: flex;
+	min-height: 0;
+}
+
+.stcp-main {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	padding: 16px;
+	-webkit-overflow-scrolling: touch;
+}
+
+.stcp-sidebar {
+	display: none;
+}
+
+.stcp-bottomnav {
+	flex: 0 0 var(--stcp-bottomnav-h);
+	display: flex;
+	background: var(--stcp-surface);
+	border-top: 1px solid var(--stcp-border);
+	padding-bottom: env(safe-area-inset-bottom);
+}
+
+.stcp-bottomnav .stcp-nav__link {
+	flex: 1 1 0;
+	flex-direction: column;
+	justify-content: center;
+	gap: 2px;
+	min-width: 44px;
+	font-size: 12px;
+	line-height: 1.2;
+}
+
+/* ---- Navigation links ---- */
+
+.stcp-nav__link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 8px 12px;
+	color: var(--stcp-text-muted);
+	border-radius: var(--stcp-radius-sm);
+}
+
+.stcp-nav__link.is-active {
+	color: var(--stcp-primary);
+	font-weight: 600;
+}
+
+/* ---- Desktop ---- */
+
+@media (min-width: 768px) {
+	.stcp-app {
+		min-height: calc(100vh - 32px - 65px);
+		margin-right: 20px;
+	}
+
+	.stcp-body {
+		align-items: stretch;
+	}
+
+	.stcp-sidebar {
+		display: flex;
+		flex-direction: column;
+		flex: 0 0 220px;
+		padding: 16px 8px;
+		background: var(--stcp-surface);
+		border-right: 1px solid var(--stcp-border);
+	}
+
+	.stcp-nav__list {
+		flex: 1 1 auto;
+	}
+
+	.stcp-nav__link:hover {
+		background: var(--stcp-bg);
+	}
+
+	.stcp-nav__link.is-active {
+		background: var(--stcp-bg);
+	}
+
+	.stcp-bottomnav {
+		display: none;
+	}
+
+
+	.stcp-main {
+		padding: 24px;
+	}
+}
+
+/* ---- Components ---- */
+
+.stcp-view {
+	width: 100%;
+}
+
+.stcp-muted {
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+}
+
+.stcp-center {
+	text-align: center;
+}
+
+.stcp-section-title {
+	margin: 24px 0 8px;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.stcp-card {
+	background: var(--stcp-surface);
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius);
+	padding: 16px;
+}
+
+.stcp-card.stcp-list {
+	padding: 0;
+}
+
+.stcp-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 56px;
+	padding: 12px 16px;
+}
+
+.stcp-row + .stcp-row {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-row__main {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.stcp-row__title {
+	font-weight: 600;
+}
+
+.stcp-badge {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 0 8px;
+	border: 1px solid var(--stcp-primary);
+	border-radius: 999px;
+	color: var(--stcp-primary);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	vertical-align: middle;
+}
+
+.stcp-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 20px;
+	border: 1px solid transparent;
+	border-radius: var(--stcp-radius-sm);
+	font: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.stcp-btn--primary {
+	background: var(--stcp-primary-fill);
+	color: var(--stcp-on-primary);
+}
+
+.stcp-btn--primary:hover {
+	background: var(--stcp-primary-dark);
+}
+
+.stcp-app a.stcp-btn--primary,
+.stcp-app .stcp-btn--primary {
+	color: var(--stcp-on-primary);
+}
+
+/* Toggle switch */
+
+.stcp-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex: 0 0 auto;
+}
+
+.stcp-switch__text {
+	min-width: 24px;
+	font-size: 13px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-toggle {
+	position: relative;
+	width: 52px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.stcp-toggle::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 10px;
+	width: 52px;
+	height: 24px;
+	border-radius: 999px;
+	background: var(--stcp-toggle-off);
+	transition: background 0.2s;
+}
+
+.stcp-toggle[aria-checked="true"]::before {
+	background: var(--stcp-primary-fill);
+}
+
+.stcp-toggle__knob {
+	position: absolute;
+	top: 13px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--stcp-knob);
+	transition: transform 0.2s;
+}
+
+.stcp-toggle[aria-checked="true"] .stcp-toggle__knob {
+	transform: translateX(28px);
+}
+
+.stcp-toggle:disabled {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+/* Empty / error state */
+
+.stcp-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 32px 16px;
+	text-align: center;
+}
+
+.stcp-empty__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: var(--stcp-surface);
+	color: var(--stcp-primary);
+}
+
+.stcp-empty__title {
+	margin: 0;
+	font-size: 20px;
+}
+
+.stcp-empty__text {
+	margin: 0;
+	max-width: 420px;
+	color: var(--stcp-text-muted);
+}
+
+/* Skeleton */
+
+.stcp-skeletons {
+	display: grid;
+	gap: 12px;
+}
+
+.stcp-skeleton {
+	height: 64px;
+	border-radius: var(--stcp-radius);
+	background: linear-gradient(90deg, var(--stcp-skel-a) 25%, var(--stcp-skel-b) 50%, var(--stcp-skel-a) 75%);
+	background-size: 200% 100%;
+	animation: stcp-shimmer 1.2s linear infinite;
+}
+
+@keyframes stcp-shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+
+/* Toast and offline bar */
+
+.stcp-toasts {
+	position: fixed;
+	left: 16px;
+	right: 16px;
+	bottom: calc(var(--stcp-bottomnav-h) + 16px + env(safe-area-inset-bottom));
+	z-index: 100001;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	pointer-events: none;
+}
+
+.stcp-toast {
+	padding: 10px 16px;
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-text);
+	color: var(--stcp-inverse-text);
+	font-size: 14px;
+}
+
+.stcp-toast--error {
+	background: var(--stcp-danger);
+}
+
+@media (min-width: 768px) {
+	.stcp-toasts {
+		bottom: 32px;
+	}
+}
+
+.stcp-offline {
+	padding: 4px 16px;
+	background: var(--stcp-text);
+	color: var(--stcp-inverse-text);
+	font-size: 13px;
+	text-align: center;
+}
+
+/* Keep inputs at 16px so iPhone does not zoom. */
+.stcp-app input,
+.stcp-app select,
+.stcp-app textarea {
+	font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-app *,
+	.stcp-app *::before,
+	.stcp-app *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* ======================= Phase 1 components ======================= */
+
+.stcp-topbar__left {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+
+.stcp-btn--secondary {
+	background: var(--stcp-surface);
+	border-color: var(--stcp-border);
+	color: var(--stcp-text);
+}
+
+.stcp-btn--secondary:hover {
+	background: var(--stcp-bg);
+}
+
+.stcp-btn--block {
+	width: 100%;
+	margin-top: 12px;
+}
+
+.stcp-btn--small {
+	min-height: 44px;
+	font-size: 14px;
+	margin-top: 8px;
+}
+
+.stcp-btn:disabled,
+.stcp-iconbtn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.stcp-btn--call {
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.stcp-btn svg {
+	margin-right: 6px;
+}
+
+.stcp-error {
+	color: var(--stcp-danger);
+}
+
+.stcp-gap {
+	margin-top: 8px;
+}
+
+.stcp-between {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.stcp-pre {
+	margin: 0;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.stcp-more {
+	margin-top: 8px;
+}
+
+/* Rows that are links */
+
+.stcp-row--link:hover {
+	background: var(--stcp-bg);
+}
+
+.stcp-row__end {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+	text-align: right;
+}
+
+.stcp-row__title {
+	overflow-wrap: anywhere;
+}
+
+/* Status pills (tint + dark text, always with words) */
+
+.stcp-pill {
+	display: inline-block;
+	padding: 0 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.8;
+	white-space: nowrap;
+	background: var(--stcp-neutral-bg);
+	color: var(--stcp-neutral-fg);
+}
+
+.stcp-pill--success { background: var(--stcp-success-bg); color: var(--stcp-success-fg); }
+.stcp-pill--warning { background: var(--stcp-warning-bg); color: var(--stcp-warning-fg); }
+.stcp-pill--danger { background: var(--stcp-danger-bg); color: var(--stcp-danger-fg); }
+.stcp-pill--info { background: var(--stcp-info-bg); color: var(--stcp-info-fg); }
+
+/* Dashboard stat cards */
+
+.stcp-stats {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+}
+
+@media (min-width: 1024px) {
+	.stcp-stats {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+}
+
+.stcp-stat {
+	display: block;
+	padding: 12px 16px;
+}
+
+.stcp-stat__label {
+	font-size: 13px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-stat__value {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.stcp-stat--link:hover {
+	border-color: var(--stcp-primary);
+}
+
+/* Search and chips */
+
+.stcp-search {
+	position: sticky;
+	top: -16px;
+	z-index: 2;
+	margin: -16px -16px 12px;
+	padding: 12px 16px;
+	background: var(--stcp-bg);
+}
+
+.stcp-search__input,
+.stcp-input {
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 12px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	font: inherit;
+	font-size: 16px;
+}
+
+.stcp-input--short {
+	width: 96px;
+}
+
+textarea.stcp-input {
+	line-height: 1.6;
+	resize: vertical;
+}
+
+.stcp-chips {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+	padding-bottom: 4px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.stcp-chips::-webkit-scrollbar {
+	display: none;
+}
+
+.stcp-chip {
+	flex: 0 0 auto;
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1px solid var(--stcp-border);
+	border-radius: 999px;
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.stcp-chip.is-active {
+	background: var(--stcp-primary-fill);
+	border-color: var(--stcp-primary-fill);
+	color: var(--stcp-on-primary);
+	font-weight: 600;
+}
+
+/* Forms */
+
+.stcp-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.stcp-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.stcp-label {
+	font-weight: 600;
+}
+
+.stcp-inline-form {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.stcp-check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+}
+
+.stcp-check input {
+	width: 22px;
+	height: 22px;
+}
+
+.stcp-logo {
+	display: block;
+	max-width: 220px;
+	max-height: 80px;
+	object-fit: contain;
+}
+
+/* Order detail */
+
+.stcp-kv {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 4px 0;
+}
+
+.stcp-totals {
+	padding: 12px 16px;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-kv--total {
+	margin-top: 4px;
+	padding-top: 8px;
+	border-top: 1px solid var(--stcp-border);
+	font-size: 17px;
+}
+
+.stcp-cod {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 12px;
+	padding: 12px 16px;
+	border: 2px solid var(--stcp-text);
+	border-radius: var(--stcp-radius);
+	background: var(--stcp-surface);
+	font-size: 18px;
+}
+
+.stcp-actionbar {
+	position: sticky;
+	bottom: -16px;
+	display: flex;
+	gap: 8px;
+	margin: 16px -16px -16px;
+	padding: 12px 16px;
+	background: var(--stcp-surface);
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-actionbar .stcp-btn {
+	flex: 1 1 0;
+}
+
+.stcp-tip {
+	margin-top: 24px;
+}
+
+.stcp-tip p {
+	margin: 4px 0;
+}
+
+.stcp-tip .stcp-btn {
+	margin-top: 8px;
+}
+
+/* Bottom sheet */
+
+.stcp-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 100002;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	background: var(--stcp-overlay);
+}
+
+.stcp-sheet {
+	width: 100%;
+	max-width: 520px;
+	max-height: 85vh;
+	overflow-y: auto;
+	padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+	border-radius: var(--stcp-radius) var(--stcp-radius) 0 0;
+	background: var(--stcp-surface);
+	animation: stcp-rise 0.2s ease-out;
+}
+
+.stcp-sheet:focus {
+	outline: none;
+}
+
+@keyframes stcp-rise {
+	from {
+		transform: translateY(24px);
+		opacity: 0;
+	}
+}
+
+.stcp-sheet__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.stcp-sheet__title {
+	margin: 0;
+	font-size: 18px;
+}
+
+.stcp-choices {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.stcp-choice {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 48px;
+	padding: 0 16px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	font: inherit;
+	font-size: 16px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.stcp-choice.is-active {
+	border-color: var(--stcp-primary);
+	color: var(--stcp-primary);
+	font-weight: 600;
+}
+
+@media (min-width: 768px) {
+	.stcp-backdrop {
+		align-items: center;
+	}
+	.stcp-sheet {
+		border-radius: var(--stcp-radius);
+	}
+}
+
+@media (max-width: 767px) {
+	.stcp-iconbtn--ok {
+		color: var(--stcp-success);
+	}
+}
+
+/* Products */
+
+.stcp-product {
+	padding: 12px 16px;
+}
+
+.stcp-product + .stcp-product,
+.stcp-variation {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-product__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.stcp-thumb {
+	flex: 0 0 48px;
+	width: 48px;
+	height: 48px;
+	border-radius: var(--stcp-radius-sm);
+	object-fit: cover;
+	background: var(--stcp-bg);
+}
+
+.stcp-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+	margin-top: 4px;
+}
+
+.stcp-variations {
+	margin-top: 8px;
+}
+
+.stcp-variation {
+	padding: 8px 0 8px 16px;
+}
+
+.stcp-inline {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.stcp-inline__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0 4px;
+	border: 0;
+	border-bottom: 1px dashed var(--stcp-border);
+	background: transparent;
+	color: var(--stcp-text);
+	font: inherit;
+	cursor: pointer;
+}
+
+.stcp-inline__label {
+	font-size: 13px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-inline__input {
+	width: 96px;
+	min-height: 44px;
+	padding: 4px 8px;
+	border: 1px solid var(--stcp-primary);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	font: inherit;
+	font-size: 16px;
+}
+
+.stcp-inline__label + .stcp-inline__input {
+	margin-inline-start: 4px;
+}
+
+.stcp-select {
+	min-height: 44px;
+	padding: 0 8px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	font: inherit;
+	font-size: 16px;
+}
+
+/* Stock stepper */
+
+.stcp-qty {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-qty__value {
+	min-width: 32px;
+	font-size: 18px;
+	text-align: center;
+}
+
+.stcp-iconbtn--round {
+	border: 1px solid var(--stcp-border);
+	border-radius: 50%;
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+}
+
+/* ======================= Phase 2 components ======================= */
+
+.stcp-btn--danger {
+	background: var(--stcp-danger-fill);
+	color: var(--stcp-on-primary);
+}
+
+.stcp-btn--danger-soft {
+	background: var(--stcp-danger-bg);
+	border-color: var(--stcp-danger-border);
+	color: var(--stcp-danger-fg);
+}
+
+.stcp-actionrow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.stcp-actionrow .stcp-btn {
+	flex: 1 1 auto;
+}
+
+.stcp-confirm .stcp-actionrow {
+	margin-top: 16px;
+}
+
+.stcp-notice {
+	margin-top: 8px;
+	padding: 8px 12px;
+	border-radius: var(--stcp-radius-sm);
+	font-size: 14px;
+}
+
+.stcp-notice--danger {
+	background: var(--stcp-danger-bg);
+	color: var(--stcp-danger-fg);
+}
+
+.stcp-notice--neutral {
+	background: var(--stcp-bg);
+	color: var(--stcp-text);
+}
+
+.stcp-field-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 56px;
+	padding: 4px 16px;
+}
+
+.stcp-field-row + .stcp-field-row {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-field-row.is-hidden .stcp-row__title {
+	color: var(--stcp-text-muted);
+	text-decoration: line-through;
+}
+
+.stcp-select--block {
+	width: 100%;
+}
+
+.stcp-help {
+	margin: 0;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+}
+
+/* ======================= Phase 3 components ======================= */
+
+.stcp-link {
+	color: var(--stcp-primary);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.stcp-app a.stcp-link {
+	color: var(--stcp-primary);
+}
+
+.stcp-view > .stcp-card + .stcp-card,
+.stcp-view > section + section {
+	margin-top: 12px;
+}
+
+.stcp-area {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 16px;
+}
+
+.stcp-area + .stcp-area {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-picklist {
+	display: flex;
+	flex-direction: column;
+}
+
+.stcp-pick {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 48px;
+	padding: 0 4px;
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+.stcp-pick input {
+	width: 22px;
+	height: 22px;
+}
+
+.stcp-pick.is-taken {
+	color: var(--stcp-text-muted);
+}
+
+.stcp-pick__note {
+	margin-left: auto;
+	font-size: 12px;
+}
+
+/* ======================= Phase 4 components ======================= */
+
+.stcp-between > strong {
+	margin-left: 12px;
+	white-space: nowrap;
+}
+
+/* ======================= Standalone page ======================= */
+/* The panel opens as a page of its own (no WordPress admin bar or menu) on every screen size. */
+
+html[data-scheme="dark"] body.stcp-standalone {
+	--stcp-page-bg: #0f1115;
+	color-scheme: dark;
+}
+
+body.stcp-standalone {
+	margin: 0;
+	background: var(--stcp-page-bg, #f4f6fa);
+	overflow: hidden;
+}
+
+body.stcp-standalone .stcp-app {
+	position: fixed;
+	inset: 0;
+	z-index: auto;
+	min-height: 0;
+	margin: 0;
+}
+
+
+.stcp-topbar__left {
+	flex: 1 1 auto;
+}
+
+.stcp-app .stcp-adminbtn {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+	margin-left: 8px;
+	padding: 0 14px;
+	border: 1px solid var(--stcp-border);
+	border-radius: 999px;
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	font-size: 14px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.stcp-app .stcp-adminbtn:hover {
+	border-color: var(--stcp-primary);
+	color: var(--stcp-primary);
+}
+
+/* WordPress admin's common.css is not loaded on the standalone page; the media library (receipt logo) needs these two rules from it. */
+body.stcp-standalone .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	border: 0;
+	word-wrap: normal !important;
+}
+
+body.stcp-standalone .hidden {
+	display: none;
+}
+
+/* ======================= Dashboard ======================= */
+
+.stcp-dash {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* Greeting band */
+
+.stcp-hero {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-lg);
+	background: linear-gradient(120deg, var(--stcp-hero-a) 0%, var(--stcp-hero-b) 70%);
+}
+
+.stcp-hero__text {
+	min-width: 0;
+}
+
+.stcp-hero__hello {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+.stcp-hero__date {
+	margin: 4px 0 0;
+	font-size: 13px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-hero__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.stcp-app a.stcp-hero__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 0 12px;
+	border: 1px solid var(--stcp-border);
+	border-radius: 999px;
+	background: var(--stcp-surface);
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+}
+
+.stcp-app a.stcp-hero__chip:hover {
+	border-color: var(--stcp-primary);
+	color: var(--stcp-primary);
+}
+
+.stcp-hero__chip strong {
+	color: var(--stcp-text);
+	font-variant-numeric: tabular-nums;
+}
+
+.stcp-hero__actions {
+	display: flex;
+	gap: 8px;
+}
+
+.stcp-hero__actions .stcp-btn {
+	min-height: 42px;
+	padding: 0 18px;
+	font-size: 14px;
+}
+
+/* KPI tiles: each has its own tint for the icon and the sparkline (decoration; the label names the tile). */
+
+.stcp-kpis {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.stcp-kpi {
+	--stcp-kpi-bg: var(--stcp-accent-soft);
+	--stcp-kpi-fg: var(--stcp-primary);
+
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-lg);
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	box-shadow: 0 1px 2px var(--stcp-shadow-sm);
+	transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.stcp-kpi--violet {
+	--stcp-kpi-bg: var(--stcp-violet-bg);
+	--stcp-kpi-fg: var(--stcp-violet-fg);
+}
+
+.stcp-kpi--teal {
+	--stcp-kpi-bg: var(--stcp-teal-bg);
+	--stcp-kpi-fg: var(--stcp-teal-fg);
+}
+
+.stcp-kpi--amber {
+	--stcp-kpi-bg: var(--stcp-warning-bg);
+	--stcp-kpi-fg: var(--stcp-amber-fg);
+}
+
+.stcp-kpi:hover {
+	border-color: var(--stcp-kpi-fg);
+	box-shadow: 0 10px 24px -14px var(--stcp-shadow-lg);
+	transform: translateY(-2px);
+}
+
+.stcp-kpi__top {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.stcp-kpi__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 11px;
+	background: var(--stcp-kpi-bg);
+	color: var(--stcp-kpi-fg);
+}
+
+.stcp-kpi__label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-kpi__value {
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+
+.stcp-kpi__foot {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 40px;
+}
+
+.stcp-kpi__sub {
+	font-size: 12px;
+}
+
+.stcp-delta {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.stcp-delta--up { background: var(--stcp-success-bg); color: var(--stcp-success-fg); }
+.stcp-delta--down { background: var(--stcp-danger-bg); color: var(--stcp-danger-fg); }
+.stcp-delta--flat { background: var(--stcp-neutral-bg); color: var(--stcp-neutral-fg); }
+
+.stcp-delta__note {
+	font-weight: 400;
+}
+
+.stcp-spark {
+	flex: 0 0 auto;
+}
+
+.stcp-spark__stop-a {
+	stop-color: var(--stcp-kpi-fg);
+	stop-opacity: 0.22;
+}
+
+.stcp-spark__stop-b {
+	stop-color: var(--stcp-kpi-fg);
+	stop-opacity: 0;
+}
+
+.stcp-spark__line {
+	stroke: var(--stcp-kpi-fg);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.stcp-spark__dot {
+	fill: var(--stcp-kpi-fg);
+	stroke: var(--stcp-surface);
+	stroke-width: 2;
+}
+
+/* Two-column body on wide screens */
+
+.stcp-dash-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+}
+
+.stcp-dash-col {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+/* Cards */
+
+.stcp-panel {
+	padding: 16px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-lg);
+	background: var(--stcp-surface);
+	box-shadow: 0 1px 2px var(--stcp-shadow-sm);
+}
+
+.stcp-panel__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.stcp-panel__heading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.stcp-panel__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 9px;
+	background: var(--stcp-bg);
+	color: var(--stcp-text-muted);
+}
+
+.stcp-panel__title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.stcp-panel__sub {
+	margin: 1px 0 0;
+	font-size: 12px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-panel__figure {
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+	font-size: 14px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.stcp-app a.stcp-panel__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 32px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--stcp-primary);
+	white-space: nowrap;
+}
+
+.stcp-panel__action svg {
+	transition: transform 0.15s ease;
+}
+
+.stcp-panel__action:hover svg {
+	transform: translateX(3px);
+}
+
+.stcp-panel__foot {
+	display: block;
+	margin: 14px 0 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--stcp-border);
+	font-size: 13px;
+}
+
+.stcp-app a.stcp-panel__foot {
+	color: var(--stcp-primary);
+	font-weight: 600;
+}
+
+.stcp-panel__empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 20px 8px;
+	color: var(--stcp-text-muted);
+	text-align: center;
+}
+
+.stcp-panel__empty p {
+	margin: 0;
+	font-size: 14px;
+}
+
+/* Sales chart: one series; today in the full accent, earlier days a step lighter. */
+
+.stcp-chart {
+	position: relative;
+	min-height: 246px;
+}
+
+.stcp-chart__svg {
+	display: block;
+	overflow: visible;
+}
+
+.stcp-chart__grid {
+	stroke: var(--stcp-border);
+	stroke-width: 1;
+	stroke-dasharray: 3 4;
+}
+
+.stcp-chart__axis {
+	stroke: var(--stcp-axis);
+	stroke-width: 1;
+}
+
+.stcp-chart__tick {
+	font-size: 11px;
+	fill: var(--stcp-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.stcp-chart__value {
+	font-size: 11px;
+	font-weight: 600;
+	fill: var(--stcp-text);
+}
+
+.stcp-chart__col {
+	fill: var(--stcp-chart-rest);
+	transition: fill 0.15s ease;
+}
+
+.stcp-chart__bar.is-today .stcp-chart__col {
+	fill: var(--stcp-primary);
+}
+
+.stcp-chart__bar.is-today .stcp-chart__tick {
+	font-weight: 700;
+	fill: var(--stcp-text);
+}
+
+.stcp-chart__hit {
+	fill: transparent;
+}
+
+.stcp-chart__bar {
+	cursor: default;
+	outline: none;
+}
+
+.stcp-chart__bar.is-hover .stcp-chart__hit,
+.stcp-chart__bar:focus-visible .stcp-chart__hit {
+	fill: var(--stcp-hover);
+}
+
+.stcp-chart__bar.is-hover .stcp-chart__col,
+.stcp-chart__bar:focus-visible .stcp-chart__col {
+	fill: var(--stcp-primary-dark);
+}
+
+.stcp-chart__tip {
+	position: absolute;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	padding: 8px 12px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+	box-shadow: 0 10px 24px -8px var(--stcp-shadow-lg);
+	font-size: 12px;
+	color: var(--stcp-text-muted);
+	white-space: nowrap;
+	transform: translate(-50%, -100%);
+	pointer-events: none;
+}
+
+.stcp-chart__tip strong {
+	font-size: 15px;
+	color: var(--stcp-text);
+}
+
+.stcp-chart__empty {
+	position: absolute;
+	top: 34%;
+	right: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-chart__empty p {
+	margin: 0;
+}
+
+.stcp-chart__table {
+	margin-top: 8px;
+	font-size: 13px;
+}
+
+.stcp-chart__table summary {
+	min-height: 32px;
+	color: var(--stcp-text-muted);
+	cursor: pointer;
+}
+
+/* Tables */
+
+.stcp-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.stcp-table th {
+	padding: 8px 10px;
+	border-bottom: 1px solid var(--stcp-border);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--stcp-text-muted);
+	text-align: left;
+}
+
+.stcp-table td {
+	padding: 10px;
+	border-bottom: 1px solid var(--stcp-border);
+	vertical-align: middle;
+}
+
+.stcp-table tr:last-child td {
+	border-bottom: 0;
+}
+
+.stcp-table .is-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.stcp-table--rows tbody tr {
+	cursor: pointer;
+	transition: background 0.12s ease;
+}
+
+.stcp-table--rows tbody tr:hover,
+.stcp-table--rows tbody tr:focus-visible {
+	background: var(--stcp-bg);
+}
+
+.stcp-num {
+	font-variant-numeric: tabular-nums;
+}
+
+.stcp-person {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.stcp-avatar {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--stcp-neutral-bg);
+	color: var(--stcp-neutral-fg);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* Bar list (orders to handle): the bar takes the status tone; the label beside it names the status. */
+
+.stcp-barlist {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.stcp-app a.stcp-barlist__row {
+	display: block;
+	color: var(--stcp-text);
+}
+
+.stcp-barlist__track {
+	height: 8px;
+	margin-top: 8px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--stcp-bg);
+}
+
+.stcp-barlist__fill {
+	height: 100%;
+	min-width: 2px;
+	border-radius: 999px;
+	background: var(--stcp-primary);
+}
+
+.stcp-barlist__fill--warning {
+	background: var(--stcp-bar-warning);
+}
+
+.stcp-barlist__fill--info {
+	background: var(--stcp-info);
+}
+
+/* Stock list */
+
+.stcp-stocklist__row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 9px 0;
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+.stcp-stocklist__row:first-child {
+	padding-top: 0;
+}
+
+.stcp-stocklist__row:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.stcp-stocklist__name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	font-size: 14px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stcp-thumb--small {
+	flex: 0 0 auto;
+	width: 36px;
+	height: 36px;
+	border-radius: 9px;
+}
+
+/* Best sellers */
+
+.stcp-bestlist {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.stcp-bestlist__row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 9px 0;
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+.stcp-bestlist__row:first-child {
+	padding-top: 0;
+}
+
+.stcp-bestlist__row:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.stcp-bestlist__rank {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--stcp-bg);
+	color: var(--stcp-text-muted);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.stcp-bestlist__row:first-child .stcp-bestlist__rank {
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+}
+
+.stcp-bestlist__main {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.35;
+}
+
+.stcp-bestlist__name {
+	overflow: hidden;
+	font-size: 14px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Table on wide screens, cards on phones */
+
+.stcp-only-wide {
+	display: none;
+}
+
+.stcp-panel .stcp-list .stcp-row {
+	padding: 12px 0;
+}
+
+@media (min-width: 768px) {
+	.stcp-only-wide {
+		display: table;
+	}
+
+	.stcp-only-narrow {
+		display: none;
+	}
+
+	.stcp-kpis {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.stcp-hero {
+		padding: 24px;
+	}
+
+	.stcp-panel {
+		padding: 20px;
+	}
+}
+
+@media (min-width: 1100px) {
+	.stcp-dash,
+	.stcp-dash-grid,
+	.stcp-dash-col {
+		gap: 20px;
+	}
+
+	.stcp-dash-grid {
+		grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+	}
+
+	.stcp-kpi {
+		padding: 18px;
+	}
+
+	.stcp-kpi__value {
+		font-size: 28px;
+	}
+}
+
+/* Small phones: the sparkline is decoration (the tile states the value and the change), so it gives way. */
+@media (max-width: 519px) {
+	.stcp-kpi .stcp-spark,
+	.stcp-delta__note {
+		display: none;
+	}
+
+	.stcp-kpi {
+		padding: 12px;
+	}
+
+	.stcp-kpi__foot {
+		min-height: 0;
+	}
+
+	.stcp-kpi__icon {
+		width: 32px;
+		height: 32px;
+		border-radius: 9px;
+	}
+
+	.stcp-kpi__value {
+		font-size: 21px;
+	}
+
+	.stcp-hero {
+		padding: 16px;
+	}
+
+	.stcp-hero__hello {
+		font-size: 20px;
+	}
+
+	.stcp-hero__actions {
+		width: 100%;
+	}
+
+	.stcp-hero__actions .stcp-btn {
+		flex: 1 1 0;
+		padding: 0 10px;
+		white-space: nowrap;
+	}
+
+	/* The chart's heading gets the full width; its total moves to a line of its own. */
+	.stcp-panel--chart .stcp-panel__head {
+		flex-wrap: wrap;
+	}
+
+	.stcp-panel--chart .stcp-panel__icon {
+		display: none;
+	}
+}
+
+/* Below the two-column width, put what needs action first: chart, orders to handle, stock alerts, then recent orders. */
+@media (max-width: 1099px) {
+	.stcp-dash-grid {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.stcp-dash-col {
+		display: contents;
+	}
+
+	.stcp-panel--chart { order: 1; }
+	.stcp-panel--handle { order: 2; }
+	.stcp-panel--stock { order: 3; }
+	.stcp-panel--best { order: 4; }
+	.stcp-panel--recent { order: 5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-kpi,
+	.stcp-panel__action svg,
+	.stcp-chart__col,
+	.stcp-table--rows tbody tr {
+		transition: none;
+	}
+
+	.stcp-kpi:hover {
+		transform: none;
+	}
+}
+
+/* ======================= Website logo in the top bar ======================= */
+
+.stcp-app .stcp-logolink {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	height: 44px;
+	margin-right: 6px;
+}
+
+.stcp-sitelogo {
+	display: block;
+	width: auto;
+	max-width: 120px;
+	height: 36px;
+	object-fit: contain;
+}
+
+.stcp-sitebadge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: var(--stcp-primary-fill);
+	color: var(--stcp-on-primary);
+	font-size: 17px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+/* Narrow phones: logo + page name + the "Back to admin" button must all fit, so the button shows just its arrow. */
+@media (max-width: 479px) {
+	.stcp-sitelogo {
+		max-width: 64px;
+	}
+
+	.stcp-app .stcp-adminbtn span {
+		display: none;
+	}
+
+	.stcp-app .stcp-adminbtn {
+		width: 44px;
+		min-height: 44px;
+		justify-content: center;
+		padding: 0;
+	}
+}
+
+/* ======================= Top bar: language, theme, notifications ======================= */
+
+.stcp-topbar__actions {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 4px;
+}
+
+.stcp-topbar__actions .stcp-adminbtn {
+	margin-left: 4px;
+}
+
+.stcp-iconbtn:hover {
+	background: var(--stcp-bg);
+	color: var(--stcp-text);
+}
+
+.stcp-iconbtn[aria-expanded="true"],
+.stcp-prefbtn[aria-expanded="true"] {
+	background: var(--stcp-bg);
+	color: var(--stcp-primary);
+}
+
+.stcp-app .stcp-prefbtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--stcp-radius-sm);
+	background: transparent;
+	color: var(--stcp-text-muted);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.stcp-app .stcp-prefbtn:hover {
+	background: var(--stcp-bg);
+	color: var(--stcp-text);
+}
+
+/* Language and theme live on the More screen on phones; the top bar keeps only the bell and the way back. */
+@media (max-width: 767px) {
+	.stcp-app .stcp-topbar__pref {
+		display: none;
+	}
+}
+
+.stcp-bell {
+	position: relative;
+	color: var(--stcp-text);
+}
+
+.stcp-bell__count {
+	position: absolute;
+	top: 3px;
+	right: 1px;
+	box-sizing: border-box;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	border: 2px solid var(--stcp-surface);
+	border-radius: 999px;
+	background: var(--stcp-danger-fill);
+	color: var(--stcp-on-primary);
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 14px;
+	text-align: center;
+	pointer-events: none;
+}
+
+.stcp-bell__count[hidden] {
+	display: none;
+}
+
+.stcp-popover {
+	position: fixed;
+	z-index: 1000;
+	width: 360px;
+	max-width: calc(100vw - 16px);
+	max-height: min(520px, calc(100vh - 80px));
+	overflow-y: auto;
+	padding: 12px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius);
+	background: var(--stcp-surface);
+	box-shadow: 0 12px 32px var(--stcp-shadow-lg);
+	color: var(--stcp-text);
+}
+
+.stcp-popover:focus {
+	outline: none;
+}
+
+.stcp-popover__title {
+	margin: 0 4px 10px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.stcp-popover .stcp-choice {
+	min-height: 44px;
+	font-size: 15px;
+}
+
+.stcp-choice__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.stcp-app .stcp-row--button {
+	width: 100%;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.stcp-row__icon {
+	display: inline-flex;
+}
+
+.stcp-app .stcp-linkbtn {
+	padding: 4px 6px;
+	border: 0;
+	background: transparent;
+	color: var(--stcp-primary);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.stcp-app .stcp-linkbtn:disabled {
+	color: var(--stcp-text-muted);
+	cursor: default;
+}
+
+.stcp-notifs__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0 4px 8px;
+	font-size: 14px;
+}
+
+.stcp-notifs__list {
+	display: flex;
+	flex-direction: column;
+	margin: 0 -4px;
+}
+
+.stcp-notif {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 10px 8px;
+	border-radius: var(--stcp-radius-sm);
+}
+
+.stcp-app a.stcp-notif:hover {
+	background: var(--stcp-bg);
+}
+
+.stcp-notif + .stcp-notif {
+	border-top: 1px solid var(--stcp-border);
+}
+
+/* Only new items are listed: tinted, with a bold title. */
+.stcp-notif.is-unread {
+	background: var(--stcp-accent-soft);
+}
+
+.stcp-notif.is-unread .stcp-notif__title {
+	font-weight: 700;
+}
+
+/* An item without a place to go is a button that just reads it. */
+.stcp-app .stcp-notif--button {
+	width: 100%;
+	border: 0;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.stcp-notif__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+}
+
+.stcp-notif__icon--stock {
+	background: var(--stcp-warning-bg);
+	color: var(--stcp-warning-fg);
+}
+
+.stcp-notif__main {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.4;
+}
+
+.stcp-notif__title {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.stcp-notif__text,
+.stcp-notif__time {
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+}
+
+.stcp-notif__time {
+	font-size: 12px;
+}
+
+.stcp-notif__dot {
+	flex: 0 0 auto;
+	width: 8px;
+	height: 8px;
+	margin-top: 6px;
+	border-radius: 50%;
+	background: var(--stcp-primary);
+}
+
+.stcp-notifs__empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 24px 8px;
+	color: var(--stcp-text-muted);
+	text-align: center;
+}
+
+.stcp-notifs__empty p {
+	margin: 8px 0 0;
+}
+
+/* Language menu: a note under languages without a StoreCockpit translation, and the language manager. */
+.stcp-choice__text {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 0;
+	line-height: 1.3;
+}
+
+.stcp-choice__note {
+	color: var(--stcp-text-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.stcp-app .stcp-addlang {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.stcp-langmgr .stcp-section-title:first-child {
+	margin-top: 0;
+}
+
+.stcp-langmgr .stcp-input {
+	margin-bottom: 8px;
+}
+
+.stcp-langmgr__results {
+	max-height: 320px;
+	overflow-y: auto;
+}
+
+.stcp-langmgr__help {
+	margin: 12px 0 0;
+	font-size: 13px;
+}
+
+/* Brief dim while the panel switches language in place. */
+html.stcp-switching .stcp-main {
+	opacity: 0.5;
+	transition: opacity 0.15s;
+	pointer-events: none;
+}
+
+.stcp-langmgr__full {
+	margin-left: 8px;
+	font-size: 11px;
+	vertical-align: 1px;
+}
+
+/* React's mount point inside #stcp-app takes no part in the layout. */
+.stcp-root {
+	display: contents;
+}
+
+/* Confirm sheets may list several lines (e.g. what a clean-up will delete). */
+.stcp-confirm p {
+	white-space: pre-line;
+}
+
+/* ======================= Paid modules (bulk edit, reports, stock history) ======================= */
+
+.stcp-row--pick {
+	cursor: pointer;
+}
+
+.stcp-row--pick input[type="checkbox"] {
+	flex: 0 0 auto;
+	width: 22px;
+	height: 22px;
+}
+
+.stcp-row--head {
+	margin: 0 0 8px;
+	padding: 0 4px;
+	min-height: 44px;
+}
+
+.stcp-actionbar--wrap {
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.stcp-actionbar--wrap .stcp-btn {
+	flex: 1 1 140px;
+}
+
+.stcp-bar-count {
+	flex: 1 0 100%;
+}
+
+.stcp-bar-row {
+	padding: 10px 16px;
+}
+
+.stcp-bar-row + .stcp-bar-row {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-bar {
+	height: 8px;
+	margin-top: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--stcp-bg);
+}
+
+.stcp-bar__fill {
+	height: 100%;
+	border-radius: 999px;
+	background: var(--stcp-primary);
+}
+
+/* ======================= Collapsible sidebar (desktop) ======================= */
+
+.stcp-sidebar-toggle {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.stcp-sidebar-toggle {
+		display: inline-flex;
+	}
+
+	.stcp-sidebar {
+		overflow: hidden;
+		transition: flex-basis 0.2s ease, padding 0.2s ease;
+	}
+
+	.stcp-sidebar.is-collapsed {
+		flex-basis: 64px;
+	}
+
+
+	.stcp-sidebar.is-collapsed .stcp-nav__link {
+		justify-content: center;
+		padding-right: 0;
+		padding-left: 0;
+	}
+
+	.stcp-sidebar.is-collapsed .stcp-nav__link span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-sidebar {
+		transition: none;
+	}
+}
+
+/* ======================= Products section: sub-menu, forms, import ======================= */
+
+/* Sidebar: an entry with a sub-menu */
+
+.stcp-navgroup__head {
+	position: relative;
+}
+
+/* The arrow sits on top of the row, so the row's background runs under it. */
+.stcp-navgroup__head .stcp-nav__link {
+	width: 100%;
+	box-sizing: border-box;
+	padding-inline-end: 40px;
+}
+
+.stcp-app .stcp-navgroup__toggle {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 4px;
+	margin: auto 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--stcp-radius-sm);
+	background: transparent;
+	color: var(--stcp-text-muted);
+	cursor: pointer;
+}
+
+.stcp-app .stcp-navgroup__toggle:hover {
+	background: var(--stcp-bg);
+	color: var(--stcp-text);
+}
+
+.stcp-nav__link.is-parent-active {
+	color: var(--stcp-text);
+	font-weight: 600;
+}
+
+.stcp-navgroup__list {
+	display: flex;
+	flex-direction: column;
+	margin: 2px 0 6px 22px;
+	padding-left: 8px;
+	border-left: 1px solid var(--stcp-border);
+}
+
+.stcp-nav__link--child {
+	min-height: 38px;
+	padding-top: 4px;
+	padding-bottom: 4px;
+	gap: 10px;
+	font-size: 14px;
+}
+
+.stcp-nav__link--child.is-active {
+	background: var(--stcp-accent-soft);
+}
+
+/* On phones the sub-menu is a row of tabs above the screen; the sidebar shows it on bigger screens. */
+
+.stcp-subnav {
+	margin-bottom: 4px;
+}
+
+@media (min-width: 768px) {
+	.stcp-subnav {
+		display: none;
+	}
+}
+
+/* Forms and lists */
+
+.stcp-toolbar {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 12px;
+}
+
+.stcp-fieldgrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.stcp-checklist {
+	max-height: 220px;
+	overflow-y: auto;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+}
+
+.stcp-checklist__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 40px;
+	padding: 4px 8px;
+	cursor: pointer;
+}
+
+.stcp-checklist__item:hover {
+	background: var(--stcp-bg);
+}
+
+.stcp-checklist__item input {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+}
+
+.stcp-tablewrap {
+	overflow-x: auto;
+}
+
+/* Import */
+
+.stcp-drop {
+	align-items: center;
+	padding: 32px 16px;
+	border-style: dashed;
+	text-align: center;
+}
+
+.stcp-drop__icon,
+.stcp-done__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin: 0 auto;
+	border-radius: 50%;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+}
+
+.stcp-done {
+	text-align: center;
+}
+
+.stcp-done .stcp-actionrow {
+	justify-content: center;
+}
+
+.stcp-done__icon {
+	background: var(--stcp-success-bg);
+	color: var(--stcp-success-fg);
+}
+
+.stcp-progress {
+	height: 10px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--stcp-bg);
+}
+
+.stcp-progress__fill {
+	height: 100%;
+	border-radius: 999px;
+	background: var(--stcp-primary);
+	transition: width 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-progress__fill {
+		transition: none;
+	}
+}
+
+@media (min-width: 768px) {
+	.stcp-done .stcp-stats {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.stcp-row__title .stcp-pill {
+	margin-inline-start: 8px;
+	vertical-align: 1px;
+}
+
+/* Products list: search, page size, export and add on one row (the row is what sticks, not the search box) */
+
+.stcp-listbar {
+	position: sticky;
+	top: -16px;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: -16px -16px 12px;
+	padding: 12px 16px;
+	background: var(--stcp-bg);
+}
+
+.stcp-listbar .stcp-search {
+	position: static;
+	flex: 1 1 260px;
+	margin: 0;
+	padding: 0;
+}
+
+.stcp-listbar__size {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-listbar__actions {
+	display: flex;
+	gap: 8px;
+}
+
+@media (max-width: 767px) {
+	.stcp-listbar__actions {
+		flex: 1 1 100%;
+		order: -1;
+	}
+
+	.stcp-listbar__actions .stcp-btn {
+		flex: 1 1 0;
+	}
+}
+
+/* On wide screens the panel has 24px of padding: the sticky rows reach all the way to its edges and top. */
+@media (min-width: 768px) {
+	.stcp-search,
+	.stcp-listbar {
+		top: -24px;
+		margin: -24px -24px 12px;
+		padding: 12px 24px;
+	}
+
+	.stcp-listbar .stcp-search {
+		top: auto;
+		margin: 0;
+		padding: 0;
+	}
+}
+
+/* Select: our own drop-down on desktop (phones use the device's picker) */
+
+.stcp-app .stcp-select--custom {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 0 10px 0 12px;
+	text-align: start;
+	cursor: pointer;
+}
+
+.stcp-select--custom:hover:not(:disabled) {
+	border-color: var(--stcp-text-muted);
+}
+
+.stcp-select--custom[aria-expanded='true'] {
+	border-color: var(--stcp-primary);
+}
+
+.stcp-select--custom:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.stcp-select__value {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stcp-selectlist {
+	position: fixed;
+	z-index: 100003;
+	overflow-y: auto;
+	padding: 4px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius);
+	background: var(--stcp-surface);
+	box-shadow: 0 12px 32px var(--stcp-shadow-lg);
+	color: var(--stcp-text);
+}
+
+.stcp-selectlist__option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 40px;
+	padding: 0 10px;
+	border-radius: var(--stcp-radius-sm);
+	font-size: 15px;
+	cursor: pointer;
+}
+
+.stcp-selectlist__option.is-active {
+	background: var(--stcp-bg);
+}
+
+.stcp-selectlist__option.is-selected {
+	font-weight: 600;
+}
+
+.stcp-selectlist__option.is-selected svg {
+	color: var(--stcp-primary);
+}
+
+/* Focus on fields: a primary border and a soft ring inside the box's own space (the thick outline was clipped by the sticky bar and looked heavy) */
+.stcp-app .stcp-search__input:focus-visible,
+.stcp-app .stcp-input:focus-visible,
+.stcp-app .stcp-inline__input:focus-visible,
+.stcp-app .stcp-select:focus-visible {
+	border-color: var(--stcp-primary);
+	outline: none;
+	box-shadow: 0 0 0 3px var(--stcp-accent-soft);
+}
+
+/* ======================= Focus, hover and pressed states, one set for everything ======================= */
+
+/* Focus: keyboard only. Fields use a border and soft ring (above); everything else a 2px outline. Items inside
+   scrolling or clipping boxes (menus, chip rows, list rows) draw it inside so it is never cut off. */
+.stcp-app .stcp-nav__link:focus-visible,
+.stcp-app .stcp-navgroup__toggle:focus-visible,
+.stcp-app .stcp-chip:focus-visible,
+.stcp-app .stcp-row--button:focus-visible,
+.stcp-app .stcp-row--link:focus-visible,
+.stcp-app .stcp-checklist__item:focus-within,
+.stcp-app .stcp-stat--link:focus-visible,
+.stcp-app .stcp-kpi--link:focus-visible,
+.stcp-app .stcp-table--rows tbody tr:focus-visible {
+	outline-offset: -2px;
+}
+
+/* The toggle button is taller than the switch (a bigger touch target): the ring follows the switch itself. */
+.stcp-app .stcp-toggle:focus-visible {
+	outline: none;
+}
+
+.stcp-app .stcp-toggle:focus-visible::before {
+	outline: 2px solid var(--stcp-primary);
+	outline-offset: 3px;
+}
+
+/* Hover (pointer devices only, so a tap does not leave a stuck highlight) */
+@media (hover: hover) {
+	.stcp-chip:not(.is-active):hover {
+		border-color: var(--stcp-text-muted);
+	}
+
+	.stcp-nav__link:hover {
+		background: var(--stcp-bg);
+		color: var(--stcp-text);
+	}
+}
+
+/* Pressed */
+.stcp-btn--primary:active:not(:disabled) {
+	background: var(--stcp-primary-dark);
+	box-shadow: inset 0 2px 4px var(--stcp-shadow-sm);
+}
+
+.stcp-btn--secondary:active:not(:disabled),
+.stcp-iconbtn:active:not(:disabled),
+.stcp-app .stcp-prefbtn:active,
+.stcp-app .stcp-adminbtn:active,
+.stcp-chip:not(.is-active):active,
+.stcp-nav__link:active,
+.stcp-app .stcp-navgroup__toggle:active,
+.stcp-app .stcp-row--button:active,
+.stcp-row--link:active,
+.stcp-checklist__item:active,
+.stcp-selectlist__option:active {
+	background: var(--stcp-accent-soft);
+}
+
+.stcp-chip.is-active:active {
+	background: var(--stcp-primary-dark);
+	border-color: var(--stcp-primary-dark);
+}
+
+.stcp-select--custom:active:not(:disabled) {
+	background: var(--stcp-accent-soft);
+}
+
+.stcp-app .stcp-toggle:active:not(:disabled) .stcp-toggle__knob {
+	filter: brightness(0.92);
+}
+
+/* Selected item in a menu keeps its tint while pressed */
+.stcp-nav__link.is-active:active {
+	background: var(--stcp-accent-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.stcp-btn,
+	.stcp-chip,
+	.stcp-nav__link,
+	.stcp-iconbtn,
+	.stcp-select--custom,
+	.stcp-search__input,
+	.stcp-input {
+		transition: background-color 0.12s, border-color 0.12s, box-shadow 0.12s, color 0.12s;
+	}
+}
+
+/* A search box that is not the first thing on the screen (tabs or chips above it) scrolls with the page: the sticky
+   version reaches up into the panel padding and would cover what is above it. */
+.stcp-search:not(:first-child) {
+	position: static;
+	margin: 0 0 12px;
+	padding: 0;
+}
+
+.stcp-listbar:not(:first-child) {
+	position: static;
+	margin: 0 0 12px;
+	padding: 0;
+}
+
+/* Variations of a new product */
+.stcp-fieldgrid--4 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+	.stcp-fieldgrid--4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.stcp-varlist {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.stcp-varall {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+}
+
+.stcp-varall .stcp-field {
+	flex: 1 1 auto;
+}
+
+.stcp-varrow {
+	padding: 12px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+}
+
+/* Product gallery */
+.stcp-gallery {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.stcp-gallery__item {
+	width: 96px;
+}
+
+.stcp-gallery__item img {
+	display: block;
+	width: 96px;
+	height: 96px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	object-fit: cover;
+}
+
+.stcp-gallery__tools {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 2px;
+}
+
+.stcp-gallery__tools .stcp-iconbtn {
+	width: 30px;
+	height: 30px;
+	min-width: 30px;
+	min-height: 30px;
+}
+
+.stcp-flip svg {
+	transform: scaleX(-1);
+}
+
+[dir='rtl'] .stcp-flip svg {
+	transform: none;
+}
+
+/* Lists paged in the panel */
+.stcp-toolbar--split {
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.stcp-pager {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 12px 0;
+}
+
+.stcp-pager .stcp-btn {
+	gap: 6px;
+}
+
+/* ======================= Top bar: the logo above the sidebar, the buttons after it ======================= */
+
+/* Phones have no sidebar: the back button comes first, then the logo. */
+.stcp-topbar__left .stcp-iconbtn:not(.stcp-sidebar-toggle) {
+	order: -1;
+}
+
+@media (min-width: 768px) {
+	.stcp-topbar {
+		padding-left: 0;
+	}
+
+	.stcp-topbar__left {
+		align-self: stretch;
+	}
+
+	/* The logo takes exactly the width of the sidebar below it (220px, 64px when folded) and shares its divider. */
+	.stcp-app .stcp-logolink {
+		flex: 0 0 220px;
+		align-self: stretch;
+		box-sizing: border-box;
+		justify-content: flex-start;
+		height: auto;
+		margin: 0 12px 0 0;
+		padding: 0 20px;
+		border-right: 1px solid var(--stcp-border);
+		transition: flex-basis 0.2s ease, padding 0.2s ease;
+	}
+
+	.stcp-topbar.is-collapsed .stcp-logolink {
+		flex-basis: 64px;
+		justify-content: center;
+		padding: 0;
+	}
+
+	.stcp-topbar__left .stcp-iconbtn:not(.stcp-sidebar-toggle) {
+		order: 0;
+	}
+
+	.stcp-sitelogo {
+		max-width: 100%;
+	}
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+	.stcp-app .stcp-logolink {
+		transition: none;
+	}
+}
+
+/* ======================= Stock page ======================= */
+
+.stcp-setting {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 14px;
+	margin-bottom: 12px;
+	padding: 16px;
+}
+
+.stcp-setting__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--stcp-warning-bg);
+	color: var(--stcp-warning-fg);
+}
+
+.stcp-setting__label {
+	flex: 1 1 200px;
+	font-weight: 600;
+}
+
+.stcp-setting__controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-stockrow {
+	gap: 12px;
+}
+
+.stcp-stockrow .stcp-thumb {
+	flex: 0 0 auto;
+	width: 48px;
+	height: 48px;
+}
+
+.stcp-stepper {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 2px;
+	padding: 3px;
+	border: 1px solid var(--stcp-border);
+	border-radius: 999px;
+	background: var(--stcp-bg);
+}
+
+.stcp-app .stcp-stepper__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	box-shadow: 0 1px 2px var(--stcp-shadow-sm);
+	cursor: pointer;
+}
+
+.stcp-app .stcp-stepper__btn:hover:not(:disabled) {
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+}
+
+.stcp-app .stcp-stepper__btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.stcp-stepper__value {
+	min-width: 44px;
+	font-size: 18px;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.stcp-stepper__value.is-low {
+	color: var(--stcp-warning-fg);
+}
+
+.stcp-stepper__value.is-out {
+	color: var(--stcp-danger-fg);
+}
+
+@media (max-width: 480px) {
+	.stcp-stockrow {
+		flex-wrap: wrap;
+	}
+
+	.stcp-stockrow .stcp-row__main {
+		flex: 1 1 calc(100% - 60px);
+	}
+
+	.stcp-stockrow .stcp-stepper {
+		margin-inline-start: auto;
+	}
+}
+
+/* ======================= Import: motion ======================= */
+
+@keyframes stcp-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes stcp-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-6px);
+	}
+}
+
+@keyframes stcp-stripes {
+	to {
+		background-position: 28px 0;
+	}
+}
+
+@keyframes stcp-drop-in {
+	0% {
+		opacity: 0;
+		transform: translateY(-34px) scale(0.6);
+	}
+
+	55% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translateY(26px) scale(0.9);
+	}
+}
+
+@keyframes stcp-pop {
+	0% {
+		opacity: 0;
+		transform: scale(0.3);
+	}
+
+	60% {
+		opacity: 1;
+		transform: scale(1.15);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes stcp-burst {
+	0% {
+		opacity: 0.6;
+		transform: scale(0.8);
+	}
+
+	100% {
+		opacity: 0;
+		transform: scale(2.1);
+	}
+}
+
+@keyframes stcp-rise {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Reading the file: the arrow lifts and a ring turns around the icon */
+.stcp-drop__icon {
+	position: relative;
+}
+
+.stcp-drop__icon.is-busy::after {
+	content: "";
+	position: absolute;
+	inset: -6px;
+	border: 3px solid transparent;
+	border-top-color: var(--stcp-primary);
+	border-radius: 50%;
+	animation: stcp-spin 0.9s linear infinite;
+}
+
+.stcp-drop__icon.is-busy svg {
+	animation: stcp-float 1s ease-in-out infinite;
+}
+
+/* Importing: a box that bobs, product chips dropping into it, a striped bar that moves */
+.stcp-running {
+	align-items: center;
+	text-align: center;
+}
+
+.stcp-running__art {
+	position: relative;
+	width: 120px;
+	height: 96px;
+	margin: 4px auto 0;
+}
+
+.stcp-running__icon {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	width: 64px;
+	height: 64px;
+	margin: 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 18px;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+	animation: stcp-float 1.4s ease-in-out infinite;
+}
+
+.stcp-running__ring {
+	position: absolute;
+	bottom: -6px;
+	left: 50%;
+	width: 76px;
+	height: 76px;
+	margin-left: -38px;
+	border: 3px solid transparent;
+	border-top-color: var(--stcp-primary);
+	border-radius: 50%;
+	opacity: 0.5;
+	animation: stcp-spin 1.6s linear infinite;
+}
+
+.stcp-running__chip {
+	position: absolute;
+	top: 0;
+	width: 14px;
+	height: 14px;
+	border-radius: 4px;
+	background: var(--stcp-primary);
+	opacity: 0;
+	animation: stcp-drop-in 1.8s ease-in infinite;
+}
+
+.stcp-running__chip--a {
+	left: 30px;
+}
+
+.stcp-running__chip--b {
+	left: 53px;
+	background: var(--stcp-success);
+	animation-delay: 0.6s;
+}
+
+.stcp-running__chip--c {
+	left: 76px;
+	background: var(--stcp-warning);
+	animation-delay: 1.2s;
+}
+
+.stcp-running__title {
+	font-size: 20px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.stcp-running .stcp-progress {
+	width: 100%;
+}
+
+.stcp-progress--live .stcp-progress__fill {
+	background-image: linear-gradient(
+		135deg,
+		rgba(255, 255, 255, 0.28) 25%,
+		transparent 25%,
+		transparent 50%,
+		rgba(255, 255, 255, 0.28) 50%,
+		rgba(255, 255, 255, 0.28) 75%,
+		transparent 75%
+	);
+	background-size: 28px 28px;
+	animation: stcp-stripes 0.8s linear infinite;
+}
+
+/* Done: the tick pops with a ring, the numbers rise in one after another */
+.stcp-done__icon {
+	position: relative;
+}
+
+.stcp-done__icon--pop {
+	animation: stcp-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+.stcp-done__icon--pop::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--stcp-success);
+	border-radius: 50%;
+	animation: stcp-burst 0.9s ease-out 0.25s both;
+}
+
+.stcp-stat--in {
+	animation: stcp-rise 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-drop__icon.is-busy::after,
+	.stcp-drop__icon.is-busy svg,
+	.stcp-running__icon,
+	.stcp-running__ring,
+	.stcp-running__chip,
+	.stcp-progress--live .stcp-progress__fill,
+	.stcp-done__icon--pop,
+	.stcp-done__icon--pop::after,
+	.stcp-stat--in {
+		animation: none;
+	}
+
+	.stcp-running__chip {
+		display: none;
+	}
+
+	.stcp-done__icon--pop::after {
+		display: none;
+	}
+}
+
+/* ======================= Delivery page ======================= */
+
+.stcp-statushead {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.stcp-statushead__icon,
+.stcp-area__icon,
+.stcp-note__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+}
+
+.stcp-statushead__icon.is-ok {
+	background: var(--stcp-success-bg);
+	color: var(--stcp-success-fg);
+}
+
+.stcp-statushead__icon.is-warn {
+	background: var(--stcp-warning-bg);
+	color: var(--stcp-warning-fg);
+}
+
+/* A charge with its currency symbol in front */
+.stcp-money {
+	position: relative;
+}
+
+.stcp-money__sym {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: 12px;
+	color: var(--stcp-text-muted);
+	font-weight: 600;
+	pointer-events: none;
+	transform: translateY(-50%);
+}
+
+.stcp-money .stcp-input {
+	padding-inline-start: 36px;
+}
+
+/* One card per area */
+.stcp-card.stcp-list .stcp-area {
+	padding: 16px;
+}
+
+.stcp-area {
+	gap: 14px;
+}
+
+.stcp-area__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.stcp-area__icon {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+}
+
+.stcp-area__title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	font-size: 16px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stcp-area__remove {
+	color: var(--stcp-danger-fg);
+}
+
+.stcp-area__remove:hover {
+	background: var(--stcp-danger-bg);
+	color: var(--stcp-danger-fg);
+}
+
+.stcp-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-tag {
+	display: inline-flex;
+	align-items: center;
+	min-height: 30px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-text);
+	font-size: 14px;
+}
+
+.stcp-tag--more {
+	background: var(--stcp-bg);
+	color: var(--stcp-text-muted);
+}
+
+.stcp-btn--dashed {
+	width: 100%;
+	border-style: dashed;
+	color: var(--stcp-primary);
+}
+
+/* Save stays in reach while the page scrolls */
+.stcp-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
+	display: flex;
+	justify-content: flex-end;
+	margin: 12px -16px 0;
+	padding: 12px 16px;
+	border-top: 1px solid var(--stcp-border);
+	background: var(--stcp-surface);
+}
+
+@media (min-width: 768px) {
+	.stcp-savebar {
+		margin: 12px -24px 0;
+		padding: 12px 24px;
+	}
+}
+
+@media (max-width: 767px) {
+	.stcp-savebar .stcp-btn {
+		width: 100%;
+	}
+}
+
+.stcp-note {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+}
+
+.stcp-note p {
+	margin: 0;
+}
+
+/* Delivery: the charges and every area fold up to one line */
+.stcp-charges__toggle,
+.stcp-area__toggle {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--stcp-text);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.stcp-charges__toggle {
+	width: 100%;
+	padding: 14px 16px;
+	border-radius: var(--stcp-radius);
+}
+
+.stcp-area__text {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.35;
+}
+
+.stcp-area__text .stcp-muted {
+	overflow: hidden;
+	font-size: 13px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stcp-charges__toggle:hover,
+.stcp-area__toggle:hover .stcp-area__title {
+	color: var(--stcp-primary);
+}
+
+.stcp-charges__body,
+.stcp-area__body {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.stcp-charges__body {
+	padding: 0 16px 16px;
+}
+
+.stcp-area__body {
+	padding-top: 14px;
+}
+
+.stcp-charges__body[hidden],
+.stcp-area__body[hidden] {
+	display: none;
+}
+
+/* Shipping zones */
+.stcp-zonerow {
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.stcp-zonerow__methods {
+	margin-top: 6px;
+}
+
+.stcp-picklist--short {
+	max-height: 220px;
+	overflow-y: auto;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+}
+
+/* Zone regions: one search box with the chosen places as tags */
+.stcp-places {
+	position: relative;
+}
+
+.stcp-places__box {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 5px 8px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+}
+
+.stcp-places__box:focus-within {
+	border-color: var(--stcp-primary);
+	box-shadow: 0 0 0 3px var(--stcp-accent-soft);
+}
+
+.stcp-app .stcp-places__input {
+	flex: 1 1 140px;
+	min-width: 120px;
+	min-height: 32px;
+	padding: 0 4px;
+	border: 0;
+	background: transparent;
+	color: var(--stcp-text);
+	font: inherit;
+	font-size: 16px;
+	box-shadow: none;
+}
+
+.stcp-app .stcp-places__input:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+
+.stcp-tag--pick {
+	gap: 4px;
+	padding-inline-end: 4px;
+}
+
+.stcp-app .stcp-tag__x {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--stcp-text-muted);
+	cursor: pointer;
+}
+
+.stcp-app .stcp-tag__x:hover {
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+}
+
+.stcp-placelist {
+	position: absolute;
+	top: 100%; /* below the box: in a flex column an absolute box would otherwise start at the very top */
+	inset-inline: 0;
+	z-index: 3;
+	max-height: 200px;
+	margin: 4px 0 0;
+	padding: 4px;
+	overflow-y: auto;
+	list-style: none;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+	box-shadow: 0 12px 32px var(--stcp-shadow-lg);
+}
+
+.stcp-placelist__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 40px;
+	padding: 0 10px;
+	border-radius: var(--stcp-radius-sm);
+	cursor: pointer;
+}
+
+.stcp-placelist__item:hover {
+	background: var(--stcp-accent-soft);
+}
+
+.stcp-app .stcp-linkbtn {
+	align-self: flex-start;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* Zone order arrows */
+.stcp-zonerow__order {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+.stcp-zonerow__order .stcp-iconbtn {
+	width: 34px;
+	min-width: 34px;
+}
+
+/* Blocklist */
+.stcp-blockform {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+}
+
+/* Labels stay on one line so every box starts at the same height. */
+.stcp-blockform .stcp-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stcp-blockform .stcp-input,
+.stcp-blockform .stcp-select {
+	height: 44px;
+	box-sizing: border-box;
+}
+
+.stcp-blockform__go {
+	min-width: 110px;
+}
+
+/* Medium screens: type and value, then reason and the button. */
+@media (min-width: 760px) {
+	.stcp-blockform {
+		grid-template-columns: 200px minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.stcp-blockform > :nth-child(3),
+	.stcp-blockform__go {
+		grid-column: 1 / -1;
+	}
+
+	.stcp-blockform__go {
+		justify-self: end;
+	}
+}
+
+/* Wide screens: one row. The button gets the label's height as a top margin so it sits level with the boxes. */
+@media (min-width: 1180px) {
+	.stcp-blockform {
+		grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr) auto;
+	}
+
+	.stcp-blockform > :nth-child(3),
+	.stcp-blockform__go {
+		grid-column: auto;
+	}
+
+	.stcp-blockform__go {
+		justify-self: auto;
+		margin-top: 28px;
+	}
+}
+
+.stcp-actionrow--end {
+	justify-content: flex-end;
+}
+
+/* Analytics */
+.stcp-stats--five {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 1024px) {
+	.stcp-stats--five {
+		grid-template-columns: repeat(5, 1fr);
+	}
+}
+
+.stcp-stats--five .stcp-delta {
+	margin-top: 6px;
+}
+
+.stcp-rank {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+/* Analytics chart */
+.stcp-lchart {
+	padding: 16px;
+}
+
+.stcp-lchart__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin-bottom: 8px;
+}
+
+.stcp-lchart__head .stcp-chips {
+	margin: 0;
+}
+
+.stcp-lchart__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin: 4px 0 2px;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+}
+
+.stcp-lchart__key {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-lchart__key::before {
+	content: "";
+	width: 22px;
+	height: 0;
+	border-top: 3px solid var(--stcp-primary);
+	border-radius: 2px;
+}
+
+.stcp-lchart__key--before::before {
+	border-top: 2px dashed var(--stcp-text-muted);
+}
+
+.stcp-lchart__line {
+	fill: none;
+	stroke: var(--stcp-primary);
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.stcp-lchart__line--before {
+	stroke: var(--stcp-text-muted);
+	stroke-width: 2;
+	stroke-dasharray: 5 5;
+	opacity: 0.85;
+}
+
+.stcp-lchart__area {
+	fill: var(--stcp-primary);
+	opacity: 0.1;
+}
+
+.stcp-lchart__guide {
+	stroke: var(--stcp-text-muted);
+	stroke-width: 1;
+	stroke-dasharray: 3 3;
+}
+
+.stcp-lchart__dot {
+	fill: var(--stcp-primary);
+	stroke: var(--stcp-surface);
+	stroke-width: 2.5;
+}
+
+.stcp-lchart__col {
+	fill: var(--stcp-primary);
+}
+
+.stcp-lchart__col--before {
+	fill: var(--stcp-text-muted);
+	opacity: 0.45;
+}
+
+.stcp-chart__svg:focus-visible {
+	outline: 2px solid var(--stcp-primary);
+	outline-offset: 2px;
+	border-radius: var(--stcp-radius-sm);
+}
+
+.stcp-bar--thin {
+	height: 4px;
+	margin-top: 6px;
+}
+
+/* Revenue table */
+.stcp-card.stcp-tablewrap {
+	overflow-x: auto;
+}
+
+.stcp-card.stcp-tablewrap .stcp-table {
+	min-width: 760px;
+}
+
+.stcp-table__total td {
+	background: var(--stcp-bg);
+	font-weight: 700;
+}
+
+/* Revenue: the summary cards pick the figure the chart shows. */
+.stcp-stats--seven {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) {
+	.stcp-stats--seven {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+@media (min-width: 1600px) {
+	.stcp-stats--seven {
+		grid-template-columns: repeat(7, 1fr);
+	}
+}
+
+.stcp-stat--pick {
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.stcp-stat--pick:hover {
+	border-color: var(--stcp-primary);
+}
+
+.stcp-stat--pick.is-active {
+	border-color: var(--stcp-primary);
+	box-shadow: inset 0 -3px 0 var(--stcp-primary);
+}
+
+/* Revenue polish: no lonely last card, steadier cards, a first column that stays put while the table scrolls. */
+@media (max-width: 767px) {
+	.stcp-stats--seven .stcp-stat--pick:last-child {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1599px) {
+	.stcp-stats--seven {
+		grid-template-columns: repeat(12, 1fr);
+	}
+
+	.stcp-stats--seven .stcp-stat--pick {
+		grid-column: span 3;
+	}
+
+	.stcp-stats--seven .stcp-stat--pick:nth-child(n + 5) {
+		grid-column: span 4;
+	}
+}
+
+.stcp-stat--pick {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.stcp-stat--pick .stcp-stat__value {
+	overflow-wrap: anywhere;
+}
+
+.stcp-card.stcp-tablewrap .stcp-table th:first-child,
+.stcp-card.stcp-tablewrap .stcp-table td:first-child {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	background: var(--stcp-surface, var(--stcp-card));
+	white-space: nowrap;
+}
+
+.stcp-card.stcp-tablewrap .stcp-table__total td:first-child {
+	background: var(--stcp-bg);
+}
+
+.stcp-card.stcp-tablewrap .stcp-table td.is-num,
+.stcp-card.stcp-tablewrap .stcp-table th.is-num {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.stcp-card.stcp-tablewrap {
+	padding: 0;
+}
+
+.stcp-card.stcp-tablewrap .stcp-table th:first-child,
+.stcp-card.stcp-tablewrap .stcp-table td:first-child {
+	padding-left: 16px;
+	box-shadow: 1px 0 0 var(--stcp-border, rgba(128, 128, 128, 0.25));
+}
+
+.stcp-stat--pick .stcp-delta {
+	align-self: flex-start;
+}
+
+/* Analytics: "Compare to" */
+.stcp-compare {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 12px 0;
+}
+
+.stcp-compare .stcp-label {
+	margin: 0;
+}
+
+/* Analytics: the custom date range, From and To above their boxes and Show level with them. */
+.stcp-daterange {
+	align-items: flex-end;
+	gap: 12px;
+	margin: 12px 0;
+}
+
+.stcp-daterange .stcp-field {
+	flex: 0 1 190px;
+	margin: 0;
+}
+
+.stcp-daterange .stcp-input {
+	width: 100%;
+	min-height: 44px;
+}
+
+.stcp-daterange .stcp-btn {
+	min-height: 44px;
+	padding-inline: 24px;
+}
+
+@media (max-width: 520px) {
+	.stcp-daterange .stcp-field {
+		flex: 1 1 calc(50% - 6px);
+	}
+
+	.stcp-daterange .stcp-btn {
+		flex: 1 1 100%;
+	}
+}
+
+/* Chart legend as WooCommerce's: each period can be switched off, with its dates and its total, and the chart can be lines or bars. */
+.stcp-lchart__legend {
+	align-items: center;
+	gap: 8px 24px;
+	margin: 4px 0 8px;
+}
+
+.stcp-lchart__toggle {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	color: var(--stcp-text);
+	cursor: pointer;
+}
+
+.stcp-lchart__toggle input {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--stcp-primary);
+}
+
+.stcp-lchart__toggle strong {
+	font-variant-numeric: tabular-nums;
+}
+
+.stcp-lchart__kind {
+	display: inline-flex;
+	margin-left: auto;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	overflow: hidden;
+}
+
+.stcp-lchart__kindbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 36px;
+	border: 0;
+	background: transparent;
+	color: var(--stcp-text-muted);
+	cursor: pointer;
+}
+
+.stcp-lchart__kindbtn + .stcp-lchart__kindbtn {
+	border-left: 1px solid var(--stcp-border);
+}
+
+.stcp-lchart__kindbtn:hover {
+	color: var(--stcp-text);
+}
+
+.stcp-lchart__kindbtn.is-active {
+	background: var(--stcp-bg);
+	color: var(--stcp-primary);
+}
+
+.stcp-lchart__toggle .stcp-lchart__key::before {
+	display: none;
+}
+
+.stcp-lchart__toggle--before input {
+	accent-color: var(--stcp-text-muted);
+}
+
+/* One row: figure name, the two periods, the grouping drop-down, the line/bar switch. */
+.stcp-lchart__legend .stcp-row__title {
+	margin: 0 8px 0 0;
+}
+
+.stcp-lchart__control {
+	margin-left: auto;
+}
+
+.stcp-lchart__control + .stcp-lchart__kind {
+	margin-left: 0;
+}
+
+/* The period before has its own colour (not grey), in the tick box, the line, the columns and the tooltip. */
+.stcp-lchart__toggle--before input {
+	accent-color: var(--stcp-warning);
+}
+
+.stcp-lchart__line--before {
+	stroke: var(--stcp-warning);
+	stroke-width: 2.5;
+	opacity: 1;
+}
+
+.stcp-lchart__col--before {
+	fill: var(--stcp-warning);
+	opacity: 0.9;
+}
+
+.stcp-chart__tip span:last-child:not(:first-child) {
+	color: var(--stcp-warning);
+}
+
+/* Revenue table card: a title bar with Download and the column menu; headers that sort. */
+.stcp-card.stcp-tablecard {
+	padding: 0;
+	overflow: visible;
+}
+
+.stcp-tablecard__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+}
+
+.stcp-tablecard__tools {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-tablecard .stcp-btn {
+	gap: 8px;
+}
+
+.stcp-tablecard .stcp-tablewrap {
+	overflow-x: auto;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-tablecard .stcp-table {
+	min-width: 760px;
+}
+
+.stcp-sorter {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: inherit;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.stcp-sorter:hover {
+	color: var(--stcp-primary);
+}
+
+.stcp-colmenu {
+	position: relative;
+}
+
+.stcp-colmenu__panel {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 190px;
+	padding: 12px 16px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-surface);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.stcp-colmenu__panel .stcp-check {
+	min-height: 36px;
+	cursor: pointer;
+}
+
+.stcp-colmenu__panel input {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--stcp-primary);
+}
+
+.stcp-tablecard .stcp-table th:first-child,
+.stcp-tablecard .stcp-table td:first-child {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	padding-left: 16px;
+	background: var(--stcp-surface);
+	white-space: nowrap;
+	box-shadow: 1px 0 0 var(--stcp-border);
+}
+
+.stcp-tablecard .stcp-table__total td:first-child {
+	background: var(--stcp-bg);
+}
+
+.stcp-tablecard .stcp-table td.is-num,
+.stcp-tablecard .stcp-table th.is-num {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Revenue table: paging and the totals line under it. */
+.stcp-pager {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 12px 24px;
+	padding: 12px 16px;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-pager__field {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-pager__field .stcp-input {
+	width: 80px;
+	min-height: 40px;
+}
+
+.stcp-pager__step {
+	display: inline-flex;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	overflow: hidden;
+}
+
+.stcp-pager__btn {
+	width: 40px;
+	height: 40px;
+	border: 0;
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.stcp-pager__btn + .stcp-pager__btn {
+	border-left: 1px solid var(--stcp-border);
+}
+
+.stcp-pager__btn:hover:not(:disabled) {
+	color: var(--stcp-primary);
+}
+
+.stcp-pager__btn:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.stcp-tablecard__sum {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px 20px;
+	margin: 0;
+	padding: 4px 16px 16px;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+}
+
+.stcp-tablecard__sum strong {
+	color: var(--stcp-text);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Analytics: air between the cards, the chart and the table. */
+.stcp-stats--seven,
+.stcp-stats--five {
+	margin-bottom: 16px;
+}
+
+.stcp-lchart,
+.stcp-tablecard {
+	margin-bottom: 16px;
+}
+
+/* Products report: three cards. */
+.stcp-stats--three {
+	grid-template-columns: repeat(2, 1fr);
+	margin-bottom: 16px;
+}
+
+.stcp-stats--three .stcp-stat--pick:last-child {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+	.stcp-stats--three {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.stcp-stats--three .stcp-stat--pick:last-child {
+		grid-column: auto;
+	}
+}
+
+.stcp-lchart__legend .stcp-row__title {
+	color: var(--stcp-text);
+}
+
+/* Charts, dressed up: a soft gradient under a smooth line that draws itself in, rounded gradient columns that grow, a glowing hover point, a card for the tooltip and a pulsing marker on the best point. */
+.stcp-lchart__area {
+	opacity: 1;
+	animation: stcp-fade 0.9s ease-out both;
+}
+
+.stcp-lchart__line {
+	stroke-width: 3;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
+	animation: stcp-draw 0.9s ease-out both;
+	filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--stcp-primary) 35%, transparent));
+}
+
+.stcp-lchart__line--before {
+	stroke-dasharray: 6 5;
+	stroke-width: 2.5;
+	filter: none;
+	animation: stcp-fade 0.9s ease-out both;
+}
+
+.stcp-lchart__grow {
+	transform-box: fill-box;
+	transform-origin: bottom;
+	animation: stcp-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.stcp-lchart__halo {
+	fill: var(--stcp-primary);
+	opacity: 0.18;
+}
+
+.stcp-lchart__peak .stcp-lchart__halo {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: stcp-pulse 2.2s ease-in-out infinite;
+}
+
+.stcp-lchart__guide {
+	stroke: var(--stcp-primary);
+	stroke-opacity: 0.45;
+}
+
+.stcp-chart__tip {
+	gap: 4px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	backdrop-filter: blur(6px);
+	transform: translate(-50%, -100%);
+}
+
+.stcp-chart__tipdate {
+	color: var(--stcp-text-muted);
+	font-size: 11px;
+	letter-spacing: 0.03em;
+}
+
+.stcp-chart__tiprow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-chart__tiprow--before {
+	color: var(--stcp-text-muted);
+}
+
+.stcp-chart__dot {
+	flex: none;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+}
+
+.stcp-chart__dot--now {
+	background: var(--stcp-primary);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--stcp-primary) 25%, transparent);
+}
+
+.stcp-chart__dot--before {
+	background: var(--stcp-warning);
+}
+
+.stcp-chart__grid {
+	stroke-dasharray: 2 6;
+	stroke-linecap: round;
+}
+
+@keyframes stcp-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes stcp-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes stcp-grow {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes stcp-pulse {
+	50% {
+		transform: scale(1.5);
+		opacity: 0.06;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-lchart__area,
+	.stcp-lchart__line,
+	.stcp-lchart__line--before,
+	.stcp-lchart__grow,
+	.stcp-lchart__peak .stcp-lchart__halo {
+		animation: none;
+	}
+}
+
+/* Cards: a sparkline along the bottom, and a lift when you point at one. */
+.stcp-stat {
+	position: relative;
+	overflow: hidden;
+	transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.stcp-stat--pick:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--stcp-primary) 55%, transparent);
+}
+
+.stcp-stat--pick.is-active {
+	box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--stcp-primary) 65%, transparent), inset 0 -3px 0 var(--stcp-primary);
+}
+
+.stcp-spark {
+	display: block;
+	width: calc(100% + 32px);
+	height: 28px;
+	margin: 8px -16px -12px;
+}
+
+.stcp-spark__line {
+	fill: none;
+	stroke: var(--stcp-primary);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-stat--pick:hover {
+		transform: none;
+	}
+}
+
+/* Four cards (Taxes, Customers). */
+.stcp-stats--four {
+	grid-template-columns: repeat(2, 1fr);
+	margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+	.stcp-stats--four {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.stcp-pad {
+	margin: 0;
+	padding: 0 16px 16px;
+}
+
+@media (max-width: 520px) {
+	.stcp-pager {
+		justify-content: space-between;
+		gap: 10px 12px;
+	}
+
+	.stcp-pager__of {
+		flex: 1 1 auto;
+	}
+
+	.stcp-pager__field {
+		flex: 1 1 calc(50% - 6px);
+		justify-content: space-between;
+	}
+
+	.stcp-pager__field .stcp-input {
+		width: 64px;
+	}
+}
+
+/* Phones: a long product, category or customer name wraps in its own column so the figures are not pushed off the screen. */
+@media (max-width: 767px) {
+	.stcp-tablecard .stcp-table td:first-child {
+		min-width: 120px;
+		max-width: 150px;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+}
+
+.stcp-stat__value {
+	white-space: nowrap;
+}
+
+/* Phones: the figure shrinks a little with the screen instead of pushing the card (and the page) wider. */
+@media (max-width: 520px) {
+	.stcp-stat {
+		min-width: 0;
+	}
+
+	.stcp-stat__value {
+		overflow: hidden;
+		font-size: clamp(16px, 4.9vw, 22px);
+		text-overflow: ellipsis;
+	}
+}

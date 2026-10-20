@@ -1,0 +1,3336 @@
+# Bengali (Bangladesh) translation for StoreCockpit.
+# Draft translation: please have a native speaker review before release.
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: StoreCockpit 0.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
+"POT-Creation-Date: 2026-10-20T03:00:19+00:00\n"
+"PO-Revision-Date: 2026-10-04 12:00+0000\n"
+"Last-Translator: StoreCockpit\n"
+"Language-Team: Bengali\n"
+"Language: bn_BD\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: storecockpit\n"
+
+#. Plugin Name of the plugin
+#: storecockpit.php
+msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
+msgstr "StoreCockpit Pro – WooCommerce-এর অল-ইন-ওয়ান স্টোর ম্যানেজার"
+
+#. Description of the plugin
+#: storecockpit.php
+msgid ""
+"Run your whole WooCommerce store from one panel, on desktop or phone: "
+"orders, products, stock, receipts, fake-order protection, checkout, "
+"delivery, analytics, bulk edit and stock history."
+msgstr "একটি প্যানেল থেকে আপনার পুরো WooCommerce দোকান চালান, ডেস্কটপে বা ফোনে: অর্ডার, পণ্য, স্টক, রসিদ, জাল অর্ডার সুরক্ষা, চেকআউট, ডেলিভারি, অ্যানালিটিক্স, বাল্ক এডিট ও স্টক ইতিহাস।"
+
+#. Author of the plugin
+#: storecockpit.php modules/stock-history/Module.php:48
+msgid "StoreCockpit"
+msgstr "StoreCockpit"
+
+#: includes/Admin/Assets.php:162
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+#: includes/Admin/Assets.php:163
+msgid "Modules"
+msgstr "মডিউল"
+
+#: includes/Admin/Assets.php:164
+msgid "More"
+msgstr "আরও"
+
+#: includes/Admin/Assets.php:165
+msgid "Back to admin"
+msgstr "অ্যাডমিনে ফিরুন"
+
+#: includes/Admin/Assets.php:166
+msgid "No internet connection"
+msgstr "ইন্টারনেট সংযোগ নেই"
+
+#: includes/Admin/Assets.php:167
+msgid "Try again"
+msgstr "আবার চেষ্টা করুন"
+
+#: includes/Admin/Assets.php:168
+msgid "Could not load this screen. Check your connection and try again."
+msgstr "এই স্ক্রিন লোড করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+
+#: includes/Admin/Assets.php:169
+msgid "Could not reach the store. Check your connection and try again."
+msgstr "স্টোরের সাথে যোগাযোগ করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+
+#: includes/Admin/Assets.php:170
+msgid "Something went wrong. Please try again."
+msgstr "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+
+#: includes/Admin/Assets.php:171
+msgid "This page does not exist."
+msgstr "এই পাতাটি নেই।"
+
+#: includes/Admin/Assets.php:172
+msgid "Your cockpit is ready"
+msgstr "আপনার ককপিট প্রস্তুত"
+
+#: includes/Admin/Assets.php:173
+msgid ""
+"Switch on the modules you need. Everything else stays off and adds no load "
+"to your store."
+msgstr ""
+"যে মডিউলগুলো দরকার সেগুলো চালু করুন। বাকি সব বন্ধ থাকবে এবং আপনার স্টোরে কোনো "
+"বাড়তি চাপ ফেলবে না।"
+
+#: includes/Admin/Assets.php:174
+msgid "Open modules"
+msgstr "মডিউল খুলুন"
+
+#: includes/Admin/Assets.php:175
+msgid "Version"
+msgstr "সংস্করণ"
+
+#: includes/Admin/Assets.php:176
+msgid "Switch features on or off. A switched-off module does nothing at all."
+msgstr "ফিচার চালু বা বন্ধ করুন। বন্ধ করা মডিউল কিছুই করে না।"
+
+#: includes/Admin/Assets.php:177
+msgid "Pro"
+msgstr "প্রো"
+
+#: includes/Admin/Assets.php:178
+msgid "Available in Pro"
+msgstr "Pro-তে পাওয়া যায়"
+
+#: includes/Admin/Assets.php:179
+msgid "Upgrade to Pro"
+msgstr "Pro-তে আপগ্রেড করুন"
+
+#: includes/Admin/Assets.php:180
+msgid "This is part of StoreCockpit Pro."
+msgstr "এটি StoreCockpit Pro-র অংশ।"
+
+#: includes/Admin/Assets.php:181
+msgid "On"
+msgstr "চালু"
+
+#: includes/Admin/Assets.php:182
+msgid "Off"
+msgstr "বন্ধ"
+
+#: includes/Admin/Assets.php:183 modules/stock/Module.php:63
+msgid "Saved"
+msgstr "সংরক্ষিত হয়েছে"
+
+#: includes/Admin/Assets.php:184
+msgid "General"
+msgstr "সাধারণ"
+
+#: includes/Admin/Assets.php:185
+msgid "Delete StoreCockpit data when the plugin is deleted"
+msgstr "প্লাগইন মুছে ফেললে StoreCockpit-এর ডেটাও মুছুন"
+
+#: includes/Admin/Assets.php:186
+msgid "Off by default. Your orders and products are never touched."
+msgstr "ডিফল্টে বন্ধ। আপনার অর্ডার ও পণ্যে কখনোই হাত দেওয়া হয় না।"
+
+#: includes/Admin/Assets.php:187 modules/receipts/templates/invoice.php:33
+#: modules/receipts/templates/packing-slip.php:34
+msgid "Back"
+msgstr "ফিরে যান"
+
+#: includes/Admin/Assets.php:188
+msgid "Use StoreCockpit like an app"
+msgstr "StoreCockpit অ্যাপের মতো ব্যবহার করুন"
+
+#: includes/Admin/Assets.php:189
+msgid ""
+"Android (Chrome): open the ⋮ menu, then \"Install app\" or \"Add to Home "
+"screen\"."
+msgstr ""
+"অ্যান্ড্রয়েড (Chrome): ⋮ মেনু খুলে \"Install app\" বা \"Add to Home screen\" চাপুন।"
+
+#: includes/Admin/Assets.php:190
+msgid "iPhone (Safari): tap Share, then \"Add to Home Screen\"."
+msgstr "আইফোন (Safari): Share চেপে তারপর \"Add to Home Screen\" চাপুন।"
+
+#: includes/Admin/Assets.php:191
+msgid "This needs your site to use HTTPS."
+msgstr "এর জন্য আপনার সাইটে HTTPS থাকতে হবে।"
+
+#: includes/Admin/Assets.php:192
+msgid "Dismiss"
+msgstr "বন্ধ করুন"
+
+#: includes/Admin/Assets.php:193 modules/bulk-edit/Module.php:79
+#: modules/dashboard/Module.php:125
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
+#: modules/checkout/Module.php:112 modules/fake-order/Module.php:80
+#: modules/products/Module.php:86 modules/products/Module.php:151
+#: modules/receipts/Module.php:80 modules/shipping/Module.php:85
+#: modules/stock/Module.php:58
+msgid "Save"
+msgstr "সংরক্ষণ করুন"
+
+#: includes/Admin/Assets.php:195 includes/Admin/Assets.php:199
+#: modules/fake-order/Module.php:73 modules/products/Module.php:87
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: includes/Admin/Assets.php:196
+msgid "Nothing to show."
+msgstr "দেখানোর মতো কিছু নেই।"
+
+#: includes/Admin/Assets.php:197 modules/bulk-edit/Module.php:87
+#: modules/dashboard/Module.php:102 modules/products/Module.php:88
+#: modules/stock-history/Module.php:52 modules/stock/Module.php:62
+msgid "Load more"
+msgstr "আরও দেখুন"
+
+#: includes/Admin/Assets.php:200
+msgid "Collapse menu"
+msgstr "মেনু ছোট করুন"
+
+#: includes/Admin/Assets.php:201
+msgid "Expand menu"
+msgstr "মেনু বড় করুন"
+
+#: includes/Admin/Assets.php:202
+msgid "Preferences"
+msgstr "পছন্দসমূহ"
+
+#: includes/Admin/Assets.php:203
+msgid "Language"
+msgstr "ভাষা"
+
+#: includes/Admin/Assets.php:204
+msgid "Same as the site"
+msgstr "সাইটের মতোই"
+
+#: includes/Admin/Assets.php:205
+msgid "Add or remove languages"
+msgstr "ভাষা যোগ বা বাদ দিন"
+
+#: includes/Admin/Assets.php:206
+msgid "In the language menu"
+msgstr "ভাষার তালিকায় আছে"
+
+#: includes/Admin/Assets.php:207
+msgid "Add a language"
+msgstr "ভাষা যোগ করুন"
+
+#: includes/Admin/Assets.php:208
+msgid "Search languages"
+msgstr "ভাষা খুঁজুন"
+
+#: includes/Admin/Assets.php:209
+msgid "Add"
+msgstr "যোগ করুন"
+
+#: includes/Admin/Assets.php:210
+msgid "Adding…"
+msgstr "যোগ হচ্ছে…"
+
+#. translators: %s: language name
+#: includes/Admin/Assets.php:212
+msgid "%s added to the language menu"
+msgstr "%s ভাষার তালিকায় যোগ হয়েছে"
+
+#: includes/Admin/Assets.php:213
+msgid "Remove from menu"
+msgstr "তালিকা থেকে বাদ দিন"
+
+#: includes/Admin/Assets.php:214
+msgid "Fully translated"
+msgstr "পুরোপুরি অনূদিত"
+
+#: includes/Admin/Assets.php:215
+msgid "Panel text in English for now"
+msgstr "প্যানেলের লেখা আপাতত ইংরেজিতে"
+
+#: includes/Admin/Assets.php:216
+msgid ""
+"Dates and WordPress text are translated; StoreCockpit text stays in English "
+"until a translation is added."
+msgstr ""
+"তারিখ ও WordPress-এর লেখা অনূদিত হবে; অনুবাদ যোগ না হওয়া পর্যন্ত StoreCockpit-এর "
+"লেখা ইংরেজিতে থাকবে।"
+
+#: includes/Admin/Assets.php:217
+msgid ""
+"To translate StoreCockpit itself into a language, add a storecockpit-"
+"{locale}.mo file to wp-content/languages/plugins (for example with the Loco "
+"Translate plugin). It then shows as fully translated."
+msgstr ""
+"StoreCockpit-কে কোনো ভাষায় অনুবাদ করতে wp-content/languages/plugins ফোল্ডারে "
+"একটি storecockpit-{locale}.mo ফাইল যোগ করুন (যেমন Loco Translate প্লাগিন "
+"দিয়ে)। তখন এটি পুরোপুরি অনূদিত দেখাবে।"
+
+#: includes/Admin/Assets.php:218
+msgid "Appearance"
+msgstr "চেহারা"
+
+#: includes/Admin/Assets.php:219
+msgid "Match device"
+msgstr "ডিভাইসের মতো"
+
+#: includes/Admin/Assets.php:220
+msgid "Light"
+msgstr "লাইট"
+
+#: includes/Admin/Assets.php:221
+msgid "Dark"
+msgstr "ডার্ক"
+
+#: includes/Admin/Assets.php:222
+msgid "Notifications"
+msgstr "নোটিফিকেশন"
+
+#. translators: %s: number of unread notifications
+#: includes/Admin/Assets.php:224
+msgid "%s new"
+msgstr "%sটি নতুন"
+
+#: includes/Admin/Assets.php:225
+msgid "No new notifications"
+msgstr "নতুন কোনো নোটিফিকেশন নেই"
+
+#: includes/Admin/Assets.php:226 modules/analytics/Module.php:159
+msgid "New"
+msgstr "নতুন"
+
+#: includes/Admin/Assets.php:227
+msgid "All notifications marked as read"
+msgstr "সব নোটিফিকেশন পড়া হয়েছে বলে চিহ্নিত হয়েছে"
+
+#: includes/Admin/Assets.php:228
+msgid "Mark all as read"
+msgstr "সব পড়া হয়েছে"
+
+#: includes/Admin/Assets.php:229
+msgid "You are all caught up."
+msgstr "সব দেখা হয়ে গেছে।"
+
+#: includes/Admin/Menu.php:43 includes/Admin/Menu.php:73
+msgid "You are not allowed to access this page."
+msgstr "এই পাতায় ঢোকার অনুমতি আপনার নেই।"
+
+#: includes/Admin/Menu.php:47 includes/Admin/Menu.php:95
+msgid "StoreCockpit needs JavaScript to run."
+msgstr "StoreCockpit চালাতে JavaScript লাগে।"
+
+#: includes/Edition.php:41 modules/products-pro/Module.php:23
+msgid "Product import, export and variations"
+msgstr "পণ্য ইমপোর্ট, এক্সপোর্ট ও ভ্যারিয়েশন"
+
+#: includes/Edition.php:42 modules/products-pro/Module.php:27
+msgid ""
+"Import products from a file, export them, and make products with variations "
+"such as size and colour."
+msgstr "ফাইল থেকে পণ্য ইমপোর্ট করুন, এক্সপোর্ট করুন, আর সাইজ ও রঙের মতো ভ্যারিয়েশনসহ পণ্য বানান।"
+
+#: includes/Edition.php:47 modules/bulk-edit/Module.php:21
+#: modules/bulk-edit/Module.php:35
+msgid "Bulk edit"
+msgstr "বাল্ক এডিট"
+
+#: includes/Edition.php:48 modules/bulk-edit/Module.php:25
+msgid ""
+"Change the status of many orders, or the price, stock and visibility of many "
+"products, in one go."
+msgstr "একসাথে অনেক অর্ডারের স্ট্যাটাস, বা অনেক পণ্যের দাম, স্টক ও দৃশ্যমানতা বদলান।"
+
+#: includes/Edition.php:53 modules/stock-history/Module.php:21
+#: modules/stock-history/Module.php:35
+msgid "Stock history"
+msgstr "স্টকের ইতিহাস"
+
+#: includes/Edition.php:54 modules/stock-history/Module.php:25
+msgid ""
+"See every stock change: the old and new quantity, when, and who or what "
+"changed it."
+msgstr "প্রতিটি স্টক বদল দেখুন: আগের ও নতুন পরিমাণ, কখন, এবং কে বা কী বদলেছে।"
+
+#: includes/Edition.php:59 modules/receipts-pro/Module.php:21
+msgid "Thermal receipts and bulk print"
+msgstr "থার্মাল রসিদ ও বাল্ক প্রিন্ট"
+
+#: includes/Edition.php:60 modules/receipts-pro/Module.php:25
+msgid ""
+"Print an 80 mm thermal receipt, and print invoices or packing slips for many "
+"orders at once."
+msgstr ""
+"৮০ মিমি থার্মাল রসিদ প্রিন্ট করুন, আর একসাথে অনেক অর্ডারের ইনভয়েস বা প্যাকিং স্লিপ "
+"প্রিন্ট করুন।"
+
+#: includes/Languages.php:175 includes/Preferences.php:57
+msgid "This language is not available."
+msgstr "এই ভাষাটি পাওয়া যাচ্ছে না।"
+
+#: includes/ModuleManager.php:126
+msgid "This module does not exist."
+msgstr "এই মডিউলটি নেই।"
+
+#. translators: %s: module name
+#: includes/ModuleManager.php:142
+msgid "Switch on \"%s\" first."
+msgstr "আগে \"%s\" চালু করুন।"
+
+#. translators: %s: module name
+#: includes/ModuleManager.php:158
+msgid "Switch off \"%s\" first, because it needs this module."
+msgstr "আগে \"%s\" বন্ধ করুন, কারণ এটি এই মডিউলের ওপর নির্ভর করে।"
+
+#. translators: %s: order number
+#: includes/Notifications.php:68
+msgid "New order #%s"
+msgstr "নতুন অর্ডার #%s"
+
+#. translators: %s: product name
+#: includes/Notifications.php:91
+msgid "Out of stock: %s"
+msgstr "স্টক শেষ: %s"
+
+#. translators: %s: product name
+#: includes/Notifications.php:93
+msgid "Running low: %s"
+msgstr "স্টক কমে আসছে: %s"
+
+#: includes/Notifications.php:95
+msgid "Customers cannot buy it until you add stock."
+msgstr "স্টক যোগ না করা পর্যন্ত গ্রাহকরা এটি কিনতে পারবেন না।"
+
+#. translators: %s: quantity left
+#: includes/Notifications.php:97
+msgid "%s left in stock"
+msgstr "স্টকে %sটি বাকি"
+
+#. translators: %s: time, e.g. "5 minutes"
+#: includes/Notifications.php:238
+msgid "%s ago"
+msgstr "%s আগে"
+
+#: includes/Plugin.php:103
+msgid ""
+"StoreCockpit needs WooCommerce. Please install and activate WooCommerce."
+msgstr ""
+"StoreCockpit-এর জন্য WooCommerce দরকার। অনুগ্রহ করে WooCommerce ইনস্টল ও সক্রিয় "
+"করুন।"
+
+#. translators: %s: minimum WooCommerce version
+#: includes/Plugin.php:110
+msgid "StoreCockpit needs WooCommerce %s or newer. Please update WooCommerce."
+msgstr ""
+"StoreCockpit-এর জন্য WooCommerce %s বা নতুন সংস্করণ দরকার। অনুগ্রহ করে "
+"WooCommerce আপডেট করুন।"
+
+#: includes/Preferences.php:65
+msgid "Unknown theme."
+msgstr "অজানা থিম।"
+
+#: includes/Privacy.php:27
+msgid ""
+"StoreCockpit does not send visitor data to other sites. This text is a "
+"suggestion; check it against how you use the plugin."
+msgstr ""
+"StoreCockpit দর্শকের তথ্য অন্য কোনো সাইটে পাঠায় না। এই লেখাটি একটি প্রস্তাব; "
+"প্লাগইনটি আপনি যেভাবে ব্যবহার করেন তার সাথে মিলিয়ে দেখে নিন।"
+
+#: includes/Privacy.php:28
+msgid "Orders and fraud protection"
+msgstr "অর্ডার ও জালিয়াতি প্রতিরোধ"
+
+#: includes/Privacy.php:29
+msgid ""
+"When a customer places an order, we save their phone number in a standard "
+"form and the IP address of their connection with the order. We use them only "
+"to spot repeat or fraudulent orders and to apply our blocklist. We may keep "
+"a phone number, IP address or email address on a blocklist if it was used "
+"for a fake order."
+msgstr ""
+"কোনো গ্রাহক অর্ডার করলে আমরা তাঁর ফোন নম্বর একটি নির্দিষ্ট রূপে এবং সংযোগের আইপি "
+"ঠিকানা অর্ডারের সাথে সংরক্ষণ করি। এগুলো শুধু বারবার করা বা প্রতারণামূলক অর্ডার ধরতে "
+"এবং আমাদের ব্লকলিস্ট প্রয়োগ করতে ব্যবহার করি। কোনো ফোন নম্বর, আইপি ঠিকানা বা "
+"ইমেইল ভুয়া অর্ডারে ব্যবহৃত হলে আমরা সেটি ব্লকলিস্টে রাখতে পারি।"
+
+#: includes/Rest/Controller.php:33 modules/analytics/Export.php:41
+#: modules/products/Terms.php:154 modules/receipts-pro/BulkPrint.php:40
+#: modules/receipts/Receipt.php:22
+msgid "You are not allowed to do this."
+msgstr "এটি করার অনুমতি আপনার নেই।"
+
+#: includes/Rest/MeController.php:160
+msgid "Only site administrators can add or remove languages."
+msgstr "শুধু সাইটের অ্যাডমিনরা ভাষা যোগ বা বাদ দিতে পারেন।"
+
+#: includes/Rest/SettingsController.php:105
+msgid "These settings do not exist."
+msgstr "এই সেটিংস নেই।"
+
+#: includes/Support/Presenter.php:27
+msgid "Guest"
+msgstr "অতিথি"
+
+#: includes/Support/Presenter.php:65
+msgid "System"
+msgstr "সিস্টেম"
+
+#: modules/analytics/Export.php:53
+msgid ""
+"That period has too many orders for one file. Please choose a shorter one."
+msgstr "এই সময়ে একটি ফাইলের জন্য অর্ডার অনেক বেশি। অনুগ্রহ করে ছোট সময় বেছে নিন।"
+
+#: modules/analytics/Export.php:97 modules/dashboard/Module.php:92
+msgid "Order"
+msgstr "অর্ডার"
+
+#: modules/analytics/Export.php:98 modules/analytics/Module.php:157
+#: modules/dashboard/Module.php:94
+msgid "Date"
+msgstr "তারিখ"
+
+#: modules/analytics/Export.php:99 modules/dashboard/Module.php:95
+#: modules/shipping/Module.php:47 modules/shipping/Module.php:191
+msgid "Status"
+msgstr "স্ট্যাটাস"
+
+#: modules/analytics/Export.php:100 modules/analytics/Module.php:130
+#: modules/dashboard/Module.php:93
+msgid "Customer"
+msgstr "গ্রাহক"
+
+#: modules/analytics/Export.php:101 modules/checkout/Module.php:126
+#: modules/fake-order/Module.php:59 modules/receipts/Module.php:72
+msgid "Phone"
+msgstr "ফোন"
+
+#: modules/analytics/Export.php:102 modules/checkout/Module.php:121
+#: modules/dashboard/Module.php:107 modules/receipts/Module.php:71
+msgid "Address"
+msgstr "ঠিকানা"
+
+#: modules/analytics/Export.php:103 modules/checkout/Module.php:124
+msgid "District"
+msgstr "জেলা"
+
+#: modules/analytics/Export.php:104 modules/dashboard/Module.php:110
+msgid "Payment"
+msgstr "পেমেন্ট"
+
+#: modules/analytics/Export.php:105 modules/dashboard/Module.php:106
+msgid "Items"
+msgstr "পণ্যসমূহ"
+
+#: modules/analytics/Export.php:106 modules/analytics/Module.php:104
+#: modules/dashboard/Module.php:113
+msgid "Shipping"
+msgstr "শিপিং"
+
+#: modules/analytics/Export.php:107 modules/dashboard/Module.php:96
+#: modules/dashboard/Module.php:115 modules/receipts/templates/invoice.php:73
+msgid "Total"
+msgstr "মোট"
+
+#: modules/analytics/Export.php:108
+msgid "Courier tracking"
+msgstr "কুরিয়ার ট্র্যাকিং"
+
+#: modules/analytics/Module.php:22 modules/analytics/Module.php:36
+msgid "Analytics"
+msgstr "অ্যানালিটিক্স"
+
+#: modules/analytics/Module.php:26
+msgid ""
+"Revenue compared with the last period, and sales by product, category and "
+"coupon, taxes and customers."
+msgstr ""
+"আগের সময়ের সাথে তুলনায় আয়, আর পণ্য, ক্যাটেগরি ও কুপন অনুযায়ী বিক্রি, ট্যাক্স ও গ্রাহক।"
+
+#: modules/analytics/Module.php:42 modules/analytics/Module.php:91
+msgid "Overview"
+msgstr "সারসংক্ষেপ"
+
+#: modules/analytics/Module.php:47 modules/analytics/Module.php:108
+msgid "Revenue"
+msgstr "রাজস্ব"
+
+#: modules/analytics/Module.php:52 modules/analytics/Module.php:92
+#: modules/bulk-edit/Module.php:46 modules/products/Module.php:21
+#: modules/products/Module.php:35
+msgid "Products"
+msgstr "পণ্য"
+
+#: modules/analytics/Module.php:57 modules/analytics/Module.php:93
+#: modules/products/Module.php:97
+msgid "Categories"
+msgstr "ক্যাটাগরি"
+
+#: modules/analytics/Module.php:62 modules/analytics/Module.php:94
+msgid "Coupons"
+msgstr "কুপন"
+
+#: modules/analytics/Module.php:67 modules/analytics/Module.php:95
+msgid "Taxes"
+msgstr "ট্যাক্স"
+
+#: modules/analytics/Module.php:72 modules/analytics/Module.php:96
+#: modules/analytics/Module.php:106
+msgid "Customers"
+msgstr "গ্রাহক"
+
+#: modules/analytics/Module.php:83
+msgid "Today"
+msgstr "আজ"
+
+#: modules/analytics/Module.php:84
+msgid "7 days"
+msgstr "৭ দিন"
+
+#: modules/analytics/Module.php:85
+msgid "30 days"
+msgstr "৩০ দিন"
+
+#: modules/analytics/Module.php:86
+msgid "This month"
+msgstr "এই মাস"
+
+#: modules/analytics/Module.php:87
+msgid "Choose dates"
+msgstr "তারিখ বাছুন"
+
+#: modules/analytics/Module.php:88
+msgid "From"
+msgstr "শুরু"
+
+#: modules/analytics/Module.php:89
+msgid "To"
+msgstr "শেষ"
+
+#: modules/analytics/Module.php:90
+msgid "Show"
+msgstr "দেখান"
+
+#: modules/analytics/Module.php:97
+msgid "Gross sales"
+msgstr "মোট বিক্রি"
+
+#: modules/analytics/Module.php:98
+msgid "Net sales"
+msgstr "নিট বিক্রি"
+
+#: modules/analytics/Module.php:99 modules/bulk-edit/Module.php:45
+#: modules/dashboard/Module.php:21 modules/dashboard/Module.php:39
+#: modules/dashboard/Module.php:97 modules/stock-history/Module.php:47
+msgid "Orders"
+msgstr "অর্ডার"
+
+#: modules/analytics/Module.php:100
+msgid "Items sold"
+msgstr "বিক্রিত পণ্য"
+
+#: modules/analytics/Module.php:101 modules/dashboard/Module.php:61
+msgid "Average order"
+msgstr "গড় অর্ডার"
+
+#: modules/analytics/Module.php:102
+msgid "Refunds"
+msgstr "ফেরত"
+
+#: modules/analytics/Module.php:103
+msgid "Discounts"
+msgstr "ছাড়"
+
+#: modules/analytics/Module.php:105
+msgid "Tax"
+msgstr "ট্যাক্স"
+
+#: modules/analytics/Module.php:107
+msgid "Net sales over time"
+msgstr "সময় ধরে নিট বিক্রি"
+
+#: modules/analytics/Module.php:109
+msgid "By day"
+msgstr "দিন অনুযায়ী"
+
+#: modules/analytics/Module.php:110
+msgid "By week"
+msgstr "সপ্তাহ অনুযায়ী"
+
+#: modules/analytics/Module.php:111
+msgid "By month"
+msgstr "মাস অনুযায়ী"
+
+#: modules/analytics/Module.php:112
+msgid "Compare to"
+msgstr "তুলনা করুন"
+
+#: modules/analytics/Module.php:113
+msgid "Previous year"
+msgstr "আগের বছর"
+
+#. translators: %s: percent change against the same period a year earlier, e.g. +12%
+#: modules/analytics/Module.php:115
+msgid "%s vs the same period last year"
+msgstr "গত বছরের একই সময়ের তুলনায় %s"
+
+#. translators: 1: current page number, 2: number of pages
+#: modules/analytics/Module.php:117
+msgid "Page %1$s of %2$s"
+msgstr "পৃষ্ঠা %1$s / %2$s"
+
+#: modules/analytics/Module.php:118
+msgid "Previous page"
+msgstr "আগের পৃষ্ঠা"
+
+#: modules/analytics/Module.php:119
+msgid "Next page"
+msgstr "পরের পৃষ্ঠা"
+
+#: modules/analytics/Module.php:120
+msgid "Go to page"
+msgstr "পৃষ্ঠায় যান"
+
+#: modules/analytics/Module.php:121
+msgid "Rows per page"
+msgstr "প্রতি পৃষ্ঠায় সারি"
+
+#: modules/analytics/Module.php:122
+msgid "Days"
+msgstr "দিন"
+
+#: modules/analytics/Module.php:123
+msgid "Weeks"
+msgstr "সপ্তাহ"
+
+#: modules/analytics/Module.php:124
+msgid "Months"
+msgstr "মাস"
+
+#: modules/analytics/Module.php:125
+msgid "Quarters"
+msgstr "ত্রৈমাসিক"
+
+#: modules/analytics/Module.php:126
+msgid "Coupon"
+msgstr "কুপন"
+
+#: modules/analytics/Module.php:127
+msgid "Discounted amount"
+msgstr "ছাড়ের পরিমাণ"
+
+#: modules/analytics/Module.php:128
+msgid "Tax code"
+msgstr "কর কোড"
+
+#: modules/analytics/Module.php:129
+msgid "Total tax"
+msgstr "মোট কর"
+
+#: modules/analytics/Module.php:131
+msgid "Location"
+msgstr "অবস্থান"
+
+#: modules/analytics/Module.php:132
+msgid "Total spend"
+msgstr "মোট খরচ"
+
+#: modules/analytics/Module.php:133
+msgid "Average orders"
+msgstr "গড় অর্ডার"
+
+#: modules/analytics/Module.php:134
+msgid "Average lifetime spend"
+msgstr "গড় আজীবন খরচ"
+
+#: modules/analytics/Module.php:135
+msgid "Average order value"
+msgstr "গড় অর্ডার মূল্য"
+
+#: modules/analytics/Module.php:136
+msgid "Payment methods"
+msgstr "পেমেন্ট পদ্ধতি"
+
+#: modules/analytics/Module.php:137
+msgid "Download orders (CSV)"
+msgstr "অর্ডার ডাউনলোড (CSV)"
+
+#: modules/analytics/Module.php:138 modules/products/Module.php:51
+msgid "Category"
+msgstr "ক্যাটাগরি"
+
+#: modules/analytics/Module.php:139
+msgid "Product"
+msgstr "পণ্য"
+
+#: modules/analytics/Module.php:140
+msgid "SKU"
+msgstr "SKU"
+
+#: modules/analytics/Module.php:141 modules/products/Module.php:78
+#: modules/stock/Module.php:22 modules/stock/Module.php:36
+msgid "Stock"
+msgstr "স্টক"
+
+#: modules/analytics/Module.php:142 modules/bulk-edit/Module.php:84
+#: modules/products/Module.php:70
+msgid "In stock"
+msgstr "স্টকে আছে"
+
+#: modules/analytics/Module.php:143 modules/bulk-edit/Module.php:86
+#: modules/dashboard/Module.php:88 modules/products/Module.php:72
+#: modules/stock/Module.php:53
+msgid "Out of stock"
+msgstr "স্টকে নেই"
+
+#: modules/analytics/Module.php:144 modules/products/Module.php:73
+msgid "On backorder"
+msgstr "ব্যাকঅর্ডারে"
+
+#: modules/analytics/Module.php:145
+msgid "Download"
+msgstr "ডাউনলোড"
+
+#: modules/analytics/Module.php:146
+msgid "Columns"
+msgstr "কলাম"
+
+#: modules/analytics/Module.php:147
+msgid "By quarter"
+msgstr "ত্রৈমাসিক অনুযায়ী"
+
+#: modules/analytics/Module.php:148
+msgid "Chart type"
+msgstr "চার্টের ধরন"
+
+#: modules/analytics/Module.php:149
+msgid "Line chart"
+msgstr "লাইন চার্ট"
+
+#: modules/analytics/Module.php:150
+msgid "Bar chart"
+msgstr "বার চার্ট"
+
+#: modules/analytics/Module.php:151
+msgid "Group by"
+msgstr "ভাগ করুন"
+
+#: modules/analytics/Module.php:152
+msgid "Total sales"
+msgstr "মোট বিক্রয়"
+
+#: modules/analytics/Module.php:153
+msgid "Totals"
+msgstr "মোট"
+
+#: modules/analytics/Module.php:154
+msgid "This period"
+msgstr "এই সময়"
+
+#: modules/analytics/Module.php:155
+msgid "Previous period"
+msgstr "আগের সময়"
+
+#: modules/analytics/Module.php:156 modules/dashboard/Module.php:72
+msgid "Show as table"
+msgstr "টেবিল আকারে দেখুন"
+
+#: modules/analytics/Module.php:158
+msgid "No change"
+msgstr "কোনো পরিবর্তন নেই"
+
+#. translators: %s: percent change against the period before, e.g. +12%
+#: modules/analytics/Module.php:161
+msgid "%s vs the period before"
+msgstr "আগের সময়ের তুলনায় %s"
+
+#. translators: %s: number of orders
+#: modules/analytics/Module.php:163 modules/dashboard/Module.php:75
+msgid "%s orders"
+msgstr "%sটি অর্ডার"
+
+#. translators: %s: number of units sold
+#: modules/analytics/Module.php:165 modules/dashboard/Module.php:83
+msgid "%s sold"
+msgstr "%sটি বিক্রি"
+
+#. translators: %s: number of times a coupon was used
+#: modules/analytics/Module.php:167
+msgid "Used %s times"
+msgstr "%s বার ব্যবহার হয়েছে"
+
+#: modules/analytics/Module.php:168
+msgid "Shipping tax"
+msgstr "শিপিং ট্যাক্স"
+
+#: modules/analytics/Module.php:169
+msgid "Order tax"
+msgstr "অর্ডার ট্যাক্স"
+
+#: modules/analytics/Module.php:170
+msgid "Nothing to show for this period."
+msgstr "এই সময়ের জন্য দেখানোর মতো কিছু নেই।"
+
+#: modules/analytics/Module.php:171
+msgid ""
+"WooCommerce is still preparing its analytics data. Import your past orders "
+"in WooCommerce under Analytics, Settings, then come back."
+msgstr ""
+"WooCommerce এখনো তার অ্যানালিটিক্স ডেটা তৈরি করছে। WooCommerce-এর অ্যানালিটিক্স, "
+"সেটিংসে গিয়ে আপনার আগের অর্ডার ইমপোর্ট করুন, তারপর ফিরে আসুন।"
+
+#: modules/analytics/Module.php:172
+msgid "WooCommerce Analytics is turned off or not available on this site."
+msgstr "WooCommerce Analytics বন্ধ আছে বা এই সাইটে পাওয়া যাচ্ছে না।"
+
+#: modules/analytics/Module.php:173
+msgid "Open WooCommerce Analytics"
+msgstr "WooCommerce Analytics খুলুন"
+
+#: modules/analytics/Module.php:174
+msgid ""
+"The numbers are WooCommerce's own. Which order statuses count is set in "
+"WooCommerce under Analytics, Settings."
+msgstr ""
+"সংখ্যাগুলো WooCommerce-এর নিজের। কোন অর্ডার স্ট্যাটাস গণনায় ধরা হবে তা "
+"WooCommerce-এর অ্যানালিটিক্স, সেটিংসে ঠিক করা হয়।"
+
+#: modules/analytics/Report.php:34
+msgid "Choose valid dates."
+msgstr "সঠিক তারিখ বাছুন।"
+
+#: modules/analytics/Report.php:37
+msgid "The end date is before the start date."
+msgstr "শেষের তারিখ শুরুর তারিখের আগে।"
+
+#: modules/analytics/Report.php:40
+msgid "Please choose a period of one year or less."
+msgstr "অনুগ্রহ করে এক বছর বা তার কম সময় বাছুন।"
+
+#. translators: %s: maximum number of orders
+#: modules/analytics/Report.php:81
+msgid "That period has more than %s orders. Please choose a shorter one."
+msgstr "এই সময়ে %s-এর বেশি অর্ডার আছে। অনুগ্রহ করে ছোট সময় বেছে নিন।"
+
+#: modules/analytics/Report.php:106 modules/stock-history/Module.php:50
+msgid "Other"
+msgstr "অন্যান্য"
+
+#: modules/bulk-edit/Module.php:47
+msgid "Select all shown"
+msgstr "দেখানো সবগুলো বাছুন"
+
+#. translators: %s: how many items are selected
+#: modules/bulk-edit/Module.php:49
+msgid "%s selected"
+msgstr "%sটি বাছা হয়েছে"
+
+#: modules/bulk-edit/Module.php:50
+msgid "Nothing found."
+msgstr "কিছু পাওয়া যায়নি।"
+
+#: modules/bulk-edit/Module.php:51
+msgid "Search orders"
+msgstr "অর্ডার খুঁজুন"
+
+#: modules/bulk-edit/Module.php:52
+msgid "Search products"
+msgstr "পণ্য খুঁজুন"
+
+#: modules/bulk-edit/Module.php:53 modules/dashboard/Module.php:121
+msgid "Change status"
+msgstr "স্ট্যাটাস বদলান"
+
+#: modules/bulk-edit/Module.php:54
+msgid "Change price"
+msgstr "দাম বদলান"
+
+#: modules/bulk-edit/Module.php:55
+msgid "Change stock"
+msgstr "স্টক বদলান"
+
+#: modules/bulk-edit/Module.php:56 modules/products/Module.php:119
+msgid "Move to trash"
+msgstr "ট্র্যাশে পাঠান"
+
+#: modules/bulk-edit/Module.php:57
+msgid "Move the selected items to the trash?"
+msgstr "নির্বাচিত আইটেমগুলো ট্র্যাশে পাঠাবেন?"
+
+#. translators: %s: number of items
+#: modules/bulk-edit/Module.php:59
+msgid ""
+"%s items go to the trash. You can restore them from WooCommerce under the "
+"Trash view."
+msgstr ""
+"%sটি আইটেম ট্র্যাশে যাবে। WooCommerce-এর ট্র্যাশ ভিউ থেকে সেগুলো ফিরিয়ে আনতে "
+"পারবেন।"
+
+#: modules/bulk-edit/Module.php:60
+msgid ""
+"One item goes to the trash. You can restore it from WooCommerce under the "
+"Trash view."
+msgstr ""
+"একটি আইটেম ট্র্যাশে যাবে। WooCommerce-এর ট্র্যাশ ভিউ থেকে সেটি ফিরিয়ে আনতে "
+"পারবেন।"
+
+#. translators: 1: number moved, 2: number skipped
+#: modules/bulk-edit/Module.php:62
+msgid "%1$s moved to the trash, %2$s skipped"
+msgstr "%1$sটি ট্র্যাশে পাঠানো হয়েছে, %2$sটি বাদ পড়েছে"
+
+#: modules/bulk-edit/Module.php:63 modules/dashboard/Module.php:122
+#: modules/receipts-pro/BulkPrint.php:89
+#: modules/receipts-pro/templates/thermal.php:49
+#: modules/receipts/templates/invoice.php:32
+#: modules/receipts/templates/packing-slip.php:33
+msgid "Print"
+msgstr "প্রিন্ট"
+
+#: modules/bulk-edit/Module.php:64
+msgid "Set the price to"
+msgstr "দাম ঠিক করুন"
+
+#: modules/bulk-edit/Module.php:65
+msgid "Raise or lower by percent"
+msgstr "শতাংশে বাড়ান বা কমান"
+
+#: modules/bulk-edit/Module.php:66
+msgid "Add or take off an amount"
+msgstr "একটি অঙ্ক যোগ বা বিয়োগ করুন"
+
+#: modules/bulk-edit/Module.php:67
+msgid "Set the quantity to"
+msgstr "পরিমাণ ঠিক করুন"
+
+#: modules/bulk-edit/Module.php:68
+msgid "Add or remove units"
+msgstr "একক যোগ বা কমান"
+
+#: modules/bulk-edit/Module.php:69
+msgid "Value"
+msgstr "মান"
+
+#: modules/bulk-edit/Module.php:70
+msgid "Use a minus sign to lower, for example -10."
+msgstr "কমাতে মাইনাস চিহ্ন দিন, যেমন -10।"
+
+#: modules/bulk-edit/Module.php:71
+msgid "Apply"
+msgstr "প্রয়োগ করুন"
+
+#. translators: 1: number of items, 2: the change
+#: modules/bulk-edit/Module.php:73
+msgid "This changes %1$s items: %2$s."
+msgstr "এতে %1$sটি আইটেম বদলাবে: %2$s।"
+
+#: modules/bulk-edit/Module.php:74
+msgid "Customers may receive WooCommerce emails for the new status."
+msgstr "নতুন স্ট্যাটাসের জন্য গ্রাহকরা WooCommerce-এর ইমেইল পেতে পারেন।"
+
+#: modules/bulk-edit/Module.php:75
+msgid "Apply to the selected items?"
+msgstr "বাছাই করা আইটেমগুলোতে প্রয়োগ করবেন?"
+
+#. translators: 1: changed count, 2: skipped count
+#: modules/bulk-edit/Module.php:77
+msgid "%1$s changed, %2$s skipped"
+msgstr "%1$sটি বদলেছে, %2$sটি বাদ গেছে"
+
+#: modules/bulk-edit/Module.php:78 modules/products-pro/Module.php:101
+msgid "Skipped"
+msgstr "বাদ গেছে"
+
+#: modules/bulk-edit/Module.php:80 modules/products/Module.php:80
+msgid "Published"
+msgstr "প্রকাশিত"
+
+#: modules/bulk-edit/Module.php:81 modules/products/Module.php:81
+msgid "Draft"
+msgstr "খসড়া"
+
+#: modules/bulk-edit/Module.php:82 modules/products/Module.php:82
+msgid "Private"
+msgstr "ব্যক্তিগত"
+
+#: modules/bulk-edit/Module.php:83 modules/dashboard/Module.php:100
+#: modules/fake-order/Module.php:62 modules/products/Module.php:69
+#: modules/stock-history/Module.php:46
+msgid "All"
+msgstr "সব"
+
+#: modules/bulk-edit/Module.php:85 modules/products/Module.php:71
+#: modules/stock/Module.php:52
+msgid "Low stock"
+msgstr "কম স্টক"
+
+#. translators: %s: maximum number of items
+#: modules/bulk-edit/Rest.php:101
+msgid "Choose between 1 and %s items."
+msgstr "১ থেকে %sটির মধ্যে আইটেম বাছুন।"
+
+#: modules/bulk-edit/Rest.php:119 modules/dashboard/OrdersRest.php:124
+#: modules/dashboard/OrdersRest.php:176
+msgid "Unknown order status."
+msgstr "অজানা অর্ডার স্ট্যাটাস।"
+
+#: modules/bulk-edit/Rest.php:129 modules/bulk-edit/Rest.php:163
+msgid "Order not found."
+msgstr "অর্ডার পাওয়া যায়নি।"
+
+#: modules/bulk-edit/Rest.php:133
+msgid "Already has this status."
+msgstr "ইতিমধ্যে এই স্ট্যাটাসে আছে।"
+
+#: modules/bulk-edit/Rest.php:137
+msgid "Status changed from StoreCockpit (bulk)."
+msgstr "StoreCockpit (বাল্ক) থেকে স্ট্যাটাস বদলানো হয়েছে।"
+
+#: modules/bulk-edit/Rest.php:165 modules/bulk-edit/Rest.php:199
+msgid "You are not allowed to delete this."
+msgstr "এটি মোছার অনুমতি আপনার নেই।"
+
+#: modules/bulk-edit/Rest.php:167 modules/bulk-edit/Rest.php:201
+msgid "Already in the trash."
+msgstr "আগে থেকেই ট্র্যাশে আছে।"
+
+#: modules/bulk-edit/Rest.php:195 modules/bulk-edit/Rest.php:254
+msgid "Product not found."
+msgstr "পণ্য পাওয়া যায়নি।"
+
+#: modules/bulk-edit/Rest.php:197
+msgid "This is a variation. It goes to the trash with its product."
+msgstr "এটি একটি ভ্যারিয়েশন। এটি তার পণ্যের সাথে ট্র্যাশে যায়।"
+
+#: modules/bulk-edit/Rest.php:205
+msgid "Could not be moved to the trash."
+msgstr "ট্র্যাশে সরানো যায়নি।"
+
+#: modules/bulk-edit/Rest.php:224
+msgid ""
+"The trash is turned off on this site, so nothing can be removed from here."
+msgstr "এই সাইটে ট্র্যাশ বন্ধ করা আছে, তাই এখান থেকে কিছু সরানো যাবে না।"
+
+#: modules/bulk-edit/Rest.php:274
+msgid "Enter a valid number."
+msgstr "একটি সঠিক সংখ্যা দিন।"
+
+#: modules/bulk-edit/Rest.php:277
+msgid "This status is not allowed."
+msgstr "এই স্ট্যাটাস চলবে না।"
+
+#: modules/bulk-edit/Rest.php:290
+msgid "Choose a percentage between -90 and 1000."
+msgstr "-90 থেকে 1000-এর মধ্যে একটি শতাংশ বাছুন।"
+
+#: modules/bulk-edit/Rest.php:295 modules/products-pro/Variable.php:157
+#: modules/products/Create.php:127 modules/products/Edit.php:329
+#: modules/products/Rest.php:178
+msgid "Stock must be a whole number."
+msgstr "স্টক অবশ্যই পূর্ণসংখ্যা হতে হবে।"
+
+#: modules/bulk-edit/Rest.php:314
+msgid "This status is not allowed for this product."
+msgstr "এই পণ্যের জন্য এই স্ট্যাটাস চলবে না।"
+
+#: modules/bulk-edit/Rest.php:323
+msgid "Quantity is not tracked for this product."
+msgstr "এই পণ্যের পরিমাণ গণনা করা হয় না।"
+
+#: modules/bulk-edit/Rest.php:339
+msgid "Prices are set on the variations of this product."
+msgstr "এই পণ্যের দাম ভ্যারিয়েশনে ঠিক করা হয়।"
+
+#: modules/bulk-edit/Rest.php:347
+msgid "This product has no price to change."
+msgstr "এই পণ্যের বদলানোর মতো দাম নেই।"
+
+#: modules/bulk-edit/Rest.php:357
+msgid "The new price would be below zero."
+msgstr "নতুন দাম শূন্যের নিচে চলে যাবে।"
+
+#: modules/bulk-edit/Rest.php:362
+msgid "The sale price would no longer be lower than the price."
+msgstr "ছাড়ের দাম আর দামের চেয়ে কম থাকবে না।"
+
+#: modules/checkout/Fields.php:52
+msgid "Full name"
+msgstr "পুরো নাম"
+
+#: modules/checkout/Fields.php:56
+msgid "Thana / Upazila"
+msgstr "থানা / উপজেলা"
+
+#: modules/checkout/Module.php:50 modules/checkout/Module.php:71
+msgid "Checkout"
+msgstr "চেকআউট"
+
+#: modules/checkout/Module.php:54
+msgid "A shorter checkout form and Bangladeshi phone number checks."
+msgstr "ছোট চেকআউট ফর্ম এবং বাংলাদেশি ফোন নম্বর যাচাই।"
+
+#: modules/checkout/Module.php:98
+msgid "Phone number"
+msgstr "ফোন নম্বর"
+
+#: modules/checkout/Module.php:99
+msgid "Check Bangladeshi mobile numbers"
+msgstr "বাংলাদেশি মোবাইল নম্বর যাচাই করুন"
+
+#: modules/checkout/Module.php:100
+msgid ""
+"Only for customers whose country is Bangladesh. Numbers like +8801712345678 "
+"are saved as 01712345678."
+msgstr ""
+"শুধু যাদের দেশ বাংলাদেশ তাদের জন্য। +8801712345678 এর মতো নম্বর 01712345678 "
+"হিসেবে সংরক্ষিত হয়।"
+
+#: modules/checkout/Module.php:101
+msgid "Form fields"
+msgstr "ফর্মের ঘর"
+
+#: modules/checkout/Module.php:102
+msgid "Use my own field list"
+msgstr "আমার নিজের ঘরের তালিকা ব্যবহার করুন"
+
+#: modules/checkout/Module.php:103
+msgid ""
+"Hide fields you do not need and move the rest up or down. Name, phone and "
+"country always stay."
+msgstr ""
+"যে ঘর লাগবে না সেগুলো লুকান আর বাকিগুলো ওপরে-নিচে সরান। নাম, ফোন ও দেশ সবসময় "
+"থাকবে।"
+
+#: modules/checkout/Module.php:104
+msgid "Use the short form"
+msgstr "ছোট ফর্ম ব্যবহার করুন"
+
+#: modules/checkout/Module.php:105
+msgid "Hides last name, company, address line 2 and postcode."
+msgstr "পদবি, কোম্পানি, ঠিকানার দ্বিতীয় লাইন ও পোস্টকোড লুকিয়ে দেয়।"
+
+#: modules/checkout/Module.php:106
+msgid "Reset to default"
+msgstr "ডিফল্টে ফেরান"
+
+#: modules/checkout/Module.php:107
+msgid "Shown"
+msgstr "দেখানো হবে"
+
+#: modules/checkout/Module.php:108
+msgid "Hidden"
+msgstr "লুকানো"
+
+#: modules/checkout/Module.php:109
+msgid "Always shown"
+msgstr "সবসময় দেখানো হয়"
+
+#: modules/checkout/Module.php:110
+msgid "Move up"
+msgstr "ওপরে সরান"
+
+#: modules/checkout/Module.php:111
+msgid "Move down"
+msgstr "নিচে সরান"
+
+#: modules/checkout/Module.php:113
+msgid ""
+"Field changes apply to the classic checkout. The Checkout block keeps its "
+"own fields."
+msgstr "ঘরের পরিবর্তন ক্লাসিক চেকআউটে প্রযোজ্য। চেকআউট ব্লক নিজের ঘরগুলোই রাখে।"
+
+#: modules/checkout/Module.php:117
+msgid "First name"
+msgstr "নামের প্রথম অংশ"
+
+#: modules/checkout/Module.php:118
+msgid "Last name"
+msgstr "পদবি"
+
+#: modules/checkout/Module.php:119
+msgid "Company"
+msgstr "কোম্পানি"
+
+#: modules/checkout/Module.php:120 modules/shipping/Module.php:89
+msgid "Country"
+msgstr "দেশ"
+
+#: modules/checkout/Module.php:122
+msgid "Address line 2"
+msgstr "ঠিকানার দ্বিতীয় লাইন"
+
+#: modules/checkout/Module.php:123
+msgid "Town / city (thana or upazila)"
+msgstr "শহর (থানা বা উপজেলা)"
+
+#: modules/checkout/Module.php:125
+msgid "Postcode"
+msgstr "পোস্টকোড"
+
+#: modules/checkout/Module.php:127 modules/fake-order/Module.php:61
+#: modules/receipts/Module.php:73
+msgid "Email"
+msgstr "ইমেইল"
+
+#: modules/checkout/Module.php:128
+msgid "Order notes"
+msgstr "অর্ডারের নোট"
+
+#: modules/checkout/PhoneRules.php:28
+msgid "Please enter a valid mobile number, like 01712345678."
+msgstr "অনুগ্রহ করে একটি সঠিক মোবাইল নম্বর দিন, যেমন 01712345678।"
+
+#: modules/dashboard/Module.php:25
+msgid ""
+"Today's sales, orders that need you, and order handling from your phone."
+msgstr ""
+"আজকের বিক্রি, যে অর্ডারে আপনার মনোযোগ দরকার, এবং ফোন থেকেই অর্ডার সামলানো।"
+
+#. translators: %s: first name
+#: modules/dashboard/Module.php:50
+msgid "Good morning, %s"
+msgstr "সুপ্রভাত, %s"
+
+#. translators: %s: first name
+#: modules/dashboard/Module.php:52
+msgid "Good afternoon, %s"
+msgstr "শুভ অপরাহ্ন, %s"
+
+#. translators: %s: first name
+#: modules/dashboard/Module.php:54
+msgid "Good evening, %s"
+msgstr "শুভ সন্ধ্যা, %s"
+
+#: modules/dashboard/Module.php:55
+msgid "Welcome back"
+msgstr "আবার স্বাগতম"
+
+#. translators: %s: time of day
+#: modules/dashboard/Module.php:57
+msgid "Updated %s"
+msgstr "হালনাগাদ %s"
+
+#: modules/dashboard/Module.php:58
+msgid "View orders"
+msgstr "অর্ডার দেখুন"
+
+#: modules/dashboard/Module.php:59
+msgid "Today's sales"
+msgstr "আজকের বিক্রি"
+
+#: modules/dashboard/Module.php:60
+msgid "Orders today"
+msgstr "আজকের অর্ডার"
+
+#: modules/dashboard/Module.php:62
+msgid "Pending orders"
+msgstr "অপেক্ষমাণ অর্ডার"
+
+#: modules/dashboard/Module.php:63
+msgid "waiting to be handled"
+msgstr "সামলানোর অপেক্ষায়"
+
+#: modules/dashboard/Module.php:64
+msgid "vs yesterday"
+msgstr "গতকালের তুলনায়"
+
+#: modules/dashboard/Module.php:65
+msgid "Same as yesterday"
+msgstr "গতকালের মতোই"
+
+#: modules/dashboard/Module.php:66
+msgid "Up from 0 yesterday"
+msgstr "গতকাল ০ ছিল"
+
+#: modules/dashboard/Module.php:67
+msgid "Sales, last 7 days"
+msgstr "বিক্রি, গত ৭ দিন"
+
+#: modules/dashboard/Module.php:68
+msgid "Orders that are processing, on hold or completed."
+msgstr "প্রসেসিং, অন হোল্ড বা সম্পন্ন অর্ডার।"
+
+#. translators: %s: amount of money
+#: modules/dashboard/Module.php:70
+msgid "%s this week"
+msgstr "এই সপ্তাহে %s"
+
+#: modules/dashboard/Module.php:71
+msgid "No sales in the last 7 days yet."
+msgstr "গত ৭ দিনে এখনো কোনো বিক্রি নেই।"
+
+#: modules/dashboard/Module.php:73
+msgid "Day"
+msgstr "দিন"
+
+#: modules/dashboard/Module.php:76
+msgid "Orders to handle"
+msgstr "সামলাতে বাকি অর্ডার"
+
+#. translators: 1: order number, 2: how long, e.g. "waiting 3 days"
+#: modules/dashboard/Module.php:78
+msgid "Oldest: #%1$s, %2$s"
+msgstr "সবচেয়ে পুরনো: #%1$s, %2$s"
+
+#: modules/dashboard/Module.php:79
+msgid "All orders are handled."
+msgstr "সব অর্ডার সামলানো হয়েছে।"
+
+#: modules/dashboard/Module.php:80
+msgid "Best sellers"
+msgstr "সবচেয়ে বেশি বিক্রি"
+
+#: modules/dashboard/Module.php:81
+msgid "Last 7 days, by units sold"
+msgstr "গত ৭ দিন, বিক্রির সংখ্যা অনুযায়ী"
+
+#: modules/dashboard/Module.php:84
+msgid "Stock alerts"
+msgstr "স্টক সতর্কতা"
+
+#: modules/dashboard/Module.php:85
+msgid "Stock looks good."
+msgstr "স্টক ঠিক আছে।"
+
+#. translators: %s: quantity left
+#: modules/dashboard/Module.php:87
+msgid "%s left"
+msgstr "%sটি বাকি"
+
+#: modules/dashboard/Module.php:89
+msgid "View all"
+msgstr "সব দেখুন"
+
+#: modules/dashboard/Module.php:90
+msgid "Recent orders"
+msgstr "সাম্প্রতিক অর্ডার"
+
+#: modules/dashboard/Module.php:91
+msgid "No orders yet."
+msgstr "এখনো কোনো অর্ডার নেই।"
+
+#: modules/dashboard/Module.php:98
+msgid "Search by name, phone or order number"
+msgstr "নাম, ফোন বা অর্ডার নম্বর দিয়ে খুঁজুন"
+
+#: modules/dashboard/Module.php:99
+msgid "No orders found."
+msgstr "কোনো অর্ডার পাওয়া যায়নি।"
+
+#: modules/dashboard/Module.php:101
+msgid "Open"
+msgstr "চলমান"
+
+#. translators: %s: order number
+#: modules/dashboard/Module.php:104
+#: modules/receipts-pro/templates/thermal.php:60
+#: modules/receipts/templates/invoice.php:46
+#: modules/receipts/templates/packing-slip.php:47
+msgid "Order #%s"
+msgstr "অর্ডার #%s"
+
+#: modules/dashboard/Module.php:105
+msgid "Call"
+msgstr "কল করুন"
+
+#: modules/dashboard/Module.php:108 modules/receipts/templates/invoice.php:62
+msgid "Ship to"
+msgstr "পাঠানোর ঠিকানা"
+
+#: modules/dashboard/Module.php:109
+#: modules/receipts/templates/packing-slip.php:95
+msgid "Customer note"
+msgstr "গ্রাহকের নোট"
+
+#: modules/dashboard/Module.php:111
+#: modules/receipts-pro/templates/thermal.php:88
+#: modules/receipts/templates/invoice.php:104
+#: modules/receipts/templates/packing-slip.php:64
+msgid "Cash to collect"
+msgstr "আদায়যোগ্য টাকা"
+
+#: modules/dashboard/Module.php:112
+msgid "Subtotal"
+msgstr "উপমোট"
+
+#: modules/dashboard/Module.php:114
+msgid "Discount"
+msgstr "ছাড়"
+
+#: modules/dashboard/Module.php:116
+msgid "Notes"
+msgstr "নোট"
+
+#: modules/dashboard/Module.php:117
+msgid "Add a note"
+msgstr "নোট যোগ করুন"
+
+#: modules/dashboard/Module.php:118
+msgid "Write a note…"
+msgstr "একটি নোট লিখুন…"
+
+#: modules/dashboard/Module.php:119
+msgid "Send to the customer"
+msgstr "গ্রাহককে পাঠান"
+
+#: modules/dashboard/Module.php:120
+msgid "Save note"
+msgstr "নোট সংরক্ষণ করুন"
+
+#: modules/dashboard/Module.php:123 modules/receipts/Module.php:126
+#: modules/receipts/Receipt.php:53 modules/receipts/templates/invoice.php:45
+msgid "Invoice"
+msgstr "ইনভয়েস"
+
+#: modules/dashboard/Module.php:124 modules/receipts/Module.php:131
+#: modules/receipts/Receipt.php:57
+#: modules/receipts/templates/packing-slip.php:46
+msgid "Packing slip"
+msgstr "প্যাকিং স্লিপ"
+
+#: modules/dashboard/Module.php:126 modules/receipts/templates/invoice.php:72
+#: modules/receipts/templates/packing-slip.php:74
+msgid "Qty"
+msgstr "পরিমাণ"
+
+#: modules/dashboard/OrdersRest.php:180
+msgid "Status changed from StoreCockpit."
+msgstr "StoreCockpit থেকে স্ট্যাটাস বদলানো হয়েছে।"
+
+#: modules/dashboard/OrdersRest.php:197
+msgid "Please write a note first."
+msgstr "আগে একটি নোট লিখুন।"
+
+#: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
+#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:276
+msgid "This order does not exist."
+msgstr "এই অর্ডারটি নেই।"
+
+#. translators: %s: time since, e.g. "3 days"
+#: modules/dashboard/Summary.php:119
+msgid "waiting %s"
+msgstr "%s ধরে অপেক্ষায়"
+
+#: modules/fake-order/Blocklist.php:96
+msgid "Choose phone, IP address or email."
+msgstr "ফোন, আইপি ঠিকানা বা ইমেইল বেছে নিন।"
+
+#: modules/fake-order/Blocklist.php:101
+msgid ""
+"This does not look like a phone number. Choose IP address or Email for those."
+msgstr ""
+"এটি ফোন নম্বরের মতো দেখাচ্ছে না। ওগুলোর জন্য আইপি ঠিকানা বা ইমেইল বেছে নিন।"
+
+#: modules/fake-order/Blocklist.php:106
+msgid "This does not look like a valid value for the chosen type."
+msgstr "বেছে নেওয়া ধরনের জন্য এটি সঠিক মান বলে মনে হচ্ছে না।"
+
+#: modules/fake-order/Blocklist.php:110
+msgid "This is already on the blocklist."
+msgstr "এটি আগেই ব্লকলিস্টে আছে।"
+
+#: modules/fake-order/Blocklist.php:126
+msgid "Could not save. Please try again."
+msgstr "সংরক্ষণ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+
+#: modules/fake-order/Checker.php:31
+msgid "Sorry, we cannot accept this order. Please contact the store."
+msgstr ""
+"দুঃখিত, আমরা এই অর্ডারটি নিতে পারছি না। অনুগ্রহ করে স্টোরের সাথে যোগাযোগ করুন।"
+
+#: modules/fake-order/Checker.php:36
+msgid ""
+"You have placed several orders already. Please wait a while before ordering "
+"again, or contact the store."
+msgstr ""
+"আপনি ইতিমধ্যে কয়েকটি অর্ডার করেছেন। আবার অর্ডার করার আগে কিছুক্ষণ অপেক্ষা করুন, "
+"অথবা স্টোরের সাথে যোগাযোগ করুন।"
+
+#: modules/fake-order/Module.php:22
+msgid "Fake order protection"
+msgstr "ভুয়া অর্ডার প্রতিরোধ"
+
+#: modules/fake-order/Module.php:26
+msgid "Block phone numbers and IP addresses, and limit repeat orders."
+msgstr "ফোন নম্বর ও আইপি ঠিকানা ব্লক করুন এবং বারবার অর্ডার সীমিত করুন।"
+
+#: modules/fake-order/Module.php:36
+msgid "Blocklist"
+msgstr "ব্লকলিস্ট"
+
+#: modules/fake-order/Module.php:57
+msgid "Add to blocklist"
+msgstr "ব্লকলিস্টে যোগ করুন"
+
+#: modules/fake-order/Module.php:58
+msgid "Type"
+msgstr "ধরন"
+
+#: modules/fake-order/Module.php:60
+msgid "IP address"
+msgstr "আইপি ঠিকানা"
+
+#: modules/fake-order/Module.php:63
+msgid "Phone, IP address or email"
+msgstr "ফোন, আইপি ঠিকানা বা ইমেইল"
+
+#: modules/fake-order/Module.php:64
+msgid "Reason (optional)"
+msgstr "কারণ (ঐচ্ছিক)"
+
+#: modules/fake-order/Module.php:65
+msgid "Block"
+msgstr "ব্লক করুন"
+
+#: modules/fake-order/Module.php:66
+msgid "Blocked"
+msgstr "ব্লক করা হয়েছে"
+
+#: modules/fake-order/Module.php:67
+msgid "Search the blocklist"
+msgstr "ব্লকলিস্টে খুঁজুন"
+
+#: modules/fake-order/Module.php:68
+msgid "Nothing is blocked yet."
+msgstr "এখনো কিছু ব্লক করা হয়নি।"
+
+#: modules/fake-order/Module.php:69
+msgid "Remove"
+msgstr "সরান"
+
+#: modules/fake-order/Module.php:70
+msgid "Remove from blocklist?"
+msgstr "ব্লকলিস্ট থেকে সরাবেন?"
+
+#: modules/fake-order/Module.php:71
+msgid "This customer will be able to order again."
+msgstr "এই গ্রাহক আবার অর্ডার করতে পারবেন।"
+
+#: modules/fake-order/Module.php:72
+msgid "Removed"
+msgstr "সরানো হয়েছে"
+
+#: modules/fake-order/Module.php:74
+msgid "Order limit"
+msgstr "অর্ডারের সীমা"
+
+#: modules/fake-order/Module.php:75
+msgid "Limit orders per phone number and IP address"
+msgstr "প্রতি ফোন নম্বর ও আইপি ঠিকানায় অর্ডার সীমিত করুন"
+
+#: modules/fake-order/Module.php:76
+msgid "Most orders allowed"
+msgstr "সর্বোচ্চ কতটি অর্ডার চলবে"
+
+#: modules/fake-order/Module.php:77
+msgid "within this many hours"
+msgstr "এত ঘণ্টার মধ্যে"
+
+#: modules/fake-order/Module.php:78
+msgid "Message for blocked customers (optional)"
+msgstr "ব্লক করা গ্রাহকদের জন্য বার্তা (ঐচ্ছিক)"
+
+#: modules/fake-order/Module.php:79
+msgid "Message when the limit is reached (optional)"
+msgstr "সীমা পূর্ণ হলে বার্তা (ঐচ্ছিক)"
+
+#: modules/fake-order/Module.php:81
+msgid "My site is behind a proxy or CDN (such as Cloudflare)"
+msgstr "আমার সাইট একটি প্রক্সি বা সিডিএন-এর (যেমন Cloudflare) পেছনে"
+
+#: modules/fake-order/Module.php:82
+msgid ""
+"Only switch this on if you are sure. Then the visitor address is read from "
+"the proxy headers, which anyone can fake if your site is not really behind a "
+"proxy."
+msgstr ""
+"নিশ্চিত হলেই কেবল চালু করুন। তখন দর্শকের ঠিকানা প্রক্সির হেডার থেকে পড়া হয়, আর "
+"আপনার সাইট সত্যিই প্রক্সির পেছনে না থাকলে যে কেউ এটি জাল করতে পারে।"
+
+#: modules/fake-order/Module.php:83
+msgid "Cancelled, failed and refunded orders do not count."
+msgstr "বাতিল, ব্যর্থ ও ফেরত দেওয়া অর্ডার গণনায় ধরা হয় না।"
+
+#: modules/fake-order/Module.php:84
+msgid "Leave empty to use a polite default message."
+msgstr "ফাঁকা রাখলে একটি ভদ্র ডিফল্ট বার্তা ব্যবহার হবে।"
+
+#: modules/fake-order/Module.php:128
+msgid "Block this phone"
+msgstr "এই ফোন ব্লক করুন"
+
+#: modules/fake-order/Module.php:128
+msgid "Unblock this phone"
+msgstr "এই ফোনের ব্লক তুলুন"
+
+#: modules/fake-order/Module.php:128
+msgid "This phone number is on your blocklist."
+msgstr "এই ফোন নম্বর আপনার ব্লকলিস্টে আছে।"
+
+#: modules/fake-order/Module.php:129
+msgid "Block this IP"
+msgstr "এই আইপি ব্লক করুন"
+
+#: modules/fake-order/Module.php:129
+msgid "Unblock this IP"
+msgstr "এই আইপির ব্লক তুলুন"
+
+#: modules/fake-order/Module.php:129
+msgid "This IP address is on your blocklist."
+msgstr "এই আইপি ঠিকানা আপনার ব্লকলিস্টে আছে।"
+
+#: modules/fake-order/Rest.php:143
+msgid "This entry does not exist."
+msgstr "এই এন্ট্রিটি নেই।"
+
+#: modules/fake-order/Rest.php:165
+msgid "This order has no value to block."
+msgstr "এই অর্ডারে ব্লক করার মতো কোনো মান নেই।"
+
+#. translators: %s: order number
+#: modules/fake-order/Rest.php:174
+msgid "Blocked from order #%s"
+msgstr "অর্ডার #%s থেকে ব্লক করা হয়েছে"
+
+#: modules/products-pro/Attributes.php:132
+#: modules/products-pro/Attributes.php:192
+#: modules/products-pro/Attributes.php:207
+msgid "This attribute does not exist any more."
+msgstr "এই অ্যাট্রিবিউটটি আর নেই।"
+
+#: modules/products-pro/Attributes.php:135
+msgid "Reload the page and try again."
+msgstr "পাতাটি রিলোড করে আবার চেষ্টা করুন।"
+
+#: modules/products-pro/Attributes.php:149 modules/products/Terms.php:266
+msgid "Enter a name (up to 200 characters)."
+msgstr "একটি নাম লিখুন (সর্বোচ্চ ২০০ অক্ষর)।"
+
+#: modules/products-pro/Attributes.php:210
+#: modules/products-pro/Attributes.php:301 modules/products/Terms.php:249
+msgid "Could not delete it."
+msgstr "এটি মুছে ফেলা যায়নি।"
+
+#: modules/products-pro/Attributes.php:279
+#: modules/products-pro/Attributes.php:296
+msgid "This value does not exist any more."
+msgstr "এই মানটি আর নেই।"
+
+#: modules/products-pro/Export.php:56
+msgid "You are not allowed to export products."
+msgstr "পণ্য এক্সপোর্ট করার অনুমতি আপনার নেই।"
+
+#: modules/products-pro/Import.php:68
+msgid "You are not allowed to import products."
+msgstr "পণ্য ইমপোর্ট করার অনুমতি আপনার নেই।"
+
+#: modules/products-pro/Import.php:105
+msgid "This upload has expired. Choose the file again."
+msgstr "এই আপলোডের মেয়াদ শেষ হয়ে গেছে। ফাইলটি আবার বেছে নিন।"
+
+#: modules/products-pro/Import.php:119
+msgid "The file did not arrive. Please try again."
+msgstr "ফাইলটি পৌঁছায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+
+#. translators: %s: largest file size, e.g. "64 MB"
+#: modules/products-pro/Import.php:123
+msgid "The file is empty or larger than %s."
+msgstr "ফাইলটি ফাঁকা অথবা %s-এর চেয়ে বড়।"
+
+#: modules/products-pro/Import.php:126 modules/products-pro/Import.php:162
+msgid "Choose a CSV file."
+msgstr "একটি CSV ফাইল বেছে নিন।"
+
+#: modules/products-pro/Import.php:156
+msgid "The file could not be saved on the server."
+msgstr "ফাইলটি সার্ভারে সংরক্ষণ করা যায়নি।"
+
+#: modules/products-pro/Import.php:211
+msgid "The first line of the file must name the columns."
+msgstr "ফাইলের প্রথম লাইনে কলামগুলোর নাম থাকতে হবে।"
+
+#: modules/products-pro/Module.php:41
+msgid "Import product"
+msgstr "পণ্য ইমপোর্ট"
+
+#: modules/products-pro/Module.php:48
+msgid "Variations"
+msgstr "ভ্যারিয়েশন"
+
+#: modules/products-pro/Module.php:63
+msgid ""
+"Add a product. Choose Simple for one price, or With variations when it comes "
+"in sizes, colours and so on."
+msgstr ""
+"একটি পণ্য যোগ করুন। একটি দামের জন্য সাধারণ বেছে নিন, আর সাইজ, রঙ ইত্যাদিতে পাওয়া "
+"গেলে ভ্যারিয়েশনসহ বেছে নিন।"
+
+#: modules/products-pro/Module.php:64
+msgid "Product type"
+msgstr "পণ্যের ধরন"
+
+#: modules/products-pro/Module.php:65
+msgid "Simple"
+msgstr "সাধারণ"
+
+#: modules/products-pro/Module.php:66
+msgid "With variations"
+msgstr "ভ্যারিয়েশনসহ"
+
+#: modules/products-pro/Module.php:67
+msgid "Choose the values this product comes in"
+msgstr "এই পণ্যটি যেসব মানে পাওয়া যায় সেগুলো বেছে নিন"
+
+#: modules/products-pro/Module.php:68
+msgid ""
+"There are no attributes with values yet. Add some, like Size or Color, under "
+"Variations first."
+msgstr ""
+"এখনো কোনো অ্যাট্রিবিউটে মান নেই। আগে ভ্যারিয়েশন থেকে সাইজ বা রঙের মতো কিছু যোগ "
+"করুন।"
+
+#: modules/products-pro/Module.php:69
+msgid "Manage variations"
+msgstr "ভ্যারিয়েশন পরিচালনা করুন"
+
+#: modules/products-pro/Module.php:70
+msgid "Choose at least one value to create the variations."
+msgstr "ভ্যারিয়েশন বানাতে অন্তত একটি মান বেছে নিন।"
+
+#. translators: %d: the most variations at once
+#: modules/products-pro/Module.php:72
+msgid ""
+"That makes too many variations. You can add up to %d at a time; choose fewer "
+"values."
+msgstr ""
+"এতে অনেক বেশি ভ্যারিয়েশন হয়ে যায়। একবারে সর্বোচ্চ %dটি যোগ করা যায়; কম মান বেছে "
+"নিন।"
+
+#. translators: %d: number of variations
+#: modules/products-pro/Module.php:74
+msgid "Variations (%d)"
+msgstr "ভ্যারিয়েশন (%d)"
+
+#: modules/products-pro/Module.php:75
+msgid "Price for all variations"
+msgstr "সব ভ্যারিয়েশনের দাম"
+
+#: modules/products-pro/Module.php:76
+msgid "Apply to all"
+msgstr "সবগুলোতে প্রয়োগ করুন"
+
+#: modules/products-pro/Module.php:77
+msgid "Stock (optional)"
+msgstr "স্টক (ঐচ্ছিক)"
+
+#: modules/products-pro/Module.php:78 modules/products-pro/Variable.php:141
+msgid "Every variation needs a price."
+msgstr "প্রতিটি ভ্যারিয়েশনের দাম থাকতে হবে।"
+
+#: modules/products-pro/Module.php:79
+msgid "Export products"
+msgstr "পণ্য এক্সপোর্ট"
+
+#. translators: %s: percent done, e.g. 40
+#: modules/products-pro/Module.php:81
+msgid "Exporting… %s%%"
+msgstr "এক্সপোর্ট হচ্ছে… %s%%"
+
+#: modules/products-pro/Module.php:82
+msgid "Export ready"
+msgstr "এক্সপোর্ট তৈরি"
+
+#: modules/products-pro/Module.php:83
+msgid ""
+"Add many products at once, or update the ones you have, from a CSV file. A "
+"file exported from WooCommerce works as it is."
+msgstr ""
+"একসাথে অনেক পণ্য যোগ করুন, বা আপনার থাকা পণ্য আপডেট করুন, একটি CSV ফাইল থেকে। "
+"WooCommerce থেকে এক্সপোর্ট করা ফাইল যেমন আছে তেমনই কাজ করে।"
+
+#: modules/products-pro/Module.php:84
+msgid "Choose a CSV file"
+msgstr "একটি CSV ফাইল বেছে নিন"
+
+#: modules/products-pro/Module.php:85
+msgid "Download a sample file"
+msgstr "একটি নমুনা ফাইল ডাউনলোড করুন"
+
+#: modules/products-pro/Module.php:86
+msgid "Reading the file…"
+msgstr "ফাইল পড়া হচ্ছে…"
+
+#: modules/products-pro/Module.php:87
+msgid "How the columns will be read"
+msgstr "কলামগুলো যেভাবে পড়া হবে"
+
+#: modules/products-pro/Module.php:88
+msgid "Column in your file"
+msgstr "আপনার ফাইলের কলাম"
+
+#: modules/products-pro/Module.php:89
+msgid "Filled in as"
+msgstr "যেভাবে পূরণ হবে"
+
+#: modules/products-pro/Module.php:90 modules/products-pro/Module.php:100
+msgid "Not imported"
+msgstr "ইমপোর্ট হবে না"
+
+#: modules/products-pro/Module.php:91
+msgid ""
+"No column is called Name, SKU or ID, so the importer cannot tell which "
+"products these are."
+msgstr ""
+"Name, SKU বা ID নামে কোনো কলাম নেই, তাই ইমপোর্টার বুঝতে পারছে না এগুলো কোন পণ্য।"
+
+#: modules/products-pro/Module.php:92
+msgid "Update products that already exist (matched by ID or SKU)"
+msgstr "যে পণ্য আগে থেকেই আছে সেগুলো আপডেট করুন (ID বা SKU মিলিয়ে)"
+
+#: modules/products-pro/Module.php:93
+msgid "Start import"
+msgstr "ইমপোর্ট শুরু করুন"
+
+#. translators: %s: percent done, e.g. "40%"
+#: modules/products-pro/Module.php:95
+msgid "Importing… %s"
+msgstr "ইমপোর্ট হচ্ছে… %s"
+
+#: modules/products-pro/Module.php:96
+msgid "Keep this page open until it finishes."
+msgstr "শেষ না হওয়া পর্যন্ত এই পাতা খোলা রাখুন।"
+
+#: modules/products-pro/Module.php:97
+msgid "Import finished"
+msgstr "ইমপোর্ট শেষ হয়েছে"
+
+#: modules/products-pro/Module.php:98
+msgid "Added"
+msgstr "যোগ হয়েছে"
+
+#: modules/products-pro/Module.php:99
+msgid "Updated"
+msgstr "আপডেট হয়েছে"
+
+#: modules/products-pro/Module.php:102
+msgid "What went wrong"
+msgstr "কী সমস্যা হয়েছে"
+
+#: modules/products-pro/Module.php:103
+msgid "Import another file"
+msgstr "আরেকটি ফাইল ইমপোর্ট করুন"
+
+#: modules/products-pro/Module.php:104
+msgid ""
+"The import stopped. Products already imported stay; you can start again."
+msgstr ""
+"ইমপোর্ট থেমে গেছে। যে পণ্যগুলো ইমপোর্ট হয়ে গেছে সেগুলো থাকবে; আপনি আবার শুরু করতে "
+"পারেন।"
+
+#. translators: %s: largest file size, e.g. "64 MB"
+#: modules/products-pro/Module.php:106
+msgid "Largest file: %s"
+msgstr "সর্বোচ্চ ফাইল: %s"
+
+#: modules/products-pro/Module.php:107
+msgid ""
+"Attributes such as Size or Color. A variable product uses their values (S, "
+"M, L) to make its variations."
+msgstr ""
+"সাইজ বা রঙের মতো অ্যাট্রিবিউট। ভ্যারিয়েবল পণ্য এদের মান (S, M, L) দিয়ে ভ্যারিয়েশন "
+"বানায়।"
+
+#: modules/products-pro/Module.php:108
+msgid "Add attribute"
+msgstr "অ্যাট্রিবিউট যোগ করুন"
+
+#: modules/products-pro/Module.php:109
+msgid "Edit attribute"
+msgstr "অ্যাট্রিবিউট এডিট করুন"
+
+#: modules/products-pro/Module.php:110
+msgid "Attribute name"
+msgstr "অ্যাট্রিবিউটের নাম"
+
+#: modules/products-pro/Module.php:111
+msgid "For example Size or Color."
+msgstr "যেমন সাইজ বা রঙ।"
+
+#. translators: %s: number of values
+#: modules/products-pro/Module.php:113
+msgid "%s values"
+msgstr "%sটি মান"
+
+#: modules/products-pro/Module.php:114
+msgid "1 value"
+msgstr "১টি মান"
+
+#: modules/products-pro/Module.php:115
+msgid "Values"
+msgstr "মান"
+
+#: modules/products-pro/Module.php:116
+msgid "Add a value"
+msgstr "একটি মান যোগ করুন"
+
+#: modules/products-pro/Module.php:117
+msgid "Value, for example Large"
+msgstr "মান, যেমন Large"
+
+#: modules/products-pro/Module.php:118
+msgid "No values yet."
+msgstr "এখনো কোনো মান নেই।"
+
+#: modules/products-pro/Module.php:119
+msgid "No attributes yet."
+msgstr "এখনো কোনো অ্যাট্রিবিউট নেই।"
+
+#: modules/products-pro/Module.php:120
+msgid "This also deletes its values, and products that use it lose it."
+msgstr ""
+"এতে এর মানগুলোও মুছে যাবে, আর যেসব পণ্য এটি ব্যবহার করে সেগুলো থেকে এটি বাদ যাবে।"
+
+#: modules/products-pro/Module.php:121
+msgid "All attributes"
+msgstr "সব অ্যাট্রিবিউট"
+
+#: modules/products-pro/Module.php:122
+msgid "Save name"
+msgstr "নাম সংরক্ষণ করুন"
+
+#: modules/products-pro/Module.php:123
+msgid "Delete this value"
+msgstr "এই মানটি মুছুন"
+
+#: modules/products-pro/Variable.php:69 modules/products-pro/Variable.php:77
+msgid "An attribute you chose does not exist any more."
+msgstr "আপনার বেছে নেওয়া একটি অ্যাট্রিবিউট আর নেই।"
+
+#: modules/products-pro/Variable.php:84
+msgid "Choose at least one value for each attribute you use."
+msgstr ""
+"আপনি যে অ্যাট্রিবিউট ব্যবহার করছেন তার প্রতিটির জন্য অন্তত একটি মান বেছে নিন।"
+
+#: modules/products-pro/Variable.php:95
+msgid "Choose between 1 and 4 attributes for the variations."
+msgstr "ভ্যারিয়েশনের জন্য ১ থেকে ৪টি অ্যাট্রিবিউট বেছে নিন।"
+
+#. translators: %d: the most variations one product can have here
+#: modules/products-pro/Variable.php:106
+msgid "A product can have up to %d variations here. Choose fewer values."
+msgstr "এখানে একটি পণ্যে সর্বোচ্চ %dটি ভ্যারিয়েশন থাকতে পারে। কম মান বেছে নিন।"
+
+#: modules/products-pro/Variable.php:109 modules/products-pro/Variable.php:124
+#: modules/products-pro/Variable.php:131
+msgid "A variation does not match the attributes you chose."
+msgstr "একটি ভ্যারিয়েশন আপনার বেছে নেওয়া অ্যাট্রিবিউটের সাথে মেলে না।"
+
+#: modules/products-pro/Variable.php:138 modules/products/Create.php:108
+#: modules/products/Edit.php:313 modules/products/Rest.php:206
+msgid "Enter a price as a number, like 250 or 99.50."
+msgstr "দাম সংখ্যায় লিখুন, যেমন 250 বা 99.50।"
+
+#: modules/products-pro/Variable.php:144 modules/products/Create.php:111
+#: modules/products/Edit.php:316 modules/products/Rest.php:209
+msgid "The sale price must be lower than the regular price."
+msgstr "ছাড়ের দাম অবশ্যই নিয়মিত দামের চেয়ে কম হতে হবে।"
+
+#: modules/products-pro/Variable.php:150 modules/products/Create.php:121
+#: modules/products/Edit.php:210
+msgid "Another product already uses this SKU."
+msgstr "আরেকটি পণ্য ইতিমধ্যে এই SKU ব্যবহার করছে।"
+
+#: modules/products/Create.php:53
+msgid "You are not allowed to add products."
+msgstr "পণ্য যোগ করার অনুমতি আপনার নেই।"
+
+#: modules/products/Create.php:87 modules/products/Edit.php:201
+msgid "Enter the product name (up to 200 characters)."
+msgstr "পণ্যের নাম লিখুন (সর্বোচ্চ ২০০ অক্ষর)।"
+
+#: modules/products/Create.php:94
+msgid "Products with variations are part of StoreCockpit Pro."
+msgstr "ভ্যারিয়েশনসহ পণ্য StoreCockpit Pro-র অংশ।"
+
+#: modules/products/Create.php:116 modules/products/Edit.php:218
+#: modules/products/Rest.php:156
+msgid "This status is not allowed here."
+msgstr "এখানে এই স্ট্যাটাস চলবে না।"
+
+#: modules/products/Create.php:132 modules/products/Edit.php:335
+#: modules/products/Rest.php:168
+msgid "Unknown stock status."
+msgstr "অজানা স্টক স্ট্যাটাস।"
+
+#: modules/products/Create.php:146 modules/products/Create.php:151
+#: modules/products/Edit.php:233 modules/products/Edit.php:241
+msgid "Choose an image from the media library."
+msgstr "মিডিয়া লাইব্রেরি থেকে একটি ছবি বেছে নিন।"
+
+#: modules/products/Create.php:217 modules/products/Edit.php:355
+msgid "A category or brand you chose does not exist any more."
+msgstr "আপনার বেছে নেওয়া ক্যাটাগরি বা ব্র্যান্ড আর নেই।"
+
+#: modules/products/Edit.php:61
+msgid "You are not allowed to delete this product."
+msgstr "এই পণ্য মোছার অনুমতি আপনার নেই।"
+
+#: modules/products/Edit.php:78
+msgid "You are not allowed to edit this product."
+msgstr "এই পণ্য সম্পাদনার অনুমতি আপনার নেই।"
+
+#: modules/products/Edit.php:95 modules/products/Edit.php:124
+#: modules/products/Rest.php:138 modules/stock/Rest.php:112
+msgid "This product does not exist."
+msgstr "এই পণ্যটি নেই।"
+
+#: modules/products/Edit.php:99
+msgid ""
+"The trash is turned off on this site, so products cannot be removed from "
+"here."
+msgstr "এই সাইটে ট্র্যাশ বন্ধ করা আছে, তাই এখান থেকে পণ্য সরানো যাবে না।"
+
+#: modules/products/Edit.php:105
+msgid "The product could not be moved to the trash."
+msgstr "পণ্যটি ট্র্যাশে সরানো যায়নি।"
+
+#: modules/products/Module.php:25
+msgid ""
+"Find products and change price, stock and visibility without leaving the "
+"list."
+msgstr "তালিকা না ছেড়েই পণ্য খুঁজুন এবং দাম, স্টক ও দৃশ্যমানতা বদলান।"
+
+#: modules/products/Module.php:41
+msgid "All products"
+msgstr "সব পণ্য"
+
+#: modules/products/Module.php:46 modules/products/Module.php:107
+msgid "Add product"
+msgstr "পণ্য যোগ করুন"
+
+#: modules/products/Module.php:56 modules/products/Module.php:98
+msgid "Brand"
+msgstr "ব্র্যান্ড"
+
+#: modules/products/Module.php:67
+msgid "Search by name or SKU"
+msgstr "নাম বা SKU দিয়ে খুঁজুন"
+
+#: modules/products/Module.php:68
+msgid "No products found."
+msgstr "কোনো পণ্য পাওয়া যায়নি।"
+
+#: modules/products/Module.php:74
+msgid "Price"
+msgstr "দাম"
+
+#: modules/products/Module.php:75
+msgid "Sale"
+msgstr "ছাড়ের দাম"
+
+#: modules/products/Module.php:76
+msgid "+ Sale price"
+msgstr "+ ছাড়ের দাম"
+
+#: modules/products/Module.php:77
+msgid "No price"
+msgstr "দাম নেই"
+
+#: modules/products/Module.php:79
+msgid "Quantity is not tracked"
+msgstr "পরিমাণ গণনা করা হয় না"
+
+#: modules/products/Module.php:83
+msgid "Show variations"
+msgstr "ভ্যারিয়েশন দেখান"
+
+#: modules/products/Module.php:84
+msgid "Hide variations"
+msgstr "ভ্যারিয়েশন লুকান"
+
+#: modules/products/Module.php:85
+msgid "Prices are set on each variation."
+msgstr "দাম প্রতিটি ভ্যারিয়েশনে ঠিক করা হয়।"
+
+#: modules/products/Module.php:90
+msgid "Product name"
+msgstr "পণ্যের নাম"
+
+#: modules/products/Module.php:91
+msgid "Sale price"
+msgstr "ছাড়ের দাম"
+
+#: modules/products/Module.php:92
+msgid "SKU (optional)"
+msgstr "SKU (ঐচ্ছিক)"
+
+#: modules/products/Module.php:93
+msgid "Track the quantity in stock"
+msgstr "স্টকে থাকা পরিমাণ গণনা করুন"
+
+#: modules/products/Module.php:94
+msgid "Quantity in stock"
+msgstr "স্টকে থাকা পরিমাণ"
+
+#: modules/products/Module.php:95
+msgid "Stock status"
+msgstr "স্টক স্ট্যাটাস"
+
+#: modules/products/Module.php:96
+msgid "Visibility"
+msgstr "দৃশ্যমানতা"
+
+#: modules/products/Module.php:99
+msgid "None yet. Add some under Category."
+msgstr "এখনো কিছু নেই। ক্যাটাগরি থেকে যোগ করুন।"
+
+#: modules/products/Module.php:100
+msgid "Short description"
+msgstr "সংক্ষিপ্ত বিবরণ"
+
+#: modules/products/Module.php:101
+msgid "Product image"
+msgstr "পণ্যের ছবি"
+
+#: modules/products/Module.php:102
+msgid "Choose image"
+msgstr "ছবি বেছে নিন"
+
+#: modules/products/Module.php:103
+msgid "Change image"
+msgstr "ছবি বদলান"
+
+#: modules/products/Module.php:104
+msgid "Remove image"
+msgstr "ছবি সরান"
+
+#: modules/products/Module.php:105 modules/receipts/Module.php:81
+msgid "The media library could not be opened. Reload the page and try again."
+msgstr "মিডিয়া লাইব্রেরি খোলা যায়নি। পাতাটি রিলোড করে আবার চেষ্টা করুন।"
+
+#: modules/products/Module.php:106
+msgid "Add a product: its name, price, stock, pictures and categories."
+msgstr "একটি পণ্য যোগ করুন: নাম, দাম, স্টক, ছবি ও ক্যাটেগরি।"
+
+#: modules/products/Module.php:108 modules/products/Module.php:159
+msgid "Edit"
+msgstr "এডিট"
+
+#: modules/products/Module.php:109
+msgid "Save changes"
+msgstr "পরিবর্তন সংরক্ষণ করুন"
+
+#: modules/products/Module.php:110
+msgid "Product saved"
+msgstr "পণ্য সংরক্ষিত হয়েছে"
+
+#: modules/products/Module.php:111
+msgid "Description"
+msgstr "বিবরণ"
+
+#: modules/products/Module.php:112
+msgid "View in the shop"
+msgstr "শপে দেখুন"
+
+#: modules/products/Module.php:113
+msgid ""
+"This product has variations. Change the price and stock of each variation in "
+"the products list."
+msgstr ""
+"এই পণ্যের ভ্যারিয়েশন আছে। প্রতিটি ভ্যারিয়েশনের দাম ও স্টক পণ্যের তালিকা থেকে বদলান।"
+
+#: modules/products/Module.php:114
+msgid "Gallery images"
+msgstr "গ্যালারির ছবি"
+
+#: modules/products/Module.php:115
+msgid "Add images"
+msgstr "ছবি যোগ করুন"
+
+#: modules/products/Module.php:116
+msgid ""
+"More pictures shown under the main one. Use the arrows to change the order."
+msgstr "প্রধান ছবির নিচে দেখানো আরও ছবি। ক্রম বদলাতে তীর ব্যবহার করুন।"
+
+#: modules/products/Module.php:117
+msgid "Move earlier"
+msgstr "আগে সরান"
+
+#: modules/products/Module.php:118
+msgid "Move later"
+msgstr "পরে সরান"
+
+#: modules/products/Module.php:120
+msgid "Move this product to the trash?"
+msgstr "এই পণ্য ট্র্যাশে পাঠাবেন?"
+
+#: modules/products/Module.php:121
+msgid ""
+"It leaves your shop right away. You can restore it later in WooCommerce "
+"under Products, Trash."
+msgstr ""
+"এটি সঙ্গে সঙ্গে আপনার শপ থেকে সরে যাবে। পরে WooCommerce-এর পণ্য, ট্র্যাশ থেকে "
+"ফিরিয়ে আনতে পারবেন।"
+
+#: modules/products/Module.php:122
+msgid "Product moved to the trash"
+msgstr "পণ্য ট্র্যাশে পাঠানো হয়েছে"
+
+#: modules/products/Module.php:123
+msgid "Products per page"
+msgstr "প্রতি পেজে পণ্য"
+
+#: modules/products/Module.php:124
+msgid "Product added"
+msgstr "পণ্য যোগ হয়েছে"
+
+#: modules/products/Module.php:125
+msgid "Add another"
+msgstr "আরেকটি যোগ করুন"
+
+#: modules/products/Module.php:126
+msgid "Open the full editor"
+msgstr "পূর্ণ এডিটর খুলুন"
+
+#: modules/products/Module.php:127
+msgid "See all products"
+msgstr "সব পণ্য দেখুন"
+
+#: modules/products/Module.php:128
+msgid "Enter the product name first."
+msgstr "আগে পণ্যের নাম লিখুন।"
+
+#: modules/products/Module.php:130
+msgid "Add category"
+msgstr "ক্যাটাগরি যোগ করুন"
+
+#: modules/products/Module.php:131
+msgid "Add brand"
+msgstr "ব্র্যান্ড যোগ করুন"
+
+#: modules/products/Module.php:132
+msgid "Edit category"
+msgstr "ক্যাটাগরি এডিট করুন"
+
+#: modules/products/Module.php:133
+msgid "Edit brand"
+msgstr "ব্র্যান্ড এডিট করুন"
+
+#: modules/products/Module.php:134
+msgid "Name"
+msgstr "নাম"
+
+#: modules/products/Module.php:135
+msgid "Link name (optional)"
+msgstr "লিংকের নাম (ঐচ্ছিক)"
+
+#: modules/products/Module.php:136
+msgid ""
+"The short form used in web addresses. Leave empty to make it from the name."
+msgstr "ওয়েব ঠিকানায় ব্যবহৃত ছোট রূপ। নাম থেকে বানাতে ফাঁকা রাখুন।"
+
+#: modules/products/Module.php:137
+msgid "Parent"
+msgstr "প্যারেন্ট"
+
+#: modules/products/Module.php:138
+msgid "None (top level)"
+msgstr "কিছু না (সবার ওপরে)"
+
+#: modules/products/Module.php:139
+msgid "Description (optional)"
+msgstr "বিবরণ (ঐচ্ছিক)"
+
+#. translators: %s: number of products
+#: modules/products/Module.php:141
+msgid "%s products"
+msgstr "%sটি পণ্য"
+
+#: modules/products/Module.php:142
+msgid "1 product"
+msgstr "১টি পণ্য"
+
+#: modules/products/Module.php:143
+msgid "No categories yet."
+msgstr "এখনো কোনো ক্যাটাগরি নেই।"
+
+#: modules/products/Module.php:144
+msgid "No brands yet."
+msgstr "এখনো কোনো ব্র্যান্ড নেই।"
+
+#: modules/products/Module.php:145
+msgid ""
+"Brands are not available on this store. They come with WooCommerce 9.6 or "
+"newer."
+msgstr "এই স্টোরে ব্র্যান্ড পাওয়া যায় না। এটি WooCommerce 9.6 বা নতুন সংস্করণে থাকে।"
+
+#: modules/products/Module.php:146
+msgid "Default"
+msgstr "ডিফল্ট"
+
+#: modules/products/Module.php:147
+msgid "Delete this?"
+msgstr "এটি মুছবেন?"
+
+#: modules/products/Module.php:148
+msgid "The products in it are not deleted. They just lose this one."
+msgstr "এর ভেতরের পণ্যগুলো মুছে যাবে না। শুধু এটি তাদের থেকে বাদ যাবে।"
+
+#: modules/products/Module.php:149
+msgid "Delete"
+msgstr "মুছুন"
+
+#: modules/products/Module.php:150
+msgid "Deleted"
+msgstr "মুছে ফেলা হয়েছে"
+
+#: modules/products/Module.php:152
+msgid "Categories per page"
+msgstr "প্রতি পেজে ক্যাটেগরি"
+
+#: modules/products/Module.php:153
+msgid "Brands per page"
+msgstr "প্রতি পেজে ব্র্যান্ড"
+
+#: modules/products/Module.php:154
+msgid "Previous"
+msgstr "আগের"
+
+#: modules/products/Module.php:155
+msgid "Next"
+msgstr "পরের"
+
+#: modules/products/Module.php:156
+msgid "Pages"
+msgstr "পেজ"
+
+#. translators: 1: first number on the page, 2: last number on the page, 3: total
+#: modules/products/Module.php:158
+msgid "Showing %1$s–%2$s of %3$s"
+msgstr "%3$s-এর মধ্যে %1$s–%2$s দেখানো হচ্ছে"
+
+#: modules/products/Rest.php:165
+msgid "This product tracks quantity, so its stock status follows the quantity."
+msgstr "এই পণ্যের পরিমাণ গণনা হয়, তাই স্টক স্ট্যাটাস পরিমাণ অনুযায়ী ঠিক হয়।"
+
+#: modules/products/Rest.php:175 modules/stock/Rest.php:115
+msgid "This product does not track quantity."
+msgstr "এই পণ্যের পরিমাণ গণনা করা হয় না।"
+
+#: modules/products/Rest.php:199
+msgid "Change prices on the variations of this product."
+msgstr "এই পণ্যের দাম বদলাতে ভ্যারিয়েশনগুলোতে যান।"
+
+#: modules/products/Terms.php:140
+msgid "This is not available on this store."
+msgstr "এই স্টোরে এটি পাওয়া যায় না।"
+
+#: modules/products/Terms.php:210 modules/products/Terms.php:241
+msgid "This does not exist any more."
+msgstr "এটি আর নেই।"
+
+#: modules/products/Terms.php:244
+msgid "This is the default one and cannot be deleted."
+msgstr "এটি ডিফল্ট, তাই মোছা যাবে না।"
+
+#: modules/products/Terms.php:281
+msgid "The parent you chose does not exist."
+msgstr "আপনার বেছে নেওয়া প্যারেন্ট নেই।"
+
+#: modules/products/Terms.php:284
+msgid "Something cannot sit under itself."
+msgstr "কোনো কিছু নিজের নিচে থাকতে পারে না।"
+
+#: modules/receipts-pro/BulkPrint.php:72
+msgid "There is nothing to print."
+msgstr "প্রিন্ট করার মতো কিছু নেই।"
+
+#: modules/receipts-pro/BulkPrint.php:88
+msgid "Print receipts"
+msgstr "রসিদ প্রিন্ট"
+
+#: modules/receipts-pro/Module.php:54
+msgid "Thermal receipt (80 mm)"
+msgstr "থার্মাল রসিদ (৮০ মিমি)"
+
+#. translators: %s: maximum number of orders
+#: modules/receipts-pro/Rest.php:82
+msgid "Choose between 1 and %s orders."
+msgstr "১ থেকে %sটির মধ্যে অর্ডার বাছুন।"
+
+#: modules/receipts-pro/Rest.php:86
+msgid "Unknown receipt type."
+msgstr "অজানা রসিদের ধরন।"
+
+#. translators: %s: order number
+#: modules/receipts-pro/templates/thermal.php:25
+msgid "Receipt #%s"
+msgstr "রসিদ #%s"
+
+#: modules/receipts/Module.php:24 modules/receipts/Module.php:38
+msgid "Receipts"
+msgstr "রসিদ"
+
+#: modules/receipts/Module.php:28
+msgid "Print an invoice or packing slip for any order in one tap."
+msgstr "যেকোনো অর্ডারের ইনভয়েস বা প্যাকিং স্লিপ এক ট্যাপেই প্রিন্ট করুন।"
+
+#: modules/receipts/Module.php:69
+msgid "These details appear at the top of every invoice and packing slip."
+msgstr "এই তথ্যগুলো প্রতিটি ইনভয়েস ও প্যাকিং স্লিপের ওপরে দেখা যাবে।"
+
+#: modules/receipts/Module.php:70
+msgid "Store name"
+msgstr "দোকানের নাম"
+
+#: modules/receipts/Module.php:74
+msgid "Footer note"
+msgstr "নিচের নোট"
+
+#: modules/receipts/Module.php:75
+msgid "For example: thank you, return policy, or a website address."
+msgstr "যেমন: ধন্যবাদ, ফেরত নীতি, বা ওয়েবসাইটের ঠিকানা।"
+
+#: modules/receipts/Module.php:76
+msgid "Logo"
+msgstr "লোগো"
+
+#: modules/receipts/Module.php:77
+msgid "Choose logo"
+msgstr "লোগো বেছে নিন"
+
+#: modules/receipts/Module.php:78
+msgid "Change logo"
+msgstr "লোগো বদলান"
+
+#: modules/receipts/Module.php:79
+msgid "Remove logo"
+msgstr "লোগো সরান"
+
+#. translators: %s: order number
+#: modules/receipts/templates/invoice.php:25
+msgid "Invoice #%s"
+msgstr "ইনভয়েস #%s"
+
+#: modules/receipts/templates/invoice.php:54
+msgid "Bill to"
+msgstr "বিল পাঠানোর ঠিকানা"
+
+#: modules/receipts/templates/invoice.php:71
+#: modules/receipts/templates/packing-slip.php:73
+msgid "Item"
+msgstr "পণ্য"
+
+#. translators: %s: order number
+#: modules/receipts/templates/packing-slip.php:26
+msgid "Packing slip #%s"
+msgstr "প্যাকিং স্লিপ #%s"
+
+#: modules/receipts/templates/packing-slip.php:54
+msgid "Deliver to"
+msgstr "ডেলিভারির ঠিকানা"
+
+#: modules/shipping/CourierService.php:25
+msgid "This courier is not available."
+msgstr "এই কুরিয়ারটি পাওয়া যাচ্ছে না।"
+
+#: modules/shipping/CourierService.php:28
+msgid "This courier is not set up yet. Add its keys first."
+msgstr "এই কুরিয়ার এখনো সেট আপ করা হয়নি। আগে এর কী (key) যোগ করুন।"
+
+#: modules/shipping/CourierService.php:31
+#: modules/shipping/CourierService.php:43
+msgid "This order is already sent to a courier."
+msgstr "এই অর্ডার ইতিমধ্যে কুরিয়ারে পাঠানো হয়েছে।"
+
+#: modules/shipping/CourierService.php:36
+msgid "This order is being sent right now. Please wait a moment."
+msgstr "এই অর্ডারটি এখনই পাঠানো হচ্ছে। একটু অপেক্ষা করুন।"
+
+#. translators: 1: courier name, 2: tracking number
+#: modules/shipping/CourierService.php:71
+msgid "Sent to %1$s. Tracking: %2$s"
+msgstr "%1$s-এ পাঠানো হয়েছে। ট্র্যাকিং: %2$s"
+
+#: modules/shipping/CourierService.php:88 modules/shipping/ManualCourier.php:76
+msgid "This courier cannot be tracked from here."
+msgstr "এখান থেকে এই কুরিয়ার ট্র্যাক করা যায় না।"
+
+#: modules/shipping/CourierService.php:112
+msgid "This order is not sent to a courier."
+msgstr "এই অর্ডার কুরিয়ারে পাঠানো হয়নি।"
+
+#. translators: %s: courier name
+#: modules/shipping/CourierService.php:127
+msgid "Courier booking removed (%s)."
+msgstr "কুরিয়ার বুকিং সরানো হয়েছে (%s)।"
+
+#: modules/shipping/DistrictMethod.php:24
+msgid "StoreCockpit delivery charge"
+msgstr "StoreCockpit ডেলিভারি চার্জ"
+
+#: modules/shipping/DistrictMethod.php:25
+msgid ""
+"Delivery charge by region. Set the charges in the StoreCockpit panel under "
+"Delivery."
+msgstr ""
+"অঞ্চল অনুযায়ী ডেলিভারি চার্জ। চার্জগুলো StoreCockpit প্যানেলের ডেলিভারি অংশে ঠিক "
+"করুন।"
+
+#: modules/shipping/ManualCourier.php:22
+msgid "Other courier (enter tracking number)"
+msgstr "অন্য কুরিয়ার (ট্র্যাকিং নম্বর দিন)"
+
+#: modules/shipping/ManualCourier.php:33
+msgid "Courier name"
+msgstr "কুরিয়ারের নাম"
+
+#: modules/shipping/ManualCourier.php:39
+msgid "Tracking or consignment number"
+msgstr "ট্র্যাকিং বা কনসাইনমেন্ট নম্বর"
+
+#: modules/shipping/ManualCourier.php:45
+msgid "Tracking link (optional)"
+msgstr "ট্র্যাকিং লিংক (ঐচ্ছিক)"
+
+#: modules/shipping/ManualCourier.php:58
+msgid "Enter the courier name and the tracking number."
+msgstr "কুরিয়ারের নাম ও ট্র্যাকিং নম্বর দিন।"
+
+#: modules/shipping/ManualCourier.php:67
+msgid "Sent"
+msgstr "পাঠানো হয়েছে"
+
+#: modules/shipping/Module.php:23
+msgid "Delivery and couriers"
+msgstr "ডেলিভারি ও কুরিয়ার"
+
+#: modules/shipping/Module.php:27
+msgid "Delivery charge by region, and sending orders to a courier."
+msgstr "অঞ্চল অনুযায়ী ডেলিভারি চার্জ, আর অর্ডার কুরিয়ারে পাঠানো।"
+
+#: modules/shipping/Module.php:37
+msgid "Delivery"
+msgstr "ডেলিভারি"
+
+#: modules/shipping/Module.php:48
+msgid ""
+"Not set up yet. Customers will not see this delivery charge until you save "
+"it below."
+msgstr ""
+"এখনো সেট আপ করা হয়নি। নিচে সংরক্ষণ না করা পর্যন্ত গ্রাহকরা এই ডেলিভারি চার্জ "
+"দেখবেন না।"
+
+#. translators: %s: shipping zone name(s)
+#: modules/shipping/Module.php:50
+msgid "Switched on in the shipping zone: %s"
+msgstr "শিপিং জোনে চালু আছে: %s"
+
+#: modules/shipping/Module.php:51
+msgid ""
+"It is not switched on in any WooCommerce shipping zone yet, so customers "
+"cannot choose it."
+msgstr ""
+"এটি এখনো কোনো WooCommerce শিপিং জোনে চালু করা হয়নি, তাই গ্রাহকরা এটি বেছে নিতে "
+"পারবেন না।"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:53
+msgid "Switch it on for %s"
+msgstr "%s-এর জন্য চালু করুন"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:55
+msgid "Switch on for %s?"
+msgstr "%s-এর জন্য চালু করবেন?"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:57
+msgid ""
+"This adds the delivery charge to the shipping zone that covers %s (a zone "
+"with no regions covers everywhere), and creates a zone for it only if there "
+"is none. Your other shipping methods are not changed, so they may still "
+"appear at checkout until you switch them off in WooCommerce."
+msgstr ""
+"এটি %s-কে কভার করে এমন শিপিং জোনে ডেলিভারি চার্জ যোগ করে (কোনো অঞ্চল না দেওয়া "
+"জোন সব জায়গা কভার করে), আর কোনোটি না থাকলে তার জন্য একটি জোন বানায়। আপনার অন্য "
+"শিপিং পদ্ধতি বদলায় না, তাই WooCommerce থেকে বন্ধ না করা পর্যন্ত সেগুলো চেকআউটে "
+"দেখা যেতে পারে।"
+
+#: modules/shipping/Module.php:58
+msgid "Switch on"
+msgstr "চালু করুন"
+
+#. translators: %s: shipping zone name
+#: modules/shipping/Module.php:60
+msgid "Switched on in zone: %s"
+msgstr "জোনে চালু করা হয়েছে: %s"
+
+#. translators: %s: names of other shipping methods
+#: modules/shipping/Module.php:62
+msgid ""
+"These other methods are also on in that zone: %s. Customers may see them too."
+msgstr "সেই জোনে এই অন্য পদ্ধতিগুলোও চালু আছে: %s। গ্রাহকরা এগুলোও দেখতে পারেন।"
+
+#: modules/shipping/Module.php:63
+msgid "Open WooCommerce shipping settings"
+msgstr "WooCommerce শিপিং সেটিংস খুলুন"
+
+#: modules/shipping/Module.php:64
+msgid "Charges"
+msgstr "চার্জ"
+
+#: modules/shipping/Module.php:65
+msgid "Name shown at checkout"
+msgstr "চেকআউটে দেখানো নাম"
+
+#: modules/shipping/Module.php:66
+msgid "Charge for all other regions"
+msgstr "বাকি সব অঞ্চলের জন্য চার্জ"
+
+#. translators: %s: amount with currency symbol
+#: modules/shipping/Module.php:68
+msgid "Free from %s"
+msgstr "%s থেকে ফ্রি"
+
+#: modules/shipping/Module.php:69
+msgid "Free delivery when the order is at least (0 = never)"
+msgstr "অর্ডার কমপক্ষে এত টাকার হলে ডেলিভারি ফ্রি (0 = কখনো না)"
+
+#: modules/shipping/Module.php:70
+msgid "Areas with their own charge"
+msgstr "নিজস্ব চার্জের এলাকা"
+
+#: modules/shipping/Module.php:71
+msgid "Example: an area for the capital city with its own, lower charge."
+msgstr "উদাহরণ: রাজধানী শহরের জন্য নিজস্ব, কম চার্জের একটি এলাকা।"
+
+#: modules/shipping/Module.php:72
+msgid "Area name"
+msgstr "এলাকার নাম"
+
+#: modules/shipping/Module.php:73
+msgid "Charge"
+msgstr "চার্জ"
+
+#: modules/shipping/Module.php:74
+msgid "Regions"
+msgstr "অঞ্চল"
+
+#: modules/shipping/Module.php:75
+msgid "Choose regions"
+msgstr "অঞ্চল বেছে নিন"
+
+#: modules/shipping/Module.php:76
+msgid "None chosen"
+msgstr "কিছু বাছা হয়নি"
+
+#. translators: %s: number of regions
+#: modules/shipping/Module.php:78
+msgid "%s regions"
+msgstr "%sটি অঞ্চল"
+
+#: modules/shipping/Module.php:79
+msgid "Search regions"
+msgstr "অঞ্চল খুঁজুন"
+
+#. translators: %s: name of the area that already has this region
+#: modules/shipping/Module.php:81
+msgid "In: %s"
+msgstr "এতে আছে: %s"
+
+#: modules/shipping/Module.php:82
+msgid "Done"
+msgstr "হয়েছে"
+
+#: modules/shipping/Module.php:83
+msgid "+ Add an area"
+msgstr "+ একটি এলাকা যোগ করুন"
+
+#: modules/shipping/Module.php:84
+msgid "Remove area"
+msgstr "এলাকা সরান"
+
+#: modules/shipping/Module.php:86
+msgid "New area"
+msgstr "নতুন এলাকা"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:88
+msgid "This charge is only offered for addresses in %s."
+msgstr "এই চার্জ শুধু %s-এর ঠিকানার জন্য দেওয়া হয়।"
+
+#: modules/shipping/Module.php:90
+msgid "Customers in this country are offered this delivery charge."
+msgstr "এই দেশের গ্রাহকদের এই ডেলিভারি চার্জ দেওয়া হয়।"
+
+#: modules/shipping/Module.php:91
+msgid ""
+"This country has no states or provinces to choose from, so the charge above "
+"applies to the whole country."
+msgstr ""
+"এই দেশে বেছে নেওয়ার মতো রাজ্য বা প্রদেশ নেই, তাই ওপরের চার্জ পুরো দেশের জন্য "
+"প্রযোজ্য।"
+
+#: modules/shipping/Module.php:92
+msgid ""
+"The regions of your areas were cleared because they belong to the other "
+"country. Choose them again."
+msgstr ""
+"আপনার এলাকাগুলোর অঞ্চল মুছে ফেলা হয়েছে, কারণ সেগুলো অন্য দেশের। আবার বেছে নিন।"
+
+#: modules/shipping/Module.php:93
+msgid "Shipping zones"
+msgstr "শিপিং জোন"
+
+#: modules/shipping/Module.php:94
+msgid ""
+"WooCommerce shows customers the shipping methods of the first zone that "
+"matches their address. A zone is a set of countries or regions."
+msgstr ""
+"WooCommerce গ্রাহকদের ঠিকানার সাথে মেলে এমন প্রথম জোনের শিপিং পদ্ধতিগুলো দেখায়। "
+"জোন হলো কয়েকটি দেশ বা অঞ্চলের একটি দল।"
+
+#: modules/shipping/Module.php:95
+msgid "+ Add a shipping zone"
+msgstr "+ শিপিং জোন যোগ করুন"
+
+#: modules/shipping/Module.php:96
+msgid "Zone name"
+msgstr "জোনের নাম"
+
+#: modules/shipping/Module.php:97
+msgid "Zone regions"
+msgstr "জোনের অঞ্চল"
+
+#: modules/shipping/Module.php:98
+msgid "Search for a continent, country or region"
+msgstr "মহাদেশ, দেশ বা অঞ্চল খুঁজুন"
+
+#: modules/shipping/Module.php:99
+msgid "Continent"
+msgstr "মহাদেশ"
+
+#: modules/shipping/Module.php:100
+msgid "Every country"
+msgstr "সব দেশ"
+
+#. translators: %s: name of the place
+#: modules/shipping/Module.php:102
+msgid "Remove %s"
+msgstr "%s সরান"
+
+#: modules/shipping/Module.php:103
+msgid "Limit to specific ZIP/postcodes"
+msgstr "নির্দিষ্ট পোস্টকোডে সীমিত করুন"
+
+#: modules/shipping/Module.php:104
+msgid "ZIP/postcodes"
+msgstr "পোস্টকোড"
+
+#: modules/shipping/Module.php:105
+msgid ""
+"One per line. Wildcards (CB23*) and numeric ranges (90210...99000) work."
+msgstr ""
+"প্রতি লাইনে একটি। ওয়াইল্ডকার্ড (CB23*) ও সংখ্যার পরিসর (90210...99000) কাজ করে।"
+
+#: modules/shipping/Module.php:106
+msgid "Offer the delivery charge in this zone"
+msgstr "এই জোনে ডেলিভারি চার্জ দিন"
+
+#: modules/shipping/Module.php:107
+msgid "Add zone"
+msgstr "জোন যোগ করুন"
+
+#: modules/shipping/Module.php:108
+msgid "Move zone up"
+msgstr "জোন ওপরে নিন"
+
+#: modules/shipping/Module.php:109
+msgid "Move zone down"
+msgstr "জোন নিচে নিন"
+
+#: modules/shipping/Module.php:110
+msgid "Use the arrows to change which zone is checked first."
+msgstr "কোন জোন আগে যাচাই হবে তা বদলাতে তীর ব্যবহার করুন।"
+
+#: modules/shipping/Module.php:111
+msgid "Zone order saved"
+msgstr "জোনের ক্রম সংরক্ষিত হয়েছে"
+
+#: modules/shipping/Module.php:112
+msgid "Edit shipping zone"
+msgstr "শিপিং জোন সম্পাদনা"
+
+#: modules/shipping/Module.php:113
+msgid "Save zone"
+msgstr "জোন সংরক্ষণ করুন"
+
+#: modules/shipping/Module.php:114
+msgid "Shipping zone saved"
+msgstr "শিপিং জোন সংরক্ষিত হয়েছে"
+
+#: modules/shipping/Module.php:115
+msgid "Delete zone"
+msgstr "জোন মুছুন"
+
+#: modules/shipping/Module.php:116
+msgid "Delete this shipping zone?"
+msgstr "এই শিপিং জোন মুছবেন?"
+
+#: modules/shipping/Module.php:117
+msgid ""
+"Its shipping methods go with it, and customers whose address matched it are "
+"offered the next zone that matches."
+msgstr ""
+"এর শিপিং পদ্ধতিগুলোও সাথে মুছে যাবে, আর যাদের ঠিকানা এর সাথে মিলত তাদের পরের "
+"মিলে যাওয়া জোন দেওয়া হবে।"
+
+#: modules/shipping/Module.php:118
+msgid "Shipping zone deleted"
+msgstr "শিপিং জোন মুছে ফেলা হয়েছে"
+
+#: modules/shipping/Module.php:119
+msgid ""
+"This zone covers every place no other zone covers. Only its delivery charge "
+"can be switched here."
+msgstr ""
+"এই জোন সেই সব জায়গা ধরে যা অন্য কোনো জোন ধরে না। এখানে শুধু এর ডেলিভারি চার্জ "
+"চালু বা বন্ধ করা যায়।"
+
+#: modules/shipping/Module.php:120
+msgid "Shipping zone added"
+msgstr "শিপিং জোন যোগ হয়েছে"
+
+#: modules/shipping/Module.php:121
+msgid "No shipping methods yet"
+msgstr "এখনো কোনো শিপিং পদ্ধতি নেই"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:123
+msgid ""
+"The delivery charge is only offered for %s, so it will not appear in this "
+"zone."
+msgstr "ডেলিভারি চার্জ শুধু %s-এর জন্য দেওয়া হয়, তাই এই জোনে এটি দেখা যাবে না।"
+
+#: modules/shipping/Module.php:124
+msgid "Couriers"
+msgstr "কুরিয়ার"
+
+#: modules/shipping/Module.php:125
+msgid ""
+"Open an order to send it to a courier. Add-on plugins can offer automatic "
+"booking with courier services."
+msgstr ""
+"কুরিয়ারে পাঠাতে একটি অর্ডার খুলুন। অ্যাড-অন প্লাগইন কুরিয়ার সেবার সাথে স্বয়ংক্রিয় "
+"বুকিং দিতে পারে।"
+
+#: modules/shipping/Module.php:180 modules/shipping/Module.php:196
+msgid "Courier"
+msgstr "কুরিয়ার"
+
+#: modules/shipping/Module.php:184
+msgid "Tracking"
+msgstr "ট্র্যাকিং"
+
+#: modules/shipping/Module.php:203
+msgid "Check courier status"
+msgstr "কুরিয়ারের অবস্থা দেখুন"
+
+#: modules/shipping/Module.php:213
+msgid "Cancel at courier"
+msgstr "কুরিয়ারে বাতিল করুন"
+
+#: modules/shipping/Module.php:213
+msgid "Remove courier details"
+msgstr "কুরিয়ারের তথ্য সরান"
+
+#: modules/shipping/Module.php:220
+msgid "Cancel this parcel?"
+msgstr "এই পার্সেল বাতিল করবেন?"
+
+#: modules/shipping/Module.php:221
+msgid "The courier will be told to stop this delivery."
+msgstr "কুরিয়ারকে এই ডেলিভারি থামাতে বলা হবে।"
+
+#: modules/shipping/Module.php:222
+msgid "Cancel parcel"
+msgstr "পার্সেল বাতিল করুন"
+
+#: modules/shipping/Module.php:234
+msgid "Add courier tracking"
+msgstr "কুরিয়ারের ট্র্যাকিং যোগ করুন"
+
+#. translators: %s: courier name
+#: modules/shipping/Module.php:234
+msgid "Send to %s"
+msgstr "%s-এ পাঠান"
+
+#. translators: %s: courier name
+#: modules/shipping/Module.php:245
+msgid "Send to %s?"
+msgstr "%s-এ পাঠাবেন?"
+
+#. translators: %s: courier name
+#: modules/shipping/Module.php:246
+msgid "The parcel is booked with the courier now. This may cost money."
+msgstr "পার্সেলটি এখনই কুরিয়ারে বুক হবে। এতে টাকা খরচ হতে পারে।"
+
+#: modules/shipping/Module.php:247
+msgid "Send"
+msgstr "পাঠান"
+
+#: modules/shipping/Rates.php:72
+msgid "Delivery charge"
+msgstr "ডেলিভারি চার্জ"
+
+#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:175
+msgid "Choose a country you ship to."
+msgstr "যে দেশে পাঠান সেটি বেছে নিন।"
+
+#: modules/shipping/Rates.php:116
+msgid "Enter charges as numbers, like 60 or 120.50."
+msgstr "চার্জ সংখ্যায় লিখুন, যেমন 60 বা 120.50।"
+
+#: modules/shipping/Rates.php:121
+msgid "Too many areas. Please keep it to 30 or fewer."
+msgstr "অনেক বেশি এলাকা। অনুগ্রহ করে ৩০টি বা তার কম রাখুন।"
+
+#: modules/shipping/Rates.php:125
+msgid "This country has no regions to choose from, so it cannot have areas."
+msgstr "এই দেশে বেছে নেওয়ার মতো অঞ্চল নেই, তাই এলাকা বানানো যাবে না।"
+
+#: modules/shipping/Rates.php:136
+msgid "Give every area a name."
+msgstr "প্রতিটি এলাকার একটি নাম দিন।"
+
+#. translators: %s: area name
+#: modules/shipping/Rates.php:140
+msgid "Enter the charge for \"%s\" as a number."
+msgstr "\"%s\"-এর চার্জ সংখ্যায় লিখুন।"
+
+#. translators: %s: area name
+#: modules/shipping/Rates.php:144
+msgid "Choose at least one region for \"%s\"."
+msgstr "\"%s\"-এর জন্য অন্তত একটি অঞ্চল বেছে নিন।"
+
+#: modules/shipping/Rates.php:149 modules/shipping/ShippingZones.php:284
+msgid "One of the regions is not valid."
+msgstr "একটি অঞ্চল সঠিক নয়।"
+
+#. translators: %s: region name
+#: modules/shipping/Rates.php:153
+msgid "%s is in more than one area. A region can only be in one."
+msgstr "%s একাধিক এলাকায় আছে। একটি অঞ্চল শুধু একটি এলাকায় থাকতে পারে।"
+
+#: modules/shipping/Rates.php:201
+msgid "Free delivery"
+msgstr "ফ্রি ডেলিভারি"
+
+#: modules/shipping/ShippingZones.php:90 modules/shipping/ShippingZones.php:114
+#: modules/shipping/ShippingZones.php:182
+msgid "Everywhere"
+msgstr "সব জায়গা"
+
+#: modules/shipping/ShippingZones.php:250
+msgid "Choose at least one country or region (up to 100)."
+msgstr "অন্তত একটি দেশ বা অঞ্চল বেছে নিন (১০০টি পর্যন্ত)।"
+
+#: modules/shipping/ShippingZones.php:290
+msgid "A postcode is too long."
+msgstr "একটি পোস্টকোড অনেক লম্বা।"
+
+#: modules/shipping/ShippingZones.php:307
+msgid "Give the zone a name."
+msgstr "জোনটির একটি নাম দিন।"
+
+#: modules/shipping/ShippingZones.php:399
+#: modules/shipping/ShippingZones.php:481
+msgid "This zone does not exist."
+msgstr "এই জোন নেই।"
+
+#: modules/shipping/ShippingZones.php:453
+msgid "The list of zones has changed. Reload the page and try again."
+msgstr "জোনের তালিকা বদলে গেছে। পেজ রিলোড করে আবার চেষ্টা করুন।"
+
+#: modules/shipping/ShippingZones.php:476
+msgid "The zone for everywhere else cannot be deleted."
+msgstr "বাকি সব জায়গার জোন মোছা যায় না।"
+
+#: modules/stock-history/Module.php:45
+msgid "No stock changes recorded yet. Changes are recorded from now on."
+msgstr "এখনো কোনো স্টক বদল রেকর্ড হয়নি। এখন থেকে বদলগুলো রেকর্ড হবে।"
+
+#: modules/stock-history/Module.php:49
+msgid "WordPress admin"
+msgstr "WordPress অ্যাডমিন"
+
+#: modules/stock-history/Module.php:51
+msgid "unknown"
+msgstr "অজানা"
+
+#: modules/stock-history/Module.php:53
+msgid "History older than 180 days is removed automatically."
+msgstr "১৮০ দিনের চেয়ে পুরনো ইতিহাস নিজে থেকে মুছে যায়।"
+
+#: modules/stock/Module.php:26
+msgid "See what is running low and change quantities with one tap."
+msgstr "কী কমে আসছে দেখুন এবং এক ট্যাপে পরিমাণ বদলান।"
+
+#: modules/stock/Module.php:54
+msgid "Nothing is running low. Nice."
+msgstr "কিছুই কমে যাচ্ছে না। চমৎকার।"
+
+#: modules/stock/Module.php:55
+msgid "Nothing is out of stock."
+msgstr "কিছুর স্টক শেষ হয়নি।"
+
+#: modules/stock/Module.php:56
+msgid "Warn me when stock is at or below"
+msgstr "স্টক এত বা এর কম হলে আমাকে সতর্ক করুন"
+
+#: modules/stock/Module.php:57
+msgid "units"
+msgstr "টি"
+
+#: modules/stock/Module.php:59
+msgid ""
+"Quantity is not tracked for this product. Turn on stock management in "
+"WooCommerce to use + and −."
+msgstr ""
+"এই পণ্যের পরিমাণ গণনা করা হয় না। + ও − ব্যবহার করতে WooCommerce-এ স্টক "
+"ম্যানেজমেন্ট চালু করুন।"
+
+#: modules/stock/Module.php:60
+msgid "Decrease stock"
+msgstr "স্টক কমান"
+
+#: modules/stock/Module.php:61
+msgid "Increase stock"
+msgstr "স্টক বাড়ান"
+
+#: modules/stock/Rest.php:120
+msgid "Choose how many units to add or remove."
+msgstr "কতটি যোগ বা কমাতে চান তা বেছে নিন।"
+
+#: storecockpit.php:26
+msgid ""
+"StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+"deactivate one of them."
+msgstr "StoreCockpit Lite ও StoreCockpit Pro একসাথে চালু থাকতে পারে না। অনুগ্রহ করে একটি বন্ধ করুন।"
+
+#~ msgid "StoreCockpit – All-in-One Store Manager for WooCommerce"
+#~ msgstr "StoreCockpit – WooCommerce-এর জন্য অল-ইন-ওয়ান স্টোর ম্যানেজার"
+
+#~ msgid ""
+#~ "Run your whole WooCommerce store from one panel, on desktop or phone: "
+#~ "orders, products, stock, receipts, fake-order protection, checkout, "
+#~ "shipping, bulk edit, reports and stock history."
+#~ msgstr ""
+#~ "ডেস্কটপ বা ফোন থেকে একটি প্যানেলেই আপনার পুরো WooCommerce স্টোর চালান: অর্ডার, "
+#~ "পণ্য, স্টক, রসিদ, ভুয়া অর্ডার প্রতিরোধ, চেকআউট, শিপিং, বাল্ক এডিট, রিপোর্ট ও স্টক "
+#~ "হিস্ট্রি।"
+
+#~ msgid "Shop"
+#~ msgstr "শপ"
+
+#~ msgid "SEO"
+#~ msgstr "এসইও"
+
+#~ msgid ""
+#~ "Page titles and descriptions for products, plus the missing details in "
+#~ "product data for Google."
+#~ msgstr ""
+#~ "পণ্যের পাতার শিরোনাম ও বিবরণ, এবং Google-এর জন্য পণ্যের তথ্যে বাদ পড়া অংশ।"
+
+#~ msgid ""
+#~ "%s is active and already handles SEO. This module stays off so the two do "
+#~ "not clash."
+#~ msgstr ""
+#~ "%s সক্রিয় আছে এবং ইতিমধ্যে এসইও সামলাচ্ছে। দুটোর মধ্যে সংঘাত এড়াতে এই মডিউল "
+#~ "বন্ধ থাকে।"
+
+#~ msgid "Page titles and descriptions"
+#~ msgstr "পাতার শিরোনাম ও বিবরণ"
+
+#~ msgid "Use these templates"
+#~ msgstr "এই টেমপ্লেটগুলো ব্যবহার করুন"
+
+#~ msgid ""
+#~ "Many themes add no description at all. Search engines show it under your "
+#~ "link."
+#~ msgstr ""
+#~ "অনেক থিম কোনো বিবরণই দেয় না। সার্চ ইঞ্জিন এটি আপনার লিংকের নিচে দেখায়।"
+
+#~ msgid ""
+#~ "You can use: {title}, {site}, {price}, {category}, {brand}, {sku}, "
+#~ "{excerpt} (products); {title}, {description}, {site} (categories)."
+#~ msgstr ""
+#~ "ব্যবহার করতে পারেন: {title}, {site}, {price}, {category}, {brand}, {sku}, "
+#~ "{excerpt} (পণ্য); {title}, {description}, {site} (ক্যাটাগরি)।"
+
+#~ msgid "Product title"
+#~ msgstr "পণ্যের শিরোনাম"
+
+#~ msgid "Product description"
+#~ msgstr "পণ্যের বিবরণ"
+
+#~ msgid "Category title"
+#~ msgstr "ক্যাটাগরির শিরোনাম"
+
+#~ msgid "Category description"
+#~ msgstr "ক্যাটাগরির বিবরণ"
+
+#~ msgid "Shop page title"
+#~ msgstr "শপ পাতার শিরোনাম"
+
+#~ msgid "Shop page description"
+#~ msgstr "শপ পাতার বিবরণ"
+
+#~ msgid "How it looks now"
+#~ msgstr "এখন যেমন দেখাচ্ছে"
+
+#~ msgid "Switch the templates on and save to see them used."
+#~ msgstr "টেমপ্লেট চালু করে সংরক্ষণ করলে এগুলোর ব্যবহার দেখতে পাবেন।"
+
+#~ msgid "Product data for Google"
+#~ msgstr "Google-এর জন্য পণ্যের তথ্য"
+
+#~ msgid ""
+#~ "WooCommerce already shares name, price, stock and brand. These add "
+#~ "details it leaves out. Only share what is true for your store."
+#~ msgstr ""
+#~ "WooCommerce ইতিমধ্যে নাম, দাম, স্টক ও ব্র্যান্ড জানায়। এগুলো সেই তথ্য যোগ করে যা "
+#~ "সে বাদ দেয়। শুধু আপনার স্টোরের জন্য যা সত্য তা-ই জানান।"
+
+#~ msgid "Say every product is new"
+#~ msgstr "সব পণ্য নতুন বলে জানান"
+
+#~ msgid "Brand for products that have none"
+#~ msgstr "যে পণ্যের ব্র্যান্ড নেই তার জন্য ব্র্যান্ড"
+
+#~ msgid ""
+#~ "Leave empty to add nothing. A store that makes its own products can use "
+#~ "its own name."
+#~ msgstr ""
+#~ "কিছু যোগ না করতে ফাঁকা রাখুন। যে স্টোর নিজের পণ্য বানায় তারা নিজের নাম দিতে "
+#~ "পারে।"
+
+#~ msgid "Share the delivery charge"
+#~ msgstr "ডেলিভারি চার্জ জানান"
+
+#~ msgid "Delivery takes at least (days)"
+#~ msgstr "ডেলিভারিতে কমপক্ষে (দিন)"
+
+#~ msgid "and at most (days)"
+#~ msgstr "এবং সর্বোচ্চ (দিন)"
+
+#~ msgid "Share your return policy"
+#~ msgstr "আপনার ফেরত নীতি জানান"
+
+#~ msgid "Days to return (0 = returns not accepted)"
+#~ msgstr "ফেরত দেওয়ার দিন (0 = ফেরত নেওয়া হয় না)"
+
+#~ msgid "Shop page"
+#~ msgstr "শপ পাতা"
+
+#~ msgid "Expired temporary data (transients)"
+#~ msgstr "মেয়াদোত্তীর্ণ অস্থায়ী ডেটা (ট্রানজিয়েন্ট)"
+
+#~ msgid ""
+#~ "Cached results WordPress and plugins stored for a while and no longer "
+#~ "need."
+#~ msgstr "WordPress ও প্লাগইন কিছু সময়ের জন্য জমিয়ে রাখা যে ফলাফল আর দরকার নেই।"
+
+#~ msgid "Old shopper sessions"
+#~ msgstr "পুরনো ক্রেতা সেশন"
+
+#~ msgid "Carts of visitors who left long ago and whose session has expired."
+#~ msgstr ""
+#~ "যেসব দর্শক অনেক আগে চলে গেছেন এবং যাদের সেশনের মেয়াদ শেষ, তাদের কার্ট।"
+
+#~ msgid "Speed"
+#~ msgstr "গতি"
+
+#~ msgid ""
+#~ "Load fewer WooCommerce files on ordinary pages, and clean out old "
+#~ "temporary data."
+#~ msgstr ""
+#~ "সাধারণ পাতায় কম WooCommerce ফাইল লোড করুন, আর পুরনো অস্থায়ী ডেটা পরিষ্কার করুন।"
+
+#~ msgid ""
+#~ "%s is active. It already has options for this, so the two options below "
+#~ "stay off here to avoid clashing. Use its settings instead."
+#~ msgstr ""
+#~ "%s সক্রিয় আছে। এতে ইতিমধ্যে এর জন্য অপশন আছে, তাই সংঘাত এড়াতে নিচের দুটি অপশন "
+#~ "এখানে বন্ধ থাকে। এর সেটিংসই ব্যবহার করুন।"
+
+#~ msgid "Fewer files on ordinary pages"
+#~ msgstr "সাধারণ পাতায় কম ফাইল"
+
+#~ msgid ""
+#~ "Applies only to normal blog posts and pages that show no products, never "
+#~ "to the front page, shop, cart, checkout or account pages."
+#~ msgstr ""
+#~ "শুধু সাধারণ ব্লগ পোস্ট ও যেসব পাতায় কোনো পণ্য নেই সেগুলোতে প্রযোজ্য। হোম, শপ, "
+#~ "কার্ট, চেকআউট বা অ্যাকাউন্ট পাতায় কখনোই নয়।"
+
+#~ msgid "Stop the cart refresh script"
+#~ msgstr "কার্ট রিফ্রেশ স্ক্রিপ্ট বন্ধ করুন"
+
+#~ msgid "The cart count in your header may not update on those pages."
+#~ msgstr "ওই পাতাগুলোতে হেডারের কার্টের সংখ্যা হালনাগাদ নাও হতে পারে।"
+
+#~ msgid "Do not load WooCommerce styles and scripts"
+#~ msgstr "WooCommerce-এর স্টাইল ও স্ক্রিপ্ট লোড করবেন না"
+
+#~ msgid ""
+#~ "Check a few pages afterwards. Product boxes added by a page builder or "
+#~ "theme on those pages may need these files."
+#~ msgstr ""
+#~ "পরে কয়েকটি পাতা দেখে নিন। ওই পাতায় পেজ বিল্ডার বা থিমের যোগ করা পণ্যের বক্সে "
+#~ "এই ফাইলগুলো লাগতে পারে।"
+
+#~ msgid "Clean up old data"
+#~ msgstr "পুরনো ডেটা পরিষ্কার করুন"
+
+#~ msgid ""
+#~ "Nothing is deleted until you tap the button and confirm. Your orders, "
+#~ "products and customers are never touched."
+#~ msgstr ""
+#~ "বোতাম চেপে নিশ্চিত না করা পর্যন্ত কিছু মোছা হয় না। আপনার অর্ডার, পণ্য ও গ্রাহকে "
+#~ "কখনোই হাত দেওয়া হয় না।"
+
+#~ msgid "Nothing to clean right now."
+#~ msgstr "এখন পরিষ্কার করার মতো কিছু নেই।"
+
+#~ msgid "Clean now"
+#~ msgstr "এখন পরিষ্কার করুন"
+
+#~ msgid "Check again"
+#~ msgstr "আবার দেখুন"
+
+#~ msgid "Delete these items?"
+#~ msgstr "এই জিনিসগুলো মুছবেন?"
+
+#~ msgid ""
+#~ "This removes the temporary data listed. It cannot be undone, but "
+#~ "WordPress makes it again when needed."
+#~ msgstr ""
+#~ "এটি তালিকার অস্থায়ী ডেটা মুছে দেয়। এটি ফেরানো যায় না, তবে দরকার হলে "
+#~ "WordPress আবার বানিয়ে নেয়।"
+
+#~ msgid "Cleaned: %s"
+#~ msgstr "পরিষ্কার হয়েছে: %s"
+
+#~ msgid "%s found"
+#~ msgstr "%s পাওয়া গেছে"
+
+#~ msgid "Checking…"
+#~ msgstr "দেখা হচ্ছে…"

@@ -1,0 +1,3407 @@
+# StoreCockpit es_ES translation. Draft for native review.
+msgid ""
+msgstr ""
+"Project-Id-Version: StoreCockpit\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/storecockpit\n"
+"POT-Creation-Date: 2026-10-20T03:00:19+00:00\n"
+"PO-Revision-Date: 2026-10-05 12:00+0000\n"
+"Last-Translator: StoreCockpit\n"
+"Language-Team: es_ES\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: storecockpit\n"
+
+#. Plugin Name of the plugin
+#: storecockpit.php
+msgid "StoreCockpit Pro – All-in-One Store Manager for WooCommerce"
+msgstr "StoreCockpit Pro – Gestor de tienda todo en uno para WooCommerce"
+
+#. Description of the plugin
+#: storecockpit.php
+msgid ""
+"Run your whole WooCommerce store from one panel, on desktop or phone: "
+"orders, products, stock, receipts, fake-order protection, checkout, "
+"delivery, analytics, bulk edit and stock history."
+msgstr "Gestione toda su tienda WooCommerce desde un solo panel, en el ordenador o el móvil: pedidos, productos, stock, recibos, protección contra pedidos falsos, pago, envío, analítica, edición masiva e historial de stock."
+
+#. Author of the plugin
+#: storecockpit.php modules/stock-history/Module.php:48
+msgid "StoreCockpit"
+msgstr "StoreCockpit"
+
+#: includes/Admin/Assets.php:162
+msgid "Dashboard"
+msgstr "Escritorio"
+
+#: includes/Admin/Assets.php:163
+msgid "Modules"
+msgstr "Módulos"
+
+#: includes/Admin/Assets.php:164
+msgid "More"
+msgstr "Más"
+
+#: includes/Admin/Assets.php:165
+msgid "Back to admin"
+msgstr "Volver a la administración"
+
+#: includes/Admin/Assets.php:166
+msgid "No internet connection"
+msgstr "Sin conexión a internet"
+
+#: includes/Admin/Assets.php:167
+msgid "Try again"
+msgstr "Reintentar"
+
+#: includes/Admin/Assets.php:168
+msgid "Could not load this screen. Check your connection and try again."
+msgstr ""
+"No se ha podido cargar esta pantalla. Comprueba tu conexión e inténtalo de "
+"nuevo."
+
+#: includes/Admin/Assets.php:169
+msgid "Could not reach the store. Check your connection and try again."
+msgstr ""
+"No se ha podido conectar con la tienda. Comprueba tu conexión e inténtalo de "
+"nuevo."
+
+#: includes/Admin/Assets.php:170
+msgid "Something went wrong. Please try again."
+msgstr "Algo ha salido mal. Inténtalo de nuevo."
+
+#: includes/Admin/Assets.php:171
+msgid "This page does not exist."
+msgstr "Esta página no existe."
+
+#: includes/Admin/Assets.php:172
+msgid "Your cockpit is ready"
+msgstr "Tu panel está listo"
+
+#: includes/Admin/Assets.php:173
+msgid ""
+"Switch on the modules you need. Everything else stays off and adds no load "
+"to your store."
+msgstr ""
+"Activa los módulos que necesites. Todo lo demás permanece desactivado y no "
+"añade carga a tu tienda."
+
+#: includes/Admin/Assets.php:174
+msgid "Open modules"
+msgstr "Abrir módulos"
+
+#: includes/Admin/Assets.php:175
+msgid "Version"
+msgstr "Versión"
+
+#: includes/Admin/Assets.php:176
+msgid "Switch features on or off. A switched-off module does nothing at all."
+msgstr ""
+"Activa o desactiva funciones. Un módulo desactivado no hace absolutamente "
+"nada."
+
+#: includes/Admin/Assets.php:177
+msgid "Pro"
+msgstr "Pro"
+
+#: includes/Admin/Assets.php:178
+msgid "Available in Pro"
+msgstr "Disponible en Pro"
+
+#: includes/Admin/Assets.php:179
+msgid "Upgrade to Pro"
+msgstr "Pasar a Pro"
+
+#: includes/Admin/Assets.php:180
+msgid "This is part of StoreCockpit Pro."
+msgstr "Esto forma parte de StoreCockpit Pro."
+
+#: includes/Admin/Assets.php:181
+msgid "On"
+msgstr "Activado"
+
+#: includes/Admin/Assets.php:182
+msgid "Off"
+msgstr "Desactivado"
+
+#: includes/Admin/Assets.php:183 modules/stock/Module.php:63
+msgid "Saved"
+msgstr "Guardado"
+
+#: includes/Admin/Assets.php:184
+msgid "General"
+msgstr "General"
+
+#: includes/Admin/Assets.php:185
+msgid "Delete StoreCockpit data when the plugin is deleted"
+msgstr "Borrar los datos de StoreCockpit al eliminar el plugin"
+
+#: includes/Admin/Assets.php:186
+msgid "Off by default. Your orders and products are never touched."
+msgstr "Desactivado por defecto. Tus pedidos y productos nunca se tocan."
+
+#: includes/Admin/Assets.php:187 modules/receipts/templates/invoice.php:33
+#: modules/receipts/templates/packing-slip.php:34
+msgid "Back"
+msgstr "Volver"
+
+#: includes/Admin/Assets.php:188
+msgid "Use StoreCockpit like an app"
+msgstr "Usa StoreCockpit como una app"
+
+#: includes/Admin/Assets.php:189
+msgid ""
+"Android (Chrome): open the ⋮ menu, then \"Install app\" or \"Add to Home "
+"screen\"."
+msgstr ""
+"Android (Chrome): abre el menú ⋮ y luego \"Instalar aplicación\" o \"Añadir "
+"a pantalla de inicio\"."
+
+#: includes/Admin/Assets.php:190
+msgid "iPhone (Safari): tap Share, then \"Add to Home Screen\"."
+msgstr ""
+"iPhone (Safari): toca Compartir y luego \"Añadir a pantalla de inicio\"."
+
+#: includes/Admin/Assets.php:191
+msgid "This needs your site to use HTTPS."
+msgstr "Para esto tu sitio debe usar HTTPS."
+
+#: includes/Admin/Assets.php:192
+msgid "Dismiss"
+msgstr "Descartar"
+
+#: includes/Admin/Assets.php:193 modules/bulk-edit/Module.php:79
+#: modules/dashboard/Module.php:125
+msgid "Close"
+msgstr "Cerrar"
+
+#: includes/Admin/Assets.php:194 includes/Admin/Assets.php:198
+#: modules/checkout/Module.php:112 modules/fake-order/Module.php:80
+#: modules/products/Module.php:86 modules/products/Module.php:151
+#: modules/receipts/Module.php:80 modules/shipping/Module.php:85
+#: modules/stock/Module.php:58
+msgid "Save"
+msgstr "Guardar"
+
+#: includes/Admin/Assets.php:195 includes/Admin/Assets.php:199
+#: modules/fake-order/Module.php:73 modules/products/Module.php:87
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: includes/Admin/Assets.php:196
+msgid "Nothing to show."
+msgstr "No hay nada que mostrar."
+
+#: includes/Admin/Assets.php:197 modules/bulk-edit/Module.php:87
+#: modules/dashboard/Module.php:102 modules/products/Module.php:88
+#: modules/stock-history/Module.php:52 modules/stock/Module.php:62
+msgid "Load more"
+msgstr "Cargar más"
+
+#: includes/Admin/Assets.php:200
+msgid "Collapse menu"
+msgstr "Contraer menú"
+
+#: includes/Admin/Assets.php:201
+msgid "Expand menu"
+msgstr "Expandir menú"
+
+#: includes/Admin/Assets.php:202
+msgid "Preferences"
+msgstr "Preferencias"
+
+#: includes/Admin/Assets.php:203
+msgid "Language"
+msgstr "Idioma"
+
+#: includes/Admin/Assets.php:204
+msgid "Same as the site"
+msgstr "Igual que el sitio"
+
+#: includes/Admin/Assets.php:205
+msgid "Add or remove languages"
+msgstr "Añadir o quitar idiomas"
+
+#: includes/Admin/Assets.php:206
+msgid "In the language menu"
+msgstr "En el menú de idiomas"
+
+#: includes/Admin/Assets.php:207
+msgid "Add a language"
+msgstr "Añadir un idioma"
+
+#: includes/Admin/Assets.php:208
+msgid "Search languages"
+msgstr "Buscar idiomas"
+
+#: includes/Admin/Assets.php:209
+msgid "Add"
+msgstr "Añadir"
+
+#: includes/Admin/Assets.php:210
+msgid "Adding…"
+msgstr "Añadiendo…"
+
+#. translators: %s: language name
+#: includes/Admin/Assets.php:212
+msgid "%s added to the language menu"
+msgstr "%s añadido al menú de idiomas"
+
+#: includes/Admin/Assets.php:213
+msgid "Remove from menu"
+msgstr "Quitar del menú"
+
+#: includes/Admin/Assets.php:214
+msgid "Fully translated"
+msgstr "Traducido por completo"
+
+#: includes/Admin/Assets.php:215
+msgid "Panel text in English for now"
+msgstr "Textos del panel en inglés por ahora"
+
+#: includes/Admin/Assets.php:216
+msgid ""
+"Dates and WordPress text are translated; StoreCockpit text stays in English "
+"until a translation is added."
+msgstr ""
+"Las fechas y los textos de WordPress están traducidos; los textos de "
+"StoreCockpit siguen en inglés hasta que se añada una traducción."
+
+#: includes/Admin/Assets.php:217
+msgid ""
+"To translate StoreCockpit itself into a language, add a storecockpit-"
+"{locale}.mo file to wp-content/languages/plugins (for example with the Loco "
+"Translate plugin). It then shows as fully translated."
+msgstr ""
+"Para traducir StoreCockpit a un idioma, añade un archivo storecockpit-"
+"{locale}.mo en wp-content/languages/plugins (por ejemplo, con el plugin Loco "
+"Translate). Después aparecerá como traducido por completo."
+
+#: includes/Admin/Assets.php:218
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: includes/Admin/Assets.php:219
+msgid "Match device"
+msgstr "Igual que el dispositivo"
+
+#: includes/Admin/Assets.php:220
+msgid "Light"
+msgstr "Claro"
+
+#: includes/Admin/Assets.php:221
+msgid "Dark"
+msgstr "Oscuro"
+
+#: includes/Admin/Assets.php:222
+msgid "Notifications"
+msgstr "Notificaciones"
+
+#. translators: %s: number of unread notifications
+#: includes/Admin/Assets.php:224
+msgid "%s new"
+msgstr "%s nuevas"
+
+#: includes/Admin/Assets.php:225
+msgid "No new notifications"
+msgstr "No hay notificaciones nuevas"
+
+#: includes/Admin/Assets.php:226 modules/analytics/Module.php:159
+msgid "New"
+msgstr "Nuevo"
+
+#: includes/Admin/Assets.php:227
+msgid "All notifications marked as read"
+msgstr "Todas las notificaciones marcadas como leídas"
+
+#: includes/Admin/Assets.php:228
+msgid "Mark all as read"
+msgstr "Marcar todo como leído"
+
+#: includes/Admin/Assets.php:229
+msgid "You are all caught up."
+msgstr "Estás al día."
+
+#: includes/Admin/Menu.php:43 includes/Admin/Menu.php:73
+msgid "You are not allowed to access this page."
+msgstr "No tienes permiso para acceder a esta página."
+
+#: includes/Admin/Menu.php:47 includes/Admin/Menu.php:95
+msgid "StoreCockpit needs JavaScript to run."
+msgstr "StoreCockpit necesita JavaScript para funcionar."
+
+#: includes/Edition.php:41 modules/products-pro/Module.php:23
+msgid "Product import, export and variations"
+msgstr "Importación, exportación y variaciones de productos"
+
+#: includes/Edition.php:42 modules/products-pro/Module.php:27
+msgid ""
+"Import products from a file, export them, and make products with variations "
+"such as size and colour."
+msgstr "Importe productos desde un archivo, expórtelos y cree productos con variaciones, como talla y color."
+
+#: includes/Edition.php:47 modules/bulk-edit/Module.php:21
+#: modules/bulk-edit/Module.php:35
+msgid "Bulk edit"
+msgstr "Edición masiva"
+
+#: includes/Edition.php:48 modules/bulk-edit/Module.php:25
+msgid ""
+"Change the status of many orders, or the price, stock and visibility of many "
+"products, in one go."
+msgstr ""
+"Cambia de una vez el estado de muchos pedidos, o el precio, el inventario y "
+"la visibilidad de muchos productos."
+
+#: includes/Edition.php:53 modules/stock-history/Module.php:21
+#: modules/stock-history/Module.php:35
+msgid "Stock history"
+msgstr "Historial de inventario"
+
+#: includes/Edition.php:54 modules/stock-history/Module.php:25
+msgid ""
+"See every stock change: the old and new quantity, when, and who or what "
+"changed it."
+msgstr ""
+"Consulta cada cambio de inventario: la cantidad anterior y la nueva, cuándo "
+"y quién o qué lo cambió."
+
+#: includes/Edition.php:59 modules/receipts-pro/Module.php:21
+msgid "Thermal receipts and bulk print"
+msgstr "Recibos térmicos e impresión masiva"
+
+#: includes/Edition.php:60 modules/receipts-pro/Module.php:25
+msgid ""
+"Print an 80 mm thermal receipt, and print invoices or packing slips for many "
+"orders at once."
+msgstr ""
+"Imprime un recibo térmico de 80 mm e imprime facturas o albaranes de muchos "
+"pedidos a la vez."
+
+#: includes/Languages.php:175 includes/Preferences.php:57
+msgid "This language is not available."
+msgstr "Este idioma no está disponible."
+
+#: includes/ModuleManager.php:126
+msgid "This module does not exist."
+msgstr "Este módulo no existe."
+
+#. translators: %s: module name
+#: includes/ModuleManager.php:142
+msgid "Switch on \"%s\" first."
+msgstr "Primero activa \"%s\"."
+
+#. translators: %s: module name
+#: includes/ModuleManager.php:158
+msgid "Switch off \"%s\" first, because it needs this module."
+msgstr "Primero desactiva \"%s\", porque necesita este módulo."
+
+#. translators: %s: order number
+#: includes/Notifications.php:68
+msgid "New order #%s"
+msgstr "Nuevo pedido n.º %s"
+
+#. translators: %s: product name
+#: includes/Notifications.php:91
+msgid "Out of stock: %s"
+msgstr "Sin existencias: %s"
+
+#. translators: %s: product name
+#: includes/Notifications.php:93
+msgid "Running low: %s"
+msgstr "Quedan pocas: %s"
+
+#: includes/Notifications.php:95
+msgid "Customers cannot buy it until you add stock."
+msgstr "Los clientes no pueden comprarlo hasta que añadas existencias."
+
+#. translators: %s: quantity left
+#: includes/Notifications.php:97
+msgid "%s left in stock"
+msgstr "Quedan %s en inventario"
+
+#. translators: %s: time, e.g. "5 minutes"
+#: includes/Notifications.php:238
+msgid "%s ago"
+msgstr "Hace %s"
+
+#: includes/Plugin.php:103
+msgid ""
+"StoreCockpit needs WooCommerce. Please install and activate WooCommerce."
+msgstr "StoreCockpit necesita WooCommerce. Instala y activa WooCommerce."
+
+#. translators: %s: minimum WooCommerce version
+#: includes/Plugin.php:110
+msgid "StoreCockpit needs WooCommerce %s or newer. Please update WooCommerce."
+msgstr ""
+"StoreCockpit necesita WooCommerce %s o superior. Actualiza WooCommerce."
+
+#: includes/Preferences.php:65
+msgid "Unknown theme."
+msgstr "Tema desconocido."
+
+#: includes/Privacy.php:27
+msgid ""
+"StoreCockpit does not send visitor data to other sites. This text is a "
+"suggestion; check it against how you use the plugin."
+msgstr ""
+"StoreCockpit no envía datos de los visitantes a otros sitios. Este texto es "
+"una sugerencia; compruébalo según cómo uses el plugin."
+
+#: includes/Privacy.php:28
+msgid "Orders and fraud protection"
+msgstr "Pedidos y protección contra fraudes"
+
+#: includes/Privacy.php:29
+msgid ""
+"When a customer places an order, we save their phone number in a standard "
+"form and the IP address of their connection with the order. We use them only "
+"to spot repeat or fraudulent orders and to apply our blocklist. We may keep "
+"a phone number, IP address or email address on a blocklist if it was used "
+"for a fake order."
+msgstr ""
+"Cuando un cliente realiza un pedido, guardamos con el pedido su número de "
+"teléfono en un formato estándar y la dirección IP de su conexión. Los usamos "
+"solo para detectar pedidos repetidos o fraudulentos y para aplicar nuestra "
+"lista de bloqueo. Podemos mantener un número de teléfono, una dirección IP o "
+"una dirección de correo electrónico en la lista de bloqueo si se usó para un "
+"pedido falso."
+
+#: includes/Rest/Controller.php:33 modules/analytics/Export.php:41
+#: modules/products/Terms.php:154 modules/receipts-pro/BulkPrint.php:40
+#: modules/receipts/Receipt.php:22
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: includes/Rest/MeController.php:160
+msgid "Only site administrators can add or remove languages."
+msgstr "Solo los administradores del sitio pueden añadir o quitar idiomas."
+
+#: includes/Rest/SettingsController.php:105
+msgid "These settings do not exist."
+msgstr "Estos ajustes no existen."
+
+#: includes/Support/Presenter.php:27
+msgid "Guest"
+msgstr "Invitado"
+
+#: includes/Support/Presenter.php:65
+msgid "System"
+msgstr "Sistema"
+
+#: modules/analytics/Export.php:53
+msgid ""
+"That period has too many orders for one file. Please choose a shorter one."
+msgstr ""
+"Ese periodo tiene demasiados pedidos para un solo archivo. Elige uno más "
+"corto."
+
+#: modules/analytics/Export.php:97 modules/dashboard/Module.php:92
+msgid "Order"
+msgstr "Pedido"
+
+#: modules/analytics/Export.php:98 modules/analytics/Module.php:157
+#: modules/dashboard/Module.php:94
+msgid "Date"
+msgstr "Fecha"
+
+#: modules/analytics/Export.php:99 modules/dashboard/Module.php:95
+#: modules/shipping/Module.php:47 modules/shipping/Module.php:191
+msgid "Status"
+msgstr "Estado"
+
+#: modules/analytics/Export.php:100 modules/analytics/Module.php:130
+#: modules/dashboard/Module.php:93
+msgid "Customer"
+msgstr "Cliente"
+
+#: modules/analytics/Export.php:101 modules/checkout/Module.php:126
+#: modules/fake-order/Module.php:59 modules/receipts/Module.php:72
+msgid "Phone"
+msgstr "Teléfono"
+
+#: modules/analytics/Export.php:102 modules/checkout/Module.php:121
+#: modules/dashboard/Module.php:107 modules/receipts/Module.php:71
+msgid "Address"
+msgstr "Dirección"
+
+#: modules/analytics/Export.php:103 modules/checkout/Module.php:124
+msgid "District"
+msgstr "Distrito"
+
+#: modules/analytics/Export.php:104 modules/dashboard/Module.php:110
+msgid "Payment"
+msgstr "Pago"
+
+#: modules/analytics/Export.php:105 modules/dashboard/Module.php:106
+msgid "Items"
+msgstr "Artículos"
+
+#: modules/analytics/Export.php:106 modules/analytics/Module.php:104
+#: modules/dashboard/Module.php:113
+msgid "Shipping"
+msgstr "Envío"
+
+#: modules/analytics/Export.php:107 modules/dashboard/Module.php:96
+#: modules/dashboard/Module.php:115 modules/receipts/templates/invoice.php:73
+msgid "Total"
+msgstr "Total"
+
+#: modules/analytics/Export.php:108
+msgid "Courier tracking"
+msgstr "Seguimiento de mensajería"
+
+#: modules/analytics/Module.php:22 modules/analytics/Module.php:36
+msgid "Analytics"
+msgstr "Analítica"
+
+#: modules/analytics/Module.php:26
+msgid ""
+"Revenue compared with the last period, and sales by product, category and "
+"coupon, taxes and customers."
+msgstr ""
+"Ingresos comparados con el periodo anterior, y ventas por producto, "
+"categoría y cupón, impuestos y clientes."
+
+#: modules/analytics/Module.php:42 modules/analytics/Module.php:91
+msgid "Overview"
+msgstr "Resumen"
+
+#: modules/analytics/Module.php:47 modules/analytics/Module.php:108
+msgid "Revenue"
+msgstr "Ingresos"
+
+#: modules/analytics/Module.php:52 modules/analytics/Module.php:92
+#: modules/bulk-edit/Module.php:46 modules/products/Module.php:21
+#: modules/products/Module.php:35
+msgid "Products"
+msgstr "Productos"
+
+#: modules/analytics/Module.php:57 modules/analytics/Module.php:93
+#: modules/products/Module.php:97
+msgid "Categories"
+msgstr "Categorías"
+
+#: modules/analytics/Module.php:62 modules/analytics/Module.php:94
+msgid "Coupons"
+msgstr "Cupones"
+
+#: modules/analytics/Module.php:67 modules/analytics/Module.php:95
+msgid "Taxes"
+msgstr "Impuestos"
+
+#: modules/analytics/Module.php:72 modules/analytics/Module.php:96
+#: modules/analytics/Module.php:106
+msgid "Customers"
+msgstr "Clientes"
+
+#: modules/analytics/Module.php:83
+msgid "Today"
+msgstr "Hoy"
+
+#: modules/analytics/Module.php:84
+msgid "7 days"
+msgstr "7 días"
+
+#: modules/analytics/Module.php:85
+msgid "30 days"
+msgstr "30 días"
+
+#: modules/analytics/Module.php:86
+msgid "This month"
+msgstr "Este mes"
+
+#: modules/analytics/Module.php:87
+msgid "Choose dates"
+msgstr "Elegir fechas"
+
+#: modules/analytics/Module.php:88
+msgid "From"
+msgstr "Desde"
+
+#: modules/analytics/Module.php:89
+msgid "To"
+msgstr "Hasta"
+
+#: modules/analytics/Module.php:90
+msgid "Show"
+msgstr "Mostrar"
+
+#: modules/analytics/Module.php:97
+msgid "Gross sales"
+msgstr "Ventas brutas"
+
+#: modules/analytics/Module.php:98
+msgid "Net sales"
+msgstr "Ventas netas"
+
+#: modules/analytics/Module.php:99 modules/bulk-edit/Module.php:45
+#: modules/dashboard/Module.php:21 modules/dashboard/Module.php:39
+#: modules/dashboard/Module.php:97 modules/stock-history/Module.php:47
+msgid "Orders"
+msgstr "Pedidos"
+
+#: modules/analytics/Module.php:100
+msgid "Items sold"
+msgstr "Artículos vendidos"
+
+#: modules/analytics/Module.php:101 modules/dashboard/Module.php:61
+msgid "Average order"
+msgstr "Pedido medio"
+
+#: modules/analytics/Module.php:102
+msgid "Refunds"
+msgstr "Reembolsos"
+
+#: modules/analytics/Module.php:103
+msgid "Discounts"
+msgstr "Descuentos"
+
+#: modules/analytics/Module.php:105
+msgid "Tax"
+msgstr "Impuesto"
+
+#: modules/analytics/Module.php:107
+msgid "Net sales over time"
+msgstr "Ventas netas a lo largo del tiempo"
+
+#: modules/analytics/Module.php:109
+msgid "By day"
+msgstr "Por día"
+
+#: modules/analytics/Module.php:110
+msgid "By week"
+msgstr "Por semana"
+
+#: modules/analytics/Module.php:111
+msgid "By month"
+msgstr "Por mes"
+
+#: modules/analytics/Module.php:112
+msgid "Compare to"
+msgstr "Comparar con"
+
+#: modules/analytics/Module.php:113
+msgid "Previous year"
+msgstr "Año anterior"
+
+#. translators: %s: percent change against the same period a year earlier, e.g. +12%
+#: modules/analytics/Module.php:115
+msgid "%s vs the same period last year"
+msgstr "%s frente al mismo período del año pasado"
+
+#. translators: 1: current page number, 2: number of pages
+#: modules/analytics/Module.php:117
+msgid "Page %1$s of %2$s"
+msgstr "Página %1$s de %2$s"
+
+#: modules/analytics/Module.php:118
+msgid "Previous page"
+msgstr "Página anterior"
+
+#: modules/analytics/Module.php:119
+msgid "Next page"
+msgstr "Página siguiente"
+
+#: modules/analytics/Module.php:120
+msgid "Go to page"
+msgstr "Ir a la página"
+
+#: modules/analytics/Module.php:121
+msgid "Rows per page"
+msgstr "Filas por página"
+
+#: modules/analytics/Module.php:122
+msgid "Days"
+msgstr "Días"
+
+#: modules/analytics/Module.php:123
+msgid "Weeks"
+msgstr "Semanas"
+
+#: modules/analytics/Module.php:124
+msgid "Months"
+msgstr "Meses"
+
+#: modules/analytics/Module.php:125
+msgid "Quarters"
+msgstr "Trimestres"
+
+#: modules/analytics/Module.php:126
+msgid "Coupon"
+msgstr "Cupón"
+
+#: modules/analytics/Module.php:127
+msgid "Discounted amount"
+msgstr "Importe descontado"
+
+#: modules/analytics/Module.php:128
+msgid "Tax code"
+msgstr "Código de impuesto"
+
+#: modules/analytics/Module.php:129
+msgid "Total tax"
+msgstr "Impuesto total"
+
+#: modules/analytics/Module.php:131
+msgid "Location"
+msgstr "Ubicación"
+
+#: modules/analytics/Module.php:132
+msgid "Total spend"
+msgstr "Gasto total"
+
+#: modules/analytics/Module.php:133
+msgid "Average orders"
+msgstr "Pedidos promedio"
+
+#: modules/analytics/Module.php:134
+msgid "Average lifetime spend"
+msgstr "Gasto promedio de por vida"
+
+#: modules/analytics/Module.php:135
+msgid "Average order value"
+msgstr "Valor promedio del pedido"
+
+#: modules/analytics/Module.php:136
+msgid "Payment methods"
+msgstr "Métodos de pago"
+
+#: modules/analytics/Module.php:137
+msgid "Download orders (CSV)"
+msgstr "Descargar pedidos (CSV)"
+
+#: modules/analytics/Module.php:138 modules/products/Module.php:51
+msgid "Category"
+msgstr "Categoría"
+
+#: modules/analytics/Module.php:139
+msgid "Product"
+msgstr "Producto"
+
+#: modules/analytics/Module.php:140
+msgid "SKU"
+msgstr "SKU"
+
+#: modules/analytics/Module.php:141 modules/products/Module.php:78
+#: modules/stock/Module.php:22 modules/stock/Module.php:36
+msgid "Stock"
+msgstr "Stock"
+
+#: modules/analytics/Module.php:142 modules/bulk-edit/Module.php:84
+#: modules/products/Module.php:70
+msgid "In stock"
+msgstr "En stock"
+
+#: modules/analytics/Module.php:143 modules/bulk-edit/Module.php:86
+#: modules/dashboard/Module.php:88 modules/products/Module.php:72
+#: modules/stock/Module.php:53
+msgid "Out of stock"
+msgstr "Sin stock"
+
+#: modules/analytics/Module.php:144 modules/products/Module.php:73
+msgid "On backorder"
+msgstr "En reserva"
+
+#: modules/analytics/Module.php:145
+msgid "Download"
+msgstr "Descargar"
+
+#: modules/analytics/Module.php:146
+msgid "Columns"
+msgstr "Columnas"
+
+#: modules/analytics/Module.php:147
+msgid "By quarter"
+msgstr "Por trimestre"
+
+#: modules/analytics/Module.php:148
+msgid "Chart type"
+msgstr "Tipo de gráfico"
+
+#: modules/analytics/Module.php:149
+msgid "Line chart"
+msgstr "Gráfico de líneas"
+
+#: modules/analytics/Module.php:150
+msgid "Bar chart"
+msgstr "Gráfico de barras"
+
+#: modules/analytics/Module.php:151
+msgid "Group by"
+msgstr "Agrupar por"
+
+#: modules/analytics/Module.php:152
+msgid "Total sales"
+msgstr "Ventas totales"
+
+#: modules/analytics/Module.php:153
+msgid "Totals"
+msgstr "Totales"
+
+#: modules/analytics/Module.php:154
+msgid "This period"
+msgstr "Este periodo"
+
+#: modules/analytics/Module.php:155
+msgid "Previous period"
+msgstr "Periodo anterior"
+
+#: modules/analytics/Module.php:156 modules/dashboard/Module.php:72
+msgid "Show as table"
+msgstr "Mostrar como tabla"
+
+#: modules/analytics/Module.php:158
+msgid "No change"
+msgstr "Sin cambios"
+
+#. translators: %s: percent change against the period before, e.g. +12%
+#: modules/analytics/Module.php:161
+msgid "%s vs the period before"
+msgstr "%s frente al periodo anterior"
+
+#. translators: %s: number of orders
+#: modules/analytics/Module.php:163 modules/dashboard/Module.php:75
+msgid "%s orders"
+msgstr "%s pedidos"
+
+#. translators: %s: number of units sold
+#: modules/analytics/Module.php:165 modules/dashboard/Module.php:83
+msgid "%s sold"
+msgstr "%s vendidos"
+
+#. translators: %s: number of times a coupon was used
+#: modules/analytics/Module.php:167
+msgid "Used %s times"
+msgstr "Usado %s veces"
+
+#: modules/analytics/Module.php:168
+msgid "Shipping tax"
+msgstr "Impuesto de envío"
+
+#: modules/analytics/Module.php:169
+msgid "Order tax"
+msgstr "Impuesto del pedido"
+
+#: modules/analytics/Module.php:170
+msgid "Nothing to show for this period."
+msgstr "No hay nada que mostrar en este periodo."
+
+#: modules/analytics/Module.php:171
+msgid ""
+"WooCommerce is still preparing its analytics data. Import your past orders "
+"in WooCommerce under Analytics, Settings, then come back."
+msgstr ""
+"WooCommerce todavía está preparando sus datos de analítica. Importa tus "
+"pedidos anteriores en WooCommerce, en Analítica, Ajustes, y vuelve."
+
+#: modules/analytics/Module.php:172
+msgid "WooCommerce Analytics is turned off or not available on this site."
+msgstr ""
+"WooCommerce Analytics está desactivado o no está disponible en este sitio."
+
+#: modules/analytics/Module.php:173
+msgid "Open WooCommerce Analytics"
+msgstr "Abrir WooCommerce Analytics"
+
+#: modules/analytics/Module.php:174
+msgid ""
+"The numbers are WooCommerce's own. Which order statuses count is set in "
+"WooCommerce under Analytics, Settings."
+msgstr ""
+"Las cifras son las propias de WooCommerce. Los estados de pedido que cuentan "
+"se definen en WooCommerce, en Analítica, Ajustes."
+
+#: modules/analytics/Report.php:34
+msgid "Choose valid dates."
+msgstr "Elige fechas válidas."
+
+#: modules/analytics/Report.php:37
+msgid "The end date is before the start date."
+msgstr "La fecha de fin es anterior a la fecha de inicio."
+
+#: modules/analytics/Report.php:40
+msgid "Please choose a period of one year or less."
+msgstr "Elige un periodo de un año o menos."
+
+#. translators: %s: maximum number of orders
+#: modules/analytics/Report.php:81
+msgid "That period has more than %s orders. Please choose a shorter one."
+msgstr "Ese periodo tiene más de %s pedidos. Elige uno más corto."
+
+#: modules/analytics/Report.php:106 modules/stock-history/Module.php:50
+msgid "Other"
+msgstr "Otros"
+
+#: modules/bulk-edit/Module.php:47
+msgid "Select all shown"
+msgstr "Seleccionar todos los mostrados"
+
+#. translators: %s: how many items are selected
+#: modules/bulk-edit/Module.php:49
+msgid "%s selected"
+msgstr "%s seleccionados"
+
+#: modules/bulk-edit/Module.php:50
+msgid "Nothing found."
+msgstr "No se ha encontrado nada."
+
+#: modules/bulk-edit/Module.php:51
+msgid "Search orders"
+msgstr "Buscar pedidos"
+
+#: modules/bulk-edit/Module.php:52
+msgid "Search products"
+msgstr "Buscar productos"
+
+#: modules/bulk-edit/Module.php:53 modules/dashboard/Module.php:121
+msgid "Change status"
+msgstr "Cambiar estado"
+
+#: modules/bulk-edit/Module.php:54
+msgid "Change price"
+msgstr "Cambiar precio"
+
+#: modules/bulk-edit/Module.php:55
+msgid "Change stock"
+msgstr "Cambiar inventario"
+
+#: modules/bulk-edit/Module.php:56 modules/products/Module.php:119
+msgid "Move to trash"
+msgstr "Mover a la papelera"
+
+#: modules/bulk-edit/Module.php:57
+msgid "Move the selected items to the trash?"
+msgstr "¿Mover los elementos seleccionados a la papelera?"
+
+#. translators: %s: number of items
+#: modules/bulk-edit/Module.php:59
+msgid ""
+"%s items go to the trash. You can restore them from WooCommerce under the "
+"Trash view."
+msgstr ""
+"%s elementos van a la papelera. Puedes restaurarlos desde WooCommerce, en la "
+"vista Papelera."
+
+#: modules/bulk-edit/Module.php:60
+msgid ""
+"One item goes to the trash. You can restore it from WooCommerce under the "
+"Trash view."
+msgstr ""
+"Un elemento va a la papelera. Puedes restaurarlo desde WooCommerce, en la "
+"vista Papelera."
+
+#. translators: 1: number moved, 2: number skipped
+#: modules/bulk-edit/Module.php:62
+msgid "%1$s moved to the trash, %2$s skipped"
+msgstr "%1$s movidos a la papelera, %2$s omitidos"
+
+#: modules/bulk-edit/Module.php:63 modules/dashboard/Module.php:122
+#: modules/receipts-pro/BulkPrint.php:89
+#: modules/receipts-pro/templates/thermal.php:49
+#: modules/receipts/templates/invoice.php:32
+#: modules/receipts/templates/packing-slip.php:33
+msgid "Print"
+msgstr "Imprimir"
+
+#: modules/bulk-edit/Module.php:64
+msgid "Set the price to"
+msgstr "Fijar el precio en"
+
+#: modules/bulk-edit/Module.php:65
+msgid "Raise or lower by percent"
+msgstr "Subir o bajar un porcentaje"
+
+#: modules/bulk-edit/Module.php:66
+msgid "Add or take off an amount"
+msgstr "Sumar o restar un importe"
+
+#: modules/bulk-edit/Module.php:67
+msgid "Set the quantity to"
+msgstr "Fijar la cantidad en"
+
+#: modules/bulk-edit/Module.php:68
+msgid "Add or remove units"
+msgstr "Añadir o quitar unidades"
+
+#: modules/bulk-edit/Module.php:69
+msgid "Value"
+msgstr "Valor"
+
+#: modules/bulk-edit/Module.php:70
+msgid "Use a minus sign to lower, for example -10."
+msgstr "Usa un signo menos para bajar, por ejemplo -10."
+
+#: modules/bulk-edit/Module.php:71
+msgid "Apply"
+msgstr "Aplicar"
+
+#. translators: 1: number of items, 2: the change
+#: modules/bulk-edit/Module.php:73
+msgid "This changes %1$s items: %2$s."
+msgstr "Esto cambia %1$s artículos: %2$s."
+
+#: modules/bulk-edit/Module.php:74
+msgid "Customers may receive WooCommerce emails for the new status."
+msgstr ""
+"Los clientes pueden recibir correos electrónicos de WooCommerce por el nuevo "
+"estado."
+
+#: modules/bulk-edit/Module.php:75
+msgid "Apply to the selected items?"
+msgstr "¿Aplicar a los artículos seleccionados?"
+
+#. translators: 1: changed count, 2: skipped count
+#: modules/bulk-edit/Module.php:77
+msgid "%1$s changed, %2$s skipped"
+msgstr "%1$s cambiados, %2$s omitidos"
+
+#: modules/bulk-edit/Module.php:78 modules/products-pro/Module.php:101
+msgid "Skipped"
+msgstr "Omitido"
+
+#: modules/bulk-edit/Module.php:80 modules/products/Module.php:80
+msgid "Published"
+msgstr "Publicado"
+
+#: modules/bulk-edit/Module.php:81 modules/products/Module.php:81
+msgid "Draft"
+msgstr "Borrador"
+
+#: modules/bulk-edit/Module.php:82 modules/products/Module.php:82
+msgid "Private"
+msgstr "Privado"
+
+#: modules/bulk-edit/Module.php:83 modules/dashboard/Module.php:100
+#: modules/fake-order/Module.php:62 modules/products/Module.php:69
+#: modules/stock-history/Module.php:46
+msgid "All"
+msgstr "Todos"
+
+#: modules/bulk-edit/Module.php:85 modules/products/Module.php:71
+#: modules/stock/Module.php:52
+msgid "Low stock"
+msgstr "Pocas existencias"
+
+#. translators: %s: maximum number of items
+#: modules/bulk-edit/Rest.php:101
+msgid "Choose between 1 and %s items."
+msgstr "Elige entre 1 y %s artículos."
+
+#: modules/bulk-edit/Rest.php:119 modules/dashboard/OrdersRest.php:124
+#: modules/dashboard/OrdersRest.php:176
+msgid "Unknown order status."
+msgstr "Estado de pedido desconocido."
+
+#: modules/bulk-edit/Rest.php:129 modules/bulk-edit/Rest.php:163
+msgid "Order not found."
+msgstr "No se ha encontrado el pedido."
+
+#: modules/bulk-edit/Rest.php:133
+msgid "Already has this status."
+msgstr "Ya tiene este estado."
+
+#: modules/bulk-edit/Rest.php:137
+msgid "Status changed from StoreCockpit (bulk)."
+msgstr "Estado cambiado desde StoreCockpit (masivo)."
+
+#: modules/bulk-edit/Rest.php:165 modules/bulk-edit/Rest.php:199
+msgid "You are not allowed to delete this."
+msgstr "No tienes permiso para eliminar esto."
+
+#: modules/bulk-edit/Rest.php:167 modules/bulk-edit/Rest.php:201
+msgid "Already in the trash."
+msgstr "Ya está en la papelera."
+
+#: modules/bulk-edit/Rest.php:195 modules/bulk-edit/Rest.php:254
+msgid "Product not found."
+msgstr "No se ha encontrado el producto."
+
+#: modules/bulk-edit/Rest.php:197
+msgid "This is a variation. It goes to the trash with its product."
+msgstr "Esto es una variación. Va a la papelera junto con su producto."
+
+#: modules/bulk-edit/Rest.php:205
+msgid "Could not be moved to the trash."
+msgstr "No se pudo mover a la papelera."
+
+#: modules/bulk-edit/Rest.php:224
+msgid ""
+"The trash is turned off on this site, so nothing can be removed from here."
+msgstr ""
+"La papelera está desactivada en este sitio, así que no se puede quitar nada "
+"desde aquí."
+
+#: modules/bulk-edit/Rest.php:274
+msgid "Enter a valid number."
+msgstr "Introduce un número válido."
+
+#: modules/bulk-edit/Rest.php:277
+msgid "This status is not allowed."
+msgstr "Este estado no está permitido."
+
+#: modules/bulk-edit/Rest.php:290
+msgid "Choose a percentage between -90 and 1000."
+msgstr "Elige un porcentaje entre -90 y 1000."
+
+#: modules/bulk-edit/Rest.php:295 modules/products-pro/Variable.php:157
+#: modules/products/Create.php:127 modules/products/Edit.php:329
+#: modules/products/Rest.php:178
+msgid "Stock must be a whole number."
+msgstr "El inventario debe ser un número entero."
+
+#: modules/bulk-edit/Rest.php:314
+msgid "This status is not allowed for this product."
+msgstr "Este estado no está permitido para este producto."
+
+#: modules/bulk-edit/Rest.php:323
+msgid "Quantity is not tracked for this product."
+msgstr "No se controla la cantidad de este producto."
+
+#: modules/bulk-edit/Rest.php:339
+msgid "Prices are set on the variations of this product."
+msgstr "Los precios se fijan en las variaciones de este producto."
+
+#: modules/bulk-edit/Rest.php:347
+msgid "This product has no price to change."
+msgstr "Este producto no tiene ningún precio que cambiar."
+
+#: modules/bulk-edit/Rest.php:357
+msgid "The new price would be below zero."
+msgstr "El nuevo precio quedaría por debajo de cero."
+
+#: modules/bulk-edit/Rest.php:362
+msgid "The sale price would no longer be lower than the price."
+msgstr "El precio rebajado ya no sería inferior al precio."
+
+#: modules/checkout/Fields.php:52
+msgid "Full name"
+msgstr "Nombre completo"
+
+#: modules/checkout/Fields.php:56
+msgid "Thana / Upazila"
+msgstr "Thana / Upazila"
+
+#: modules/checkout/Module.php:50 modules/checkout/Module.php:71
+msgid "Checkout"
+msgstr "Finalizar compra"
+
+#: modules/checkout/Module.php:54
+msgid "A shorter checkout form and Bangladeshi phone number checks."
+msgstr ""
+"Un formulario de pago más corto y comprobación de números de teléfono de "
+"Bangladés."
+
+#: modules/checkout/Module.php:98
+msgid "Phone number"
+msgstr "Número de teléfono"
+
+#: modules/checkout/Module.php:99
+msgid "Check Bangladeshi mobile numbers"
+msgstr "Comprobar números de móvil de Bangladés"
+
+#: modules/checkout/Module.php:100
+msgid ""
+"Only for customers whose country is Bangladesh. Numbers like +8801712345678 "
+"are saved as 01712345678."
+msgstr ""
+"Solo para clientes cuyo país es Bangladés. Números como +8801712345678 se "
+"guardan como 01712345678."
+
+#: modules/checkout/Module.php:101
+msgid "Form fields"
+msgstr "Campos del formulario"
+
+#: modules/checkout/Module.php:102
+msgid "Use my own field list"
+msgstr "Usar mi propia lista de campos"
+
+#: modules/checkout/Module.php:103
+msgid ""
+"Hide fields you do not need and move the rest up or down. Name, phone and "
+"country always stay."
+msgstr ""
+"Oculta los campos que no necesites y mueve el resto hacia arriba o hacia "
+"abajo. El nombre, el teléfono y el país siempre se mantienen."
+
+#: modules/checkout/Module.php:104
+msgid "Use the short form"
+msgstr "Usar el formulario corto"
+
+#: modules/checkout/Module.php:105
+msgid "Hides last name, company, address line 2 and postcode."
+msgstr "Oculta apellidos, empresa, dirección línea 2 y código postal."
+
+#: modules/checkout/Module.php:106
+msgid "Reset to default"
+msgstr "Restablecer valores por defecto"
+
+#: modules/checkout/Module.php:107
+msgid "Shown"
+msgstr "Visible"
+
+#: modules/checkout/Module.php:108
+msgid "Hidden"
+msgstr "Oculto"
+
+#: modules/checkout/Module.php:109
+msgid "Always shown"
+msgstr "Siempre visible"
+
+#: modules/checkout/Module.php:110
+msgid "Move up"
+msgstr "Subir"
+
+#: modules/checkout/Module.php:111
+msgid "Move down"
+msgstr "Bajar"
+
+#: modules/checkout/Module.php:113
+msgid ""
+"Field changes apply to the classic checkout. The Checkout block keeps its "
+"own fields."
+msgstr ""
+"Los cambios de campos se aplican a la página de pago clásica. El bloque de "
+"finalizar compra mantiene sus propios campos."
+
+#: modules/checkout/Module.php:117
+msgid "First name"
+msgstr "Nombre"
+
+#: modules/checkout/Module.php:118
+msgid "Last name"
+msgstr "Apellidos"
+
+#: modules/checkout/Module.php:119
+msgid "Company"
+msgstr "Empresa"
+
+#: modules/checkout/Module.php:120 modules/shipping/Module.php:89
+msgid "Country"
+msgstr "País"
+
+#: modules/checkout/Module.php:122
+msgid "Address line 2"
+msgstr "Dirección línea 2"
+
+#: modules/checkout/Module.php:123
+msgid "Town / city (thana or upazila)"
+msgstr "Localidad / ciudad (thana o upazila)"
+
+#: modules/checkout/Module.php:125
+msgid "Postcode"
+msgstr "Código postal"
+
+#: modules/checkout/Module.php:127 modules/fake-order/Module.php:61
+#: modules/receipts/Module.php:73
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: modules/checkout/Module.php:128
+msgid "Order notes"
+msgstr "Notas del pedido"
+
+#: modules/checkout/PhoneRules.php:28
+msgid "Please enter a valid mobile number, like 01712345678."
+msgstr "Introduce un número de móvil válido, como 01712345678."
+
+#: modules/dashboard/Module.php:25
+msgid ""
+"Today's sales, orders that need you, and order handling from your phone."
+msgstr ""
+"Ventas de hoy, pedidos que requieren tu atención y gestión de pedidos desde "
+"el móvil."
+
+#. translators: %s: first name
+#: modules/dashboard/Module.php:50
+msgid "Good morning, %s"
+msgstr "Buenos días, %s"
+
+#. translators: %s: first name
+#: modules/dashboard/Module.php:52
+msgid "Good afternoon, %s"
+msgstr "Buenas tardes, %s"
+
+#. translators: %s: first name
+#: modules/dashboard/Module.php:54
+msgid "Good evening, %s"
+msgstr "Buenas noches, %s"
+
+#: modules/dashboard/Module.php:55
+msgid "Welcome back"
+msgstr "Hola de nuevo"
+
+#. translators: %s: time of day
+#: modules/dashboard/Module.php:57
+msgid "Updated %s"
+msgstr "Actualizado %s"
+
+#: modules/dashboard/Module.php:58
+msgid "View orders"
+msgstr "Ver pedidos"
+
+#: modules/dashboard/Module.php:59
+msgid "Today's sales"
+msgstr "Ventas de hoy"
+
+#: modules/dashboard/Module.php:60
+msgid "Orders today"
+msgstr "Pedidos de hoy"
+
+#: modules/dashboard/Module.php:62
+msgid "Pending orders"
+msgstr "Pedidos pendientes"
+
+#: modules/dashboard/Module.php:63
+msgid "waiting to be handled"
+msgstr "esperando gestión"
+
+#: modules/dashboard/Module.php:64
+msgid "vs yesterday"
+msgstr "frente a ayer"
+
+#: modules/dashboard/Module.php:65
+msgid "Same as yesterday"
+msgstr "Igual que ayer"
+
+#: modules/dashboard/Module.php:66
+msgid "Up from 0 yesterday"
+msgstr "Sube desde 0 ayer"
+
+#: modules/dashboard/Module.php:67
+msgid "Sales, last 7 days"
+msgstr "Ventas, últimos 7 días"
+
+#: modules/dashboard/Module.php:68
+msgid "Orders that are processing, on hold or completed."
+msgstr "Pedidos en proceso, en espera o completados."
+
+#. translators: %s: amount of money
+#: modules/dashboard/Module.php:70
+msgid "%s this week"
+msgstr "%s esta semana"
+
+#: modules/dashboard/Module.php:71
+msgid "No sales in the last 7 days yet."
+msgstr "Aún no hay ventas en los últimos 7 días."
+
+#: modules/dashboard/Module.php:73
+msgid "Day"
+msgstr "Día"
+
+#: modules/dashboard/Module.php:76
+msgid "Orders to handle"
+msgstr "Pedidos por gestionar"
+
+#. translators: 1: order number, 2: how long, e.g. "waiting 3 days"
+#: modules/dashboard/Module.php:78
+msgid "Oldest: #%1$s, %2$s"
+msgstr "El más antiguo: n.º %1$s, %2$s"
+
+#: modules/dashboard/Module.php:79
+msgid "All orders are handled."
+msgstr "Todos los pedidos están gestionados."
+
+#: modules/dashboard/Module.php:80
+msgid "Best sellers"
+msgstr "Más vendidos"
+
+#: modules/dashboard/Module.php:81
+msgid "Last 7 days, by units sold"
+msgstr "Últimos 7 días, por unidades vendidas"
+
+#: modules/dashboard/Module.php:84
+msgid "Stock alerts"
+msgstr "Alertas de inventario"
+
+#: modules/dashboard/Module.php:85
+msgid "Stock looks good."
+msgstr "El inventario está bien."
+
+#. translators: %s: quantity left
+#: modules/dashboard/Module.php:87
+msgid "%s left"
+msgstr "Quedan %s"
+
+#: modules/dashboard/Module.php:89
+msgid "View all"
+msgstr "Ver todo"
+
+#: modules/dashboard/Module.php:90
+msgid "Recent orders"
+msgstr "Pedidos recientes"
+
+#: modules/dashboard/Module.php:91
+msgid "No orders yet."
+msgstr "Aún no hay pedidos."
+
+#: modules/dashboard/Module.php:98
+msgid "Search by name, phone or order number"
+msgstr "Buscar por nombre, teléfono o número de pedido"
+
+#: modules/dashboard/Module.php:99
+msgid "No orders found."
+msgstr "No se han encontrado pedidos."
+
+#: modules/dashboard/Module.php:101
+msgid "Open"
+msgstr "Abiertos"
+
+#. translators: %s: order number
+#: modules/dashboard/Module.php:104
+#: modules/receipts-pro/templates/thermal.php:60
+#: modules/receipts/templates/invoice.php:46
+#: modules/receipts/templates/packing-slip.php:47
+msgid "Order #%s"
+msgstr "Pedido n.º %s"
+
+#: modules/dashboard/Module.php:105
+msgid "Call"
+msgstr "Llamar"
+
+#: modules/dashboard/Module.php:108 modules/receipts/templates/invoice.php:62
+msgid "Ship to"
+msgstr "Enviar a"
+
+#: modules/dashboard/Module.php:109
+#: modules/receipts/templates/packing-slip.php:95
+msgid "Customer note"
+msgstr "Nota del cliente"
+
+#: modules/dashboard/Module.php:111
+#: modules/receipts-pro/templates/thermal.php:88
+#: modules/receipts/templates/invoice.php:104
+#: modules/receipts/templates/packing-slip.php:64
+msgid "Cash to collect"
+msgstr "Importe a cobrar"
+
+#: modules/dashboard/Module.php:112
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#: modules/dashboard/Module.php:114
+msgid "Discount"
+msgstr "Descuento"
+
+#: modules/dashboard/Module.php:116
+msgid "Notes"
+msgstr "Notas"
+
+#: modules/dashboard/Module.php:117
+msgid "Add a note"
+msgstr "Añadir una nota"
+
+#: modules/dashboard/Module.php:118
+msgid "Write a note…"
+msgstr "Escribe una nota…"
+
+#: modules/dashboard/Module.php:119
+msgid "Send to the customer"
+msgstr "Enviar al cliente"
+
+#: modules/dashboard/Module.php:120
+msgid "Save note"
+msgstr "Guardar nota"
+
+#: modules/dashboard/Module.php:123 modules/receipts/Module.php:126
+#: modules/receipts/Receipt.php:53 modules/receipts/templates/invoice.php:45
+msgid "Invoice"
+msgstr "Factura"
+
+#: modules/dashboard/Module.php:124 modules/receipts/Module.php:131
+#: modules/receipts/Receipt.php:57
+#: modules/receipts/templates/packing-slip.php:46
+msgid "Packing slip"
+msgstr "Albarán"
+
+#: modules/dashboard/Module.php:126 modules/receipts/templates/invoice.php:72
+#: modules/receipts/templates/packing-slip.php:74
+msgid "Qty"
+msgstr "Cant."
+
+#: modules/dashboard/OrdersRest.php:180
+msgid "Status changed from StoreCockpit."
+msgstr "Estado cambiado desde StoreCockpit."
+
+#: modules/dashboard/OrdersRest.php:197
+msgid "Please write a note first."
+msgstr "Primero escribe una nota."
+
+#: modules/dashboard/OrdersRest.php:212 modules/fake-order/Rest.php:158
+#: modules/receipts/Receipt.php:33 modules/shipping/Rest.php:276
+msgid "This order does not exist."
+msgstr "Este pedido no existe."
+
+#. translators: %s: time since, e.g. "3 days"
+#: modules/dashboard/Summary.php:119
+msgid "waiting %s"
+msgstr "esperando %s"
+
+#: modules/fake-order/Blocklist.php:96
+msgid "Choose phone, IP address or email."
+msgstr "Elige teléfono, dirección IP o correo electrónico."
+
+#: modules/fake-order/Blocklist.php:101
+msgid ""
+"This does not look like a phone number. Choose IP address or Email for those."
+msgstr ""
+"Esto no parece un número de teléfono. Elige Dirección IP o Correo "
+"electrónico para esos."
+
+#: modules/fake-order/Blocklist.php:106
+msgid "This does not look like a valid value for the chosen type."
+msgstr "Esto no parece un valor válido para el tipo elegido."
+
+#: modules/fake-order/Blocklist.php:110
+msgid "This is already on the blocklist."
+msgstr "Esto ya está en la lista de bloqueo."
+
+#: modules/fake-order/Blocklist.php:126
+msgid "Could not save. Please try again."
+msgstr "No se ha podido guardar. Inténtalo de nuevo."
+
+#: modules/fake-order/Checker.php:31
+msgid "Sorry, we cannot accept this order. Please contact the store."
+msgstr ""
+"Lo sentimos, no podemos aceptar este pedido. Ponte en contacto con la tienda."
+
+#: modules/fake-order/Checker.php:36
+msgid ""
+"You have placed several orders already. Please wait a while before ordering "
+"again, or contact the store."
+msgstr ""
+"Ya has realizado varios pedidos. Espera un rato antes de volver a pedir o "
+"ponte en contacto con la tienda."
+
+#: modules/fake-order/Module.php:22
+msgid "Fake order protection"
+msgstr "Protección contra pedidos falsos"
+
+#: modules/fake-order/Module.php:26
+msgid "Block phone numbers and IP addresses, and limit repeat orders."
+msgstr ""
+"Bloquea números de teléfono y direcciones IP, y limita los pedidos repetidos."
+
+#: modules/fake-order/Module.php:36
+msgid "Blocklist"
+msgstr "Lista de bloqueo"
+
+#: modules/fake-order/Module.php:57
+msgid "Add to blocklist"
+msgstr "Añadir a la lista de bloqueo"
+
+#: modules/fake-order/Module.php:58
+msgid "Type"
+msgstr "Tipo"
+
+#: modules/fake-order/Module.php:60
+msgid "IP address"
+msgstr "Dirección IP"
+
+#: modules/fake-order/Module.php:63
+msgid "Phone, IP address or email"
+msgstr "Teléfono, dirección IP o correo electrónico"
+
+#: modules/fake-order/Module.php:64
+msgid "Reason (optional)"
+msgstr "Motivo (opcional)"
+
+#: modules/fake-order/Module.php:65
+msgid "Block"
+msgstr "Bloquear"
+
+#: modules/fake-order/Module.php:66
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#: modules/fake-order/Module.php:67
+msgid "Search the blocklist"
+msgstr "Buscar en la lista de bloqueo"
+
+#: modules/fake-order/Module.php:68
+msgid "Nothing is blocked yet."
+msgstr "Aún no hay nada bloqueado."
+
+#: modules/fake-order/Module.php:69
+msgid "Remove"
+msgstr "Quitar"
+
+#: modules/fake-order/Module.php:70
+msgid "Remove from blocklist?"
+msgstr "¿Quitar de la lista de bloqueo?"
+
+#: modules/fake-order/Module.php:71
+msgid "This customer will be able to order again."
+msgstr "Este cliente podrá volver a hacer pedidos."
+
+#: modules/fake-order/Module.php:72
+msgid "Removed"
+msgstr "Quitado"
+
+#: modules/fake-order/Module.php:74
+msgid "Order limit"
+msgstr "Límite de pedidos"
+
+#: modules/fake-order/Module.php:75
+msgid "Limit orders per phone number and IP address"
+msgstr "Limitar pedidos por número de teléfono y dirección IP"
+
+#: modules/fake-order/Module.php:76
+msgid "Most orders allowed"
+msgstr "Máximo de pedidos permitidos"
+
+#: modules/fake-order/Module.php:77
+msgid "within this many hours"
+msgstr "en este número de horas"
+
+#: modules/fake-order/Module.php:78
+msgid "Message for blocked customers (optional)"
+msgstr "Mensaje para clientes bloqueados (opcional)"
+
+#: modules/fake-order/Module.php:79
+msgid "Message when the limit is reached (optional)"
+msgstr "Mensaje cuando se alcanza el límite (opcional)"
+
+#: modules/fake-order/Module.php:81
+msgid "My site is behind a proxy or CDN (such as Cloudflare)"
+msgstr "Mi sitio está detrás de un proxy o CDN (como Cloudflare)"
+
+#: modules/fake-order/Module.php:82
+msgid ""
+"Only switch this on if you are sure. Then the visitor address is read from "
+"the proxy headers, which anyone can fake if your site is not really behind a "
+"proxy."
+msgstr ""
+"Actívalo solo si estás seguro. Entonces la dirección del visitante se lee de "
+"las cabeceras del proxy, que cualquiera puede falsificar si tu sitio no está "
+"realmente detrás de un proxy."
+
+#: modules/fake-order/Module.php:83
+msgid "Cancelled, failed and refunded orders do not count."
+msgstr "Los pedidos cancelados, fallidos y reembolsados no cuentan."
+
+#: modules/fake-order/Module.php:84
+msgid "Leave empty to use a polite default message."
+msgstr "Déjalo vacío para usar un mensaje amable por defecto."
+
+#: modules/fake-order/Module.php:128
+msgid "Block this phone"
+msgstr "Bloquear este teléfono"
+
+#: modules/fake-order/Module.php:128
+msgid "Unblock this phone"
+msgstr "Desbloquear este teléfono"
+
+#: modules/fake-order/Module.php:128
+msgid "This phone number is on your blocklist."
+msgstr "Este número de teléfono está en tu lista de bloqueo."
+
+#: modules/fake-order/Module.php:129
+msgid "Block this IP"
+msgstr "Bloquear esta IP"
+
+#: modules/fake-order/Module.php:129
+msgid "Unblock this IP"
+msgstr "Desbloquear esta IP"
+
+#: modules/fake-order/Module.php:129
+msgid "This IP address is on your blocklist."
+msgstr "Esta dirección IP está en tu lista de bloqueo."
+
+#: modules/fake-order/Rest.php:143
+msgid "This entry does not exist."
+msgstr "Esta entrada no existe."
+
+#: modules/fake-order/Rest.php:165
+msgid "This order has no value to block."
+msgstr "Este pedido no tiene ningún valor que bloquear."
+
+#. translators: %s: order number
+#: modules/fake-order/Rest.php:174
+msgid "Blocked from order #%s"
+msgstr "Bloqueado desde el pedido n.º %s"
+
+#: modules/products-pro/Attributes.php:132
+#: modules/products-pro/Attributes.php:192
+#: modules/products-pro/Attributes.php:207
+msgid "This attribute does not exist any more."
+msgstr "Este atributo ya no existe."
+
+#: modules/products-pro/Attributes.php:135
+msgid "Reload the page and try again."
+msgstr "Recarga la página e inténtalo de nuevo."
+
+#: modules/products-pro/Attributes.php:149 modules/products/Terms.php:266
+msgid "Enter a name (up to 200 characters)."
+msgstr "Escribe un nombre (máximo 200 caracteres)."
+
+#: modules/products-pro/Attributes.php:210
+#: modules/products-pro/Attributes.php:301 modules/products/Terms.php:249
+msgid "Could not delete it."
+msgstr "No se ha podido borrar."
+
+#: modules/products-pro/Attributes.php:279
+#: modules/products-pro/Attributes.php:296
+msgid "This value does not exist any more."
+msgstr "Este valor ya no existe."
+
+#: modules/products-pro/Export.php:56
+msgid "You are not allowed to export products."
+msgstr "No tienes permiso para exportar productos."
+
+#: modules/products-pro/Import.php:68
+msgid "You are not allowed to import products."
+msgstr "No tienes permiso para importar productos."
+
+#: modules/products-pro/Import.php:105
+msgid "This upload has expired. Choose the file again."
+msgstr "Esta subida ha caducado. Elige el archivo de nuevo."
+
+#: modules/products-pro/Import.php:119
+msgid "The file did not arrive. Please try again."
+msgstr "El archivo no ha llegado. Inténtalo de nuevo."
+
+#. translators: %s: largest file size, e.g. "64 MB"
+#: modules/products-pro/Import.php:123
+msgid "The file is empty or larger than %s."
+msgstr "El archivo está vacío o supera %s."
+
+#: modules/products-pro/Import.php:126 modules/products-pro/Import.php:162
+msgid "Choose a CSV file."
+msgstr "Elige un archivo CSV."
+
+#: modules/products-pro/Import.php:156
+msgid "The file could not be saved on the server."
+msgstr "No se ha podido guardar el archivo en el servidor."
+
+#: modules/products-pro/Import.php:211
+msgid "The first line of the file must name the columns."
+msgstr "La primera línea del archivo debe indicar los nombres de las columnas."
+
+#: modules/products-pro/Module.php:41
+msgid "Import product"
+msgstr "Importar producto"
+
+#: modules/products-pro/Module.php:48
+msgid "Variations"
+msgstr "Variaciones"
+
+#: modules/products-pro/Module.php:63
+msgid ""
+"Add a product. Choose Simple for one price, or With variations when it comes "
+"in sizes, colours and so on."
+msgstr ""
+"Añade un producto. Elige Simple para un solo precio, o Con variaciones si "
+"viene en tallas, colores, etc."
+
+#: modules/products-pro/Module.php:64
+msgid "Product type"
+msgstr "Tipo de producto"
+
+#: modules/products-pro/Module.php:65
+msgid "Simple"
+msgstr "Simple"
+
+#: modules/products-pro/Module.php:66
+msgid "With variations"
+msgstr "Con variaciones"
+
+#: modules/products-pro/Module.php:67
+msgid "Choose the values this product comes in"
+msgstr "Elige los valores en los que se presenta este producto"
+
+#: modules/products-pro/Module.php:68
+msgid ""
+"There are no attributes with values yet. Add some, like Size or Color, under "
+"Variations first."
+msgstr ""
+"Aún no hay atributos con valores. Añade algunos, como Talla o Color, en "
+"Variaciones primero."
+
+#: modules/products-pro/Module.php:69
+msgid "Manage variations"
+msgstr "Gestionar variaciones"
+
+#: modules/products-pro/Module.php:70
+msgid "Choose at least one value to create the variations."
+msgstr "Elige al menos un valor para crear las variaciones."
+
+#. translators: %d: the most variations at once
+#: modules/products-pro/Module.php:72
+msgid ""
+"That makes too many variations. You can add up to %d at a time; choose fewer "
+"values."
+msgstr ""
+"Eso genera demasiadas variaciones. Puedes añadir hasta %d a la vez; elige "
+"menos valores."
+
+#. translators: %d: number of variations
+#: modules/products-pro/Module.php:74
+msgid "Variations (%d)"
+msgstr "Variaciones (%d)"
+
+#: modules/products-pro/Module.php:75
+msgid "Price for all variations"
+msgstr "Precio para todas las variaciones"
+
+#: modules/products-pro/Module.php:76
+msgid "Apply to all"
+msgstr "Aplicar a todas"
+
+#: modules/products-pro/Module.php:77
+msgid "Stock (optional)"
+msgstr "Inventario (opcional)"
+
+#: modules/products-pro/Module.php:78 modules/products-pro/Variable.php:141
+msgid "Every variation needs a price."
+msgstr "Cada variación necesita un precio."
+
+#: modules/products-pro/Module.php:79
+msgid "Export products"
+msgstr "Exportar productos"
+
+#. translators: %s: percent done, e.g. 40
+#: modules/products-pro/Module.php:81
+msgid "Exporting… %s%%"
+msgstr "Exportando… %s%%"
+
+#: modules/products-pro/Module.php:82
+msgid "Export ready"
+msgstr "Exportación lista"
+
+#: modules/products-pro/Module.php:83
+msgid ""
+"Add many products at once, or update the ones you have, from a CSV file. A "
+"file exported from WooCommerce works as it is."
+msgstr ""
+"Añade muchos productos a la vez, o actualiza los que ya tienes, desde un "
+"archivo CSV. Un archivo exportado desde WooCommerce funciona tal cual."
+
+#: modules/products-pro/Module.php:84
+msgid "Choose a CSV file"
+msgstr "Elige un archivo CSV"
+
+#: modules/products-pro/Module.php:85
+msgid "Download a sample file"
+msgstr "Descargar un archivo de ejemplo"
+
+#: modules/products-pro/Module.php:86
+msgid "Reading the file…"
+msgstr "Leyendo el archivo…"
+
+#: modules/products-pro/Module.php:87
+msgid "How the columns will be read"
+msgstr "Cómo se leerán las columnas"
+
+#: modules/products-pro/Module.php:88
+msgid "Column in your file"
+msgstr "Columna de tu archivo"
+
+#: modules/products-pro/Module.php:89
+msgid "Filled in as"
+msgstr "Se rellena como"
+
+#: modules/products-pro/Module.php:90 modules/products-pro/Module.php:100
+msgid "Not imported"
+msgstr "No se importa"
+
+#: modules/products-pro/Module.php:91
+msgid ""
+"No column is called Name, SKU or ID, so the importer cannot tell which "
+"products these are."
+msgstr ""
+"Ninguna columna se llama Name, SKU o ID, así que el importador no puede "
+"saber de qué productos se trata."
+
+#: modules/products-pro/Module.php:92
+msgid "Update products that already exist (matched by ID or SKU)"
+msgstr "Actualizar los productos que ya existen (según ID o SKU)"
+
+#: modules/products-pro/Module.php:93
+msgid "Start import"
+msgstr "Iniciar importación"
+
+#. translators: %s: percent done, e.g. "40%"
+#: modules/products-pro/Module.php:95
+msgid "Importing… %s"
+msgstr "Importando… %s"
+
+#: modules/products-pro/Module.php:96
+msgid "Keep this page open until it finishes."
+msgstr "Mantén esta página abierta hasta que termine."
+
+#: modules/products-pro/Module.php:97
+msgid "Import finished"
+msgstr "Importación finalizada"
+
+#: modules/products-pro/Module.php:98
+msgid "Added"
+msgstr "Añadidos"
+
+#: modules/products-pro/Module.php:99
+msgid "Updated"
+msgstr "Actualizados"
+
+#: modules/products-pro/Module.php:102
+msgid "What went wrong"
+msgstr "Qué ha fallado"
+
+#: modules/products-pro/Module.php:103
+msgid "Import another file"
+msgstr "Importar otro archivo"
+
+#: modules/products-pro/Module.php:104
+msgid ""
+"The import stopped. Products already imported stay; you can start again."
+msgstr ""
+"La importación se ha detenido. Los productos ya importados se conservan; "
+"puedes empezar de nuevo."
+
+#. translators: %s: largest file size, e.g. "64 MB"
+#: modules/products-pro/Module.php:106
+msgid "Largest file: %s"
+msgstr "Tamaño máximo del archivo: %s"
+
+#: modules/products-pro/Module.php:107
+msgid ""
+"Attributes such as Size or Color. A variable product uses their values (S, "
+"M, L) to make its variations."
+msgstr ""
+"Atributos como Talla o Color. Un producto variable usa sus valores (S, M, L) "
+"para crear sus variaciones."
+
+#: modules/products-pro/Module.php:108
+msgid "Add attribute"
+msgstr "Añadir atributo"
+
+#: modules/products-pro/Module.php:109
+msgid "Edit attribute"
+msgstr "Editar atributo"
+
+#: modules/products-pro/Module.php:110
+msgid "Attribute name"
+msgstr "Nombre del atributo"
+
+#: modules/products-pro/Module.php:111
+msgid "For example Size or Color."
+msgstr "Por ejemplo, Talla o Color."
+
+#. translators: %s: number of values
+#: modules/products-pro/Module.php:113
+msgid "%s values"
+msgstr "%s valores"
+
+#: modules/products-pro/Module.php:114
+msgid "1 value"
+msgstr "1 valor"
+
+#: modules/products-pro/Module.php:115
+msgid "Values"
+msgstr "Valores"
+
+#: modules/products-pro/Module.php:116
+msgid "Add a value"
+msgstr "Añadir un valor"
+
+#: modules/products-pro/Module.php:117
+msgid "Value, for example Large"
+msgstr "Valor, por ejemplo Grande"
+
+#: modules/products-pro/Module.php:118
+msgid "No values yet."
+msgstr "Todavía no hay valores."
+
+#: modules/products-pro/Module.php:119
+msgid "No attributes yet."
+msgstr "Todavía no hay atributos."
+
+#: modules/products-pro/Module.php:120
+msgid "This also deletes its values, and products that use it lose it."
+msgstr ""
+"Esto también borra sus valores, y los productos que lo usan lo pierden."
+
+#: modules/products-pro/Module.php:121
+msgid "All attributes"
+msgstr "Todos los atributos"
+
+#: modules/products-pro/Module.php:122
+msgid "Save name"
+msgstr "Guardar nombre"
+
+#: modules/products-pro/Module.php:123
+msgid "Delete this value"
+msgstr "Borrar este valor"
+
+#: modules/products-pro/Variable.php:69 modules/products-pro/Variable.php:77
+msgid "An attribute you chose does not exist any more."
+msgstr "Un atributo que elegiste ya no existe."
+
+#: modules/products-pro/Variable.php:84
+msgid "Choose at least one value for each attribute you use."
+msgstr "Elige al menos un valor para cada atributo que uses."
+
+#: modules/products-pro/Variable.php:95
+msgid "Choose between 1 and 4 attributes for the variations."
+msgstr "Elige entre 1 y 4 atributos para las variaciones."
+
+#. translators: %d: the most variations one product can have here
+#: modules/products-pro/Variable.php:106
+msgid "A product can have up to %d variations here. Choose fewer values."
+msgstr ""
+"Un producto puede tener hasta %d variaciones aquí. Elige menos valores."
+
+#: modules/products-pro/Variable.php:109 modules/products-pro/Variable.php:124
+#: modules/products-pro/Variable.php:131
+msgid "A variation does not match the attributes you chose."
+msgstr "Una variación no coincide con los atributos que elegiste."
+
+#: modules/products-pro/Variable.php:138 modules/products/Create.php:108
+#: modules/products/Edit.php:313 modules/products/Rest.php:206
+msgid "Enter a price as a number, like 250 or 99.50."
+msgstr "Introduce un precio como número, por ejemplo 250 o 99.50."
+
+#: modules/products-pro/Variable.php:144 modules/products/Create.php:111
+#: modules/products/Edit.php:316 modules/products/Rest.php:209
+msgid "The sale price must be lower than the regular price."
+msgstr "El precio rebajado debe ser inferior al precio normal."
+
+#: modules/products-pro/Variable.php:150 modules/products/Create.php:121
+#: modules/products/Edit.php:210
+msgid "Another product already uses this SKU."
+msgstr "Otro producto ya usa este SKU."
+
+#: modules/products/Create.php:53
+msgid "You are not allowed to add products."
+msgstr "No tienes permiso para añadir productos."
+
+#: modules/products/Create.php:87 modules/products/Edit.php:201
+msgid "Enter the product name (up to 200 characters)."
+msgstr "Escribe el nombre del producto (máximo 200 caracteres)."
+
+#: modules/products/Create.php:94
+msgid "Products with variations are part of StoreCockpit Pro."
+msgstr "Los productos con variaciones forman parte de StoreCockpit Pro."
+
+#: modules/products/Create.php:116 modules/products/Edit.php:218
+#: modules/products/Rest.php:156
+msgid "This status is not allowed here."
+msgstr "Este estado no está permitido aquí."
+
+#: modules/products/Create.php:132 modules/products/Edit.php:335
+#: modules/products/Rest.php:168
+msgid "Unknown stock status."
+msgstr "Estado de inventario desconocido."
+
+#: modules/products/Create.php:146 modules/products/Create.php:151
+#: modules/products/Edit.php:233 modules/products/Edit.php:241
+msgid "Choose an image from the media library."
+msgstr "Elige una imagen de la biblioteca de medios."
+
+#: modules/products/Create.php:217 modules/products/Edit.php:355
+msgid "A category or brand you chose does not exist any more."
+msgstr "Una categoría o marca que has elegido ya no existe."
+
+#: modules/products/Edit.php:61
+msgid "You are not allowed to delete this product."
+msgstr "No tienes permiso para eliminar este producto."
+
+#: modules/products/Edit.php:78
+msgid "You are not allowed to edit this product."
+msgstr "No tienes permiso para editar este producto."
+
+#: modules/products/Edit.php:95 modules/products/Edit.php:124
+#: modules/products/Rest.php:138 modules/stock/Rest.php:112
+msgid "This product does not exist."
+msgstr "Este producto no existe."
+
+#: modules/products/Edit.php:99
+msgid ""
+"The trash is turned off on this site, so products cannot be removed from "
+"here."
+msgstr ""
+"La papelera está desactivada en este sitio, así que no se pueden eliminar "
+"productos desde aquí."
+
+#: modules/products/Edit.php:105
+msgid "The product could not be moved to the trash."
+msgstr "No se pudo mover el producto a la papelera."
+
+#: modules/products/Module.php:25
+msgid ""
+"Find products and change price, stock and visibility without leaving the "
+"list."
+msgstr ""
+"Busca productos y cambia el precio, el inventario y la visibilidad sin salir "
+"de la lista."
+
+#: modules/products/Module.php:41
+msgid "All products"
+msgstr "Todos los productos"
+
+#: modules/products/Module.php:46 modules/products/Module.php:107
+msgid "Add product"
+msgstr "Añadir producto"
+
+#: modules/products/Module.php:56 modules/products/Module.php:98
+msgid "Brand"
+msgstr "Marca"
+
+#: modules/products/Module.php:67
+msgid "Search by name or SKU"
+msgstr "Buscar por nombre o SKU"
+
+#: modules/products/Module.php:68
+msgid "No products found."
+msgstr "No se han encontrado productos."
+
+#: modules/products/Module.php:74
+msgid "Price"
+msgstr "Precio"
+
+#: modules/products/Module.php:75
+msgid "Sale"
+msgstr "Oferta"
+
+#: modules/products/Module.php:76
+msgid "+ Sale price"
+msgstr "+ Precio rebajado"
+
+#: modules/products/Module.php:77
+msgid "No price"
+msgstr "Sin precio"
+
+#: modules/products/Module.php:79
+msgid "Quantity is not tracked"
+msgstr "No se controla la cantidad"
+
+#: modules/products/Module.php:83
+msgid "Show variations"
+msgstr "Mostrar variaciones"
+
+#: modules/products/Module.php:84
+msgid "Hide variations"
+msgstr "Ocultar variaciones"
+
+#: modules/products/Module.php:85
+msgid "Prices are set on each variation."
+msgstr "Los precios se fijan en cada variación."
+
+#: modules/products/Module.php:90
+msgid "Product name"
+msgstr "Nombre del producto"
+
+#: modules/products/Module.php:91
+msgid "Sale price"
+msgstr "Precio rebajado"
+
+#: modules/products/Module.php:92
+msgid "SKU (optional)"
+msgstr "SKU (opcional)"
+
+#: modules/products/Module.php:93
+msgid "Track the quantity in stock"
+msgstr "Controlar la cantidad en inventario"
+
+#: modules/products/Module.php:94
+msgid "Quantity in stock"
+msgstr "Cantidad en inventario"
+
+#: modules/products/Module.php:95
+msgid "Stock status"
+msgstr "Estado del inventario"
+
+#: modules/products/Module.php:96
+msgid "Visibility"
+msgstr "Visibilidad"
+
+#: modules/products/Module.php:99
+msgid "None yet. Add some under Category."
+msgstr "Ninguna todavía. Añade algunas en Categoría."
+
+#: modules/products/Module.php:100
+msgid "Short description"
+msgstr "Descripción corta"
+
+#: modules/products/Module.php:101
+msgid "Product image"
+msgstr "Imagen del producto"
+
+#: modules/products/Module.php:102
+msgid "Choose image"
+msgstr "Elegir imagen"
+
+#: modules/products/Module.php:103
+msgid "Change image"
+msgstr "Cambiar imagen"
+
+#: modules/products/Module.php:104
+msgid "Remove image"
+msgstr "Quitar imagen"
+
+#: modules/products/Module.php:105 modules/receipts/Module.php:81
+msgid "The media library could not be opened. Reload the page and try again."
+msgstr ""
+"No se ha podido abrir la biblioteca de medios. Recarga la página e inténtalo "
+"de nuevo."
+
+#: modules/products/Module.php:106
+msgid "Add a product: its name, price, stock, pictures and categories."
+msgstr "Añada un producto: su nombre, precio, stock, imágenes y categorías."
+
+#: modules/products/Module.php:108 modules/products/Module.php:159
+msgid "Edit"
+msgstr "Editar"
+
+#: modules/products/Module.php:109
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: modules/products/Module.php:110
+msgid "Product saved"
+msgstr "Producto guardado"
+
+#: modules/products/Module.php:111
+msgid "Description"
+msgstr "Descripción"
+
+#: modules/products/Module.php:112
+msgid "View in the shop"
+msgstr "Ver en la tienda"
+
+#: modules/products/Module.php:113
+msgid ""
+"This product has variations. Change the price and stock of each variation in "
+"the products list."
+msgstr ""
+"Este producto tiene variaciones. Cambia el precio y el stock de cada "
+"variación en la lista de productos."
+
+#: modules/products/Module.php:114
+msgid "Gallery images"
+msgstr "Imágenes de la galería"
+
+#: modules/products/Module.php:115
+msgid "Add images"
+msgstr "Añadir imágenes"
+
+#: modules/products/Module.php:116
+msgid ""
+"More pictures shown under the main one. Use the arrows to change the order."
+msgstr ""
+"Más imágenes que se muestran bajo la principal. Usa las flechas para cambiar "
+"el orden."
+
+#: modules/products/Module.php:117
+msgid "Move earlier"
+msgstr "Mover antes"
+
+#: modules/products/Module.php:118
+msgid "Move later"
+msgstr "Mover después"
+
+#: modules/products/Module.php:120
+msgid "Move this product to the trash?"
+msgstr "¿Mover este producto a la papelera?"
+
+#: modules/products/Module.php:121
+msgid ""
+"It leaves your shop right away. You can restore it later in WooCommerce "
+"under Products, Trash."
+msgstr ""
+"Desaparece de tu tienda de inmediato. Puedes restaurarlo más tarde en "
+"WooCommerce, en Productos, Papelera."
+
+#: modules/products/Module.php:122
+msgid "Product moved to the trash"
+msgstr "Producto movido a la papelera"
+
+#: modules/products/Module.php:123
+msgid "Products per page"
+msgstr "Productos por página"
+
+#: modules/products/Module.php:124
+msgid "Product added"
+msgstr "Producto añadido"
+
+#: modules/products/Module.php:125
+msgid "Add another"
+msgstr "Añadir otro"
+
+#: modules/products/Module.php:126
+msgid "Open the full editor"
+msgstr "Abrir el editor completo"
+
+#: modules/products/Module.php:127
+msgid "See all products"
+msgstr "Ver todos los productos"
+
+#: modules/products/Module.php:128
+msgid "Enter the product name first."
+msgstr "Escribe primero el nombre del producto."
+
+#: modules/products/Module.php:130
+msgid "Add category"
+msgstr "Añadir categoría"
+
+#: modules/products/Module.php:131
+msgid "Add brand"
+msgstr "Añadir marca"
+
+#: modules/products/Module.php:132
+msgid "Edit category"
+msgstr "Editar categoría"
+
+#: modules/products/Module.php:133
+msgid "Edit brand"
+msgstr "Editar marca"
+
+#: modules/products/Module.php:134
+msgid "Name"
+msgstr "Nombre"
+
+#: modules/products/Module.php:135
+msgid "Link name (optional)"
+msgstr "Nombre para el enlace (opcional)"
+
+#: modules/products/Module.php:136
+msgid ""
+"The short form used in web addresses. Leave empty to make it from the name."
+msgstr ""
+"La forma corta que se usa en las direcciones web. Déjalo vacío para crearla "
+"a partir del nombre."
+
+#: modules/products/Module.php:137
+msgid "Parent"
+msgstr "Superior"
+
+#: modules/products/Module.php:138
+msgid "None (top level)"
+msgstr "Ninguna (nivel principal)"
+
+#: modules/products/Module.php:139
+msgid "Description (optional)"
+msgstr "Descripción (opcional)"
+
+#. translators: %s: number of products
+#: modules/products/Module.php:141
+msgid "%s products"
+msgstr "%s productos"
+
+#: modules/products/Module.php:142
+msgid "1 product"
+msgstr "1 producto"
+
+#: modules/products/Module.php:143
+msgid "No categories yet."
+msgstr "Todavía no hay categorías."
+
+#: modules/products/Module.php:144
+msgid "No brands yet."
+msgstr "Todavía no hay marcas."
+
+#: modules/products/Module.php:145
+msgid ""
+"Brands are not available on this store. They come with WooCommerce 9.6 or "
+"newer."
+msgstr ""
+"Las marcas no están disponibles en esta tienda. Vienen con WooCommerce 9.6 o "
+"posterior."
+
+#: modules/products/Module.php:146
+msgid "Default"
+msgstr "Predeterminada"
+
+#: modules/products/Module.php:147
+msgid "Delete this?"
+msgstr "¿Borrar esto?"
+
+#: modules/products/Module.php:148
+msgid "The products in it are not deleted. They just lose this one."
+msgstr ""
+"Los productos que contiene no se borran. Solo dejan de tener este elemento."
+
+#: modules/products/Module.php:149
+msgid "Delete"
+msgstr "Borrar"
+
+#: modules/products/Module.php:150
+msgid "Deleted"
+msgstr "Borrado"
+
+#: modules/products/Module.php:152
+msgid "Categories per page"
+msgstr "Categorías por página"
+
+#: modules/products/Module.php:153
+msgid "Brands per page"
+msgstr "Marcas por página"
+
+#: modules/products/Module.php:154
+msgid "Previous"
+msgstr "Anterior"
+
+#: modules/products/Module.php:155
+msgid "Next"
+msgstr "Siguiente"
+
+#: modules/products/Module.php:156
+msgid "Pages"
+msgstr "Páginas"
+
+#. translators: 1: first number on the page, 2: last number on the page, 3: total
+#: modules/products/Module.php:158
+msgid "Showing %1$s–%2$s of %3$s"
+msgstr "Mostrando %1$s–%2$s de %3$s"
+
+#: modules/products/Rest.php:165
+msgid "This product tracks quantity, so its stock status follows the quantity."
+msgstr ""
+"Este producto controla la cantidad, así que su estado de inventario depende "
+"de la cantidad."
+
+#: modules/products/Rest.php:175 modules/stock/Rest.php:115
+msgid "This product does not track quantity."
+msgstr "Este producto no controla la cantidad."
+
+#: modules/products/Rest.php:199
+msgid "Change prices on the variations of this product."
+msgstr "Cambia los precios en las variaciones de este producto."
+
+#: modules/products/Terms.php:140
+msgid "This is not available on this store."
+msgstr "Esto no está disponible en esta tienda."
+
+#: modules/products/Terms.php:210 modules/products/Terms.php:241
+msgid "This does not exist any more."
+msgstr "Esto ya no existe."
+
+#: modules/products/Terms.php:244
+msgid "This is the default one and cannot be deleted."
+msgstr "Este es el predeterminado y no se puede borrar."
+
+#: modules/products/Terms.php:281
+msgid "The parent you chose does not exist."
+msgstr "El elemento superior que has elegido no existe."
+
+#: modules/products/Terms.php:284
+msgid "Something cannot sit under itself."
+msgstr "Un elemento no puede estar dentro de sí mismo."
+
+#: modules/receipts-pro/BulkPrint.php:72
+msgid "There is nothing to print."
+msgstr "No hay nada que imprimir."
+
+#: modules/receipts-pro/BulkPrint.php:88
+msgid "Print receipts"
+msgstr "Imprimir recibos"
+
+#: modules/receipts-pro/Module.php:54
+msgid "Thermal receipt (80 mm)"
+msgstr "Recibo térmico (80 mm)"
+
+#. translators: %s: maximum number of orders
+#: modules/receipts-pro/Rest.php:82
+msgid "Choose between 1 and %s orders."
+msgstr "Elige entre 1 y %s pedidos."
+
+#: modules/receipts-pro/Rest.php:86
+msgid "Unknown receipt type."
+msgstr "Tipo de recibo desconocido."
+
+#. translators: %s: order number
+#: modules/receipts-pro/templates/thermal.php:25
+msgid "Receipt #%s"
+msgstr "Recibo n.º %s"
+
+#: modules/receipts/Module.php:24 modules/receipts/Module.php:38
+msgid "Receipts"
+msgstr "Recibos"
+
+#: modules/receipts/Module.php:28
+msgid "Print an invoice or packing slip for any order in one tap."
+msgstr ""
+"Imprime una factura o un albarán de cualquier pedido con un solo toque."
+
+#: modules/receipts/Module.php:69
+msgid "These details appear at the top of every invoice and packing slip."
+msgstr "Estos datos aparecen en la parte superior de cada factura y albarán."
+
+#: modules/receipts/Module.php:70
+msgid "Store name"
+msgstr "Nombre de la tienda"
+
+#: modules/receipts/Module.php:74
+msgid "Footer note"
+msgstr "Nota al pie"
+
+#: modules/receipts/Module.php:75
+msgid "For example: thank you, return policy, or a website address."
+msgstr ""
+"Por ejemplo: un agradecimiento, la política de devoluciones o la dirección "
+"de una web."
+
+#: modules/receipts/Module.php:76
+msgid "Logo"
+msgstr "Logotipo"
+
+#: modules/receipts/Module.php:77
+msgid "Choose logo"
+msgstr "Elegir logotipo"
+
+#: modules/receipts/Module.php:78
+msgid "Change logo"
+msgstr "Cambiar logotipo"
+
+#: modules/receipts/Module.php:79
+msgid "Remove logo"
+msgstr "Quitar logotipo"
+
+#. translators: %s: order number
+#: modules/receipts/templates/invoice.php:25
+msgid "Invoice #%s"
+msgstr "Factura n.º %s"
+
+#: modules/receipts/templates/invoice.php:54
+msgid "Bill to"
+msgstr "Facturar a"
+
+#: modules/receipts/templates/invoice.php:71
+#: modules/receipts/templates/packing-slip.php:73
+msgid "Item"
+msgstr "Artículo"
+
+#. translators: %s: order number
+#: modules/receipts/templates/packing-slip.php:26
+msgid "Packing slip #%s"
+msgstr "Albarán n.º %s"
+
+#: modules/receipts/templates/packing-slip.php:54
+msgid "Deliver to"
+msgstr "Entregar a"
+
+#: modules/shipping/CourierService.php:25
+msgid "This courier is not available."
+msgstr "Esta empresa de mensajería no está disponible."
+
+#: modules/shipping/CourierService.php:28
+msgid "This courier is not set up yet. Add its keys first."
+msgstr ""
+"Esta empresa de mensajería aún no está configurada. Añade primero sus claves."
+
+#: modules/shipping/CourierService.php:31
+#: modules/shipping/CourierService.php:43
+msgid "This order is already sent to a courier."
+msgstr "Este pedido ya se ha enviado a una empresa de mensajería."
+
+#: modules/shipping/CourierService.php:36
+msgid "This order is being sent right now. Please wait a moment."
+msgstr "Este pedido se está enviando ahora mismo. Espera un momento."
+
+#. translators: 1: courier name, 2: tracking number
+#: modules/shipping/CourierService.php:71
+msgid "Sent to %1$s. Tracking: %2$s"
+msgstr "Enviado a %1$s. Seguimiento: %2$s"
+
+#: modules/shipping/CourierService.php:88 modules/shipping/ManualCourier.php:76
+msgid "This courier cannot be tracked from here."
+msgstr "Esta empresa de mensajería no se puede seguir desde aquí."
+
+#: modules/shipping/CourierService.php:112
+msgid "This order is not sent to a courier."
+msgstr "Este pedido no se ha enviado a ninguna empresa de mensajería."
+
+#. translators: %s: courier name
+#: modules/shipping/CourierService.php:127
+msgid "Courier booking removed (%s)."
+msgstr "Reserva de mensajería eliminada (%s)."
+
+#: modules/shipping/DistrictMethod.php:24
+msgid "StoreCockpit delivery charge"
+msgstr "Coste de entrega de StoreCockpit"
+
+#: modules/shipping/DistrictMethod.php:25
+msgid ""
+"Delivery charge by region. Set the charges in the StoreCockpit panel under "
+"Delivery."
+msgstr ""
+"Coste de entrega por región. Configura los costes en el panel de "
+"StoreCockpit, en Entrega."
+
+#: modules/shipping/ManualCourier.php:22
+msgid "Other courier (enter tracking number)"
+msgstr "Otra empresa de mensajería (introduce el número de seguimiento)"
+
+#: modules/shipping/ManualCourier.php:33
+msgid "Courier name"
+msgstr "Nombre de la empresa de mensajería"
+
+#: modules/shipping/ManualCourier.php:39
+msgid "Tracking or consignment number"
+msgstr "Número de seguimiento o de envío"
+
+#: modules/shipping/ManualCourier.php:45
+msgid "Tracking link (optional)"
+msgstr "Enlace de seguimiento (opcional)"
+
+#: modules/shipping/ManualCourier.php:58
+msgid "Enter the courier name and the tracking number."
+msgstr ""
+"Introduce el nombre de la empresa de mensajería y el número de seguimiento."
+
+#: modules/shipping/ManualCourier.php:67
+msgid "Sent"
+msgstr "Enviado"
+
+#: modules/shipping/Module.php:23
+msgid "Delivery and couriers"
+msgstr "Entrega y mensajería"
+
+#: modules/shipping/Module.php:27
+msgid "Delivery charge by region, and sending orders to a courier."
+msgstr ""
+"Coste de entrega por región y envío de pedidos a una empresa de mensajería."
+
+#: modules/shipping/Module.php:37
+msgid "Delivery"
+msgstr "Entrega"
+
+#: modules/shipping/Module.php:48
+msgid ""
+"Not set up yet. Customers will not see this delivery charge until you save "
+"it below."
+msgstr ""
+"Aún no configurado. Los clientes no verán este coste de entrega hasta que lo "
+"guardes abajo."
+
+#. translators: %s: shipping zone name(s)
+#: modules/shipping/Module.php:50
+msgid "Switched on in the shipping zone: %s"
+msgstr "Activado en la zona de envío: %s"
+
+#: modules/shipping/Module.php:51
+msgid ""
+"It is not switched on in any WooCommerce shipping zone yet, so customers "
+"cannot choose it."
+msgstr ""
+"Aún no está activado en ninguna zona de envío de WooCommerce, así que los "
+"clientes no pueden elegirlo."
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:53
+msgid "Switch it on for %s"
+msgstr "Activar para %s"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:55
+msgid "Switch on for %s?"
+msgstr "¿Activar para %s?"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:57
+msgid ""
+"This adds the delivery charge to the shipping zone that covers %s (a zone "
+"with no regions covers everywhere), and creates a zone for it only if there "
+"is none. Your other shipping methods are not changed, so they may still "
+"appear at checkout until you switch them off in WooCommerce."
+msgstr ""
+"Esto añade el coste de entrega a la zona de envío que cubre %s (una zona sin "
+"regiones cubre todas partes) y solo crea una zona nueva si no existe "
+"ninguna. Tus otros métodos de envío no cambian, así que es posible que sigan "
+"apareciendo al finalizar la compra hasta que los desactives en WooCommerce."
+
+#: modules/shipping/Module.php:58
+msgid "Switch on"
+msgstr "Activar"
+
+#. translators: %s: shipping zone name
+#: modules/shipping/Module.php:60
+msgid "Switched on in zone: %s"
+msgstr "Activado en la zona: %s"
+
+#. translators: %s: names of other shipping methods
+#: modules/shipping/Module.php:62
+msgid ""
+"These other methods are also on in that zone: %s. Customers may see them too."
+msgstr ""
+"Estos otros métodos también están activos en esa zona: %s. Los clientes "
+"también pueden verlos."
+
+#: modules/shipping/Module.php:63
+msgid "Open WooCommerce shipping settings"
+msgstr "Abrir los ajustes de envío de WooCommerce"
+
+#: modules/shipping/Module.php:64
+msgid "Charges"
+msgstr "Costes"
+
+#: modules/shipping/Module.php:65
+msgid "Name shown at checkout"
+msgstr "Nombre mostrado al finalizar la compra"
+
+#: modules/shipping/Module.php:66
+msgid "Charge for all other regions"
+msgstr "Coste para el resto de regiones"
+
+#. translators: %s: amount with currency symbol
+#: modules/shipping/Module.php:68
+msgid "Free from %s"
+msgstr "Gratis desde %s"
+
+#: modules/shipping/Module.php:69
+msgid "Free delivery when the order is at least (0 = never)"
+msgstr "Entrega gratuita cuando el pedido sea de al menos (0 = nunca)"
+
+#: modules/shipping/Module.php:70
+msgid "Areas with their own charge"
+msgstr "Áreas con su propio coste"
+
+#: modules/shipping/Module.php:71
+msgid "Example: an area for the capital city with its own, lower charge."
+msgstr "Ejemplo: un área para la capital con su propio coste, más bajo."
+
+#: modules/shipping/Module.php:72
+msgid "Area name"
+msgstr "Nombre del área"
+
+#: modules/shipping/Module.php:73
+msgid "Charge"
+msgstr "Coste"
+
+#: modules/shipping/Module.php:74
+msgid "Regions"
+msgstr "Regiones"
+
+#: modules/shipping/Module.php:75
+msgid "Choose regions"
+msgstr "Elegir regiones"
+
+#: modules/shipping/Module.php:76
+msgid "None chosen"
+msgstr "Ninguno elegido"
+
+#. translators: %s: number of regions
+#: modules/shipping/Module.php:78
+msgid "%s regions"
+msgstr "%s regiones"
+
+#: modules/shipping/Module.php:79
+msgid "Search regions"
+msgstr "Buscar regiones"
+
+#. translators: %s: name of the area that already has this region
+#: modules/shipping/Module.php:81
+msgid "In: %s"
+msgstr "En: %s"
+
+#: modules/shipping/Module.php:82
+msgid "Done"
+msgstr "Hecho"
+
+#: modules/shipping/Module.php:83
+msgid "+ Add an area"
+msgstr "+ Añadir un área"
+
+#: modules/shipping/Module.php:84
+msgid "Remove area"
+msgstr "Quitar área"
+
+#: modules/shipping/Module.php:86
+msgid "New area"
+msgstr "Nueva área"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:88
+msgid "This charge is only offered for addresses in %s."
+msgstr "Este coste solo se ofrece para direcciones en %s."
+
+#: modules/shipping/Module.php:90
+msgid "Customers in this country are offered this delivery charge."
+msgstr "A los clientes de este país se les ofrece este coste de entrega."
+
+#: modules/shipping/Module.php:91
+msgid ""
+"This country has no states or provinces to choose from, so the charge above "
+"applies to the whole country."
+msgstr ""
+"Este país no tiene estados ni provincias para elegir, así que el coste de "
+"arriba se aplica a todo el país."
+
+#: modules/shipping/Module.php:92
+msgid ""
+"The regions of your areas were cleared because they belong to the other "
+"country. Choose them again."
+msgstr ""
+"Las regiones de tus áreas se han borrado porque pertenecen al otro país. "
+"Elígelas de nuevo."
+
+#: modules/shipping/Module.php:93
+msgid "Shipping zones"
+msgstr "Zonas de envío"
+
+#: modules/shipping/Module.php:94
+msgid ""
+"WooCommerce shows customers the shipping methods of the first zone that "
+"matches their address. A zone is a set of countries or regions."
+msgstr ""
+"WooCommerce muestra a los clientes los métodos de envío de la primera zona "
+"que coincide con su dirección. Una zona es un conjunto de países o regiones."
+
+#: modules/shipping/Module.php:95
+msgid "+ Add a shipping zone"
+msgstr "+ Añadir una zona de envío"
+
+#: modules/shipping/Module.php:96
+msgid "Zone name"
+msgstr "Nombre de la zona"
+
+#: modules/shipping/Module.php:97
+msgid "Zone regions"
+msgstr "Regiones de la zona"
+
+#: modules/shipping/Module.php:98
+msgid "Search for a continent, country or region"
+msgstr "Busca un continente, país o región"
+
+#: modules/shipping/Module.php:99
+msgid "Continent"
+msgstr "Continente"
+
+#: modules/shipping/Module.php:100
+msgid "Every country"
+msgstr "Todos los países"
+
+#. translators: %s: name of the place
+#: modules/shipping/Module.php:102
+msgid "Remove %s"
+msgstr "Quitar %s"
+
+#: modules/shipping/Module.php:103
+msgid "Limit to specific ZIP/postcodes"
+msgstr "Limitar a códigos postales concretos"
+
+#: modules/shipping/Module.php:104
+msgid "ZIP/postcodes"
+msgstr "Códigos postales"
+
+#: modules/shipping/Module.php:105
+msgid ""
+"One per line. Wildcards (CB23*) and numeric ranges (90210...99000) work."
+msgstr ""
+"Uno por línea. Funcionan comodines (CB23*) y rangos numéricos "
+"(90210...99000)."
+
+#: modules/shipping/Module.php:106
+msgid "Offer the delivery charge in this zone"
+msgstr "Ofrecer el cargo de entrega en esta zona"
+
+#: modules/shipping/Module.php:107
+msgid "Add zone"
+msgstr "Añadir zona"
+
+#: modules/shipping/Module.php:108
+msgid "Move zone up"
+msgstr "Subir zona"
+
+#: modules/shipping/Module.php:109
+msgid "Move zone down"
+msgstr "Bajar zona"
+
+#: modules/shipping/Module.php:110
+msgid "Use the arrows to change which zone is checked first."
+msgstr "Usa las flechas para cambiar qué zona se comprueba primero."
+
+#: modules/shipping/Module.php:111
+msgid "Zone order saved"
+msgstr "Orden de zonas guardado"
+
+#: modules/shipping/Module.php:112
+msgid "Edit shipping zone"
+msgstr "Editar zona de envío"
+
+#: modules/shipping/Module.php:113
+msgid "Save zone"
+msgstr "Guardar zona"
+
+#: modules/shipping/Module.php:114
+msgid "Shipping zone saved"
+msgstr "Zona de envío guardada"
+
+#: modules/shipping/Module.php:115
+msgid "Delete zone"
+msgstr "Eliminar zona"
+
+#: modules/shipping/Module.php:116
+msgid "Delete this shipping zone?"
+msgstr "¿Eliminar esta zona de envío?"
+
+#: modules/shipping/Module.php:117
+msgid ""
+"Its shipping methods go with it, and customers whose address matched it are "
+"offered the next zone that matches."
+msgstr ""
+"Sus métodos de envío se eliminan con ella, y a los clientes cuya dirección "
+"coincidía se les ofrecerá la siguiente zona que coincida."
+
+#: modules/shipping/Module.php:118
+msgid "Shipping zone deleted"
+msgstr "Zona de envío eliminada"
+
+#: modules/shipping/Module.php:119
+msgid ""
+"This zone covers every place no other zone covers. Only its delivery charge "
+"can be switched here."
+msgstr ""
+"Esta zona cubre todos los lugares que no cubre ninguna otra zona. Aquí solo "
+"se puede activar o desactivar su cargo de entrega."
+
+#: modules/shipping/Module.php:120
+msgid "Shipping zone added"
+msgstr "Zona de envío añadida"
+
+#: modules/shipping/Module.php:121
+msgid "No shipping methods yet"
+msgstr "Aún no hay métodos de envío"
+
+#. translators: %s: country name
+#: modules/shipping/Module.php:123
+msgid ""
+"The delivery charge is only offered for %s, so it will not appear in this "
+"zone."
+msgstr ""
+"El cargo de entrega solo se ofrece para %s, así que no aparecerá en esta "
+"zona."
+
+#: modules/shipping/Module.php:124
+msgid "Couriers"
+msgstr "Empresas de mensajería"
+
+#: modules/shipping/Module.php:125
+msgid ""
+"Open an order to send it to a courier. Add-on plugins can offer automatic "
+"booking with courier services."
+msgstr ""
+"Abre un pedido para enviarlo a una empresa de mensajería. Los plugins "
+"complementarios pueden ofrecer reservas automáticas con servicios de "
+"mensajería."
+
+#: modules/shipping/Module.php:180 modules/shipping/Module.php:196
+msgid "Courier"
+msgstr "Empresa de mensajería"
+
+#: modules/shipping/Module.php:184
+msgid "Tracking"
+msgstr "Seguimiento"
+
+#: modules/shipping/Module.php:203
+msgid "Check courier status"
+msgstr "Comprobar estado del envío"
+
+#: modules/shipping/Module.php:213
+msgid "Cancel at courier"
+msgstr "Cancelar en la mensajería"
+
+#: modules/shipping/Module.php:213
+msgid "Remove courier details"
+msgstr "Quitar datos de mensajería"
+
+#: modules/shipping/Module.php:220
+msgid "Cancel this parcel?"
+msgstr "¿Cancelar este paquete?"
+
+#: modules/shipping/Module.php:221
+msgid "The courier will be told to stop this delivery."
+msgstr "Se pedirá a la empresa de mensajería que detenga esta entrega."
+
+#: modules/shipping/Module.php:222
+msgid "Cancel parcel"
+msgstr "Cancelar paquete"
+
+#: modules/shipping/Module.php:234
+msgid "Add courier tracking"
+msgstr "Añadir seguimiento de mensajería"
+
+#. translators: %s: courier name
+#: modules/shipping/Module.php:234
+msgid "Send to %s"
+msgstr "Enviar a %s"
+
+#. translators: %s: courier name
+#: modules/shipping/Module.php:245
+msgid "Send to %s?"
+msgstr "¿Enviar a %s?"
+
+#. translators: %s: courier name
+#: modules/shipping/Module.php:246
+msgid "The parcel is booked with the courier now. This may cost money."
+msgstr ""
+"El paquete se reserva ahora con la empresa de mensajería. Esto puede tener "
+"un coste."
+
+#: modules/shipping/Module.php:247
+msgid "Send"
+msgstr "Enviar"
+
+#: modules/shipping/Rates.php:72
+msgid "Delivery charge"
+msgstr "Coste de entrega"
+
+#: modules/shipping/Rates.php:103 modules/shipping/Rest.php:175
+msgid "Choose a country you ship to."
+msgstr "Elige un país al que envíes."
+
+#: modules/shipping/Rates.php:116
+msgid "Enter charges as numbers, like 60 or 120.50."
+msgstr "Introduce los costes como números, por ejemplo 60 o 120.50."
+
+#: modules/shipping/Rates.php:121
+msgid "Too many areas. Please keep it to 30 or fewer."
+msgstr "Demasiadas áreas. No pongas más de 30."
+
+#: modules/shipping/Rates.php:125
+msgid "This country has no regions to choose from, so it cannot have areas."
+msgstr "Este país no tiene regiones para elegir, así que no puede tener áreas."
+
+#: modules/shipping/Rates.php:136
+msgid "Give every area a name."
+msgstr "Ponle un nombre a cada área."
+
+#. translators: %s: area name
+#: modules/shipping/Rates.php:140
+msgid "Enter the charge for \"%s\" as a number."
+msgstr "Introduce el coste de \"%s\" como número."
+
+#. translators: %s: area name
+#: modules/shipping/Rates.php:144
+msgid "Choose at least one region for \"%s\"."
+msgstr "Elige al menos una región para \"%s\"."
+
+#: modules/shipping/Rates.php:149 modules/shipping/ShippingZones.php:284
+msgid "One of the regions is not valid."
+msgstr "Una de las regiones no es válida."
+
+#. translators: %s: region name
+#: modules/shipping/Rates.php:153
+msgid "%s is in more than one area. A region can only be in one."
+msgstr "%s está en más de un área. Una región solo puede estar en una."
+
+#: modules/shipping/Rates.php:201
+msgid "Free delivery"
+msgstr "Entrega gratuita"
+
+#: modules/shipping/ShippingZones.php:90 modules/shipping/ShippingZones.php:114
+#: modules/shipping/ShippingZones.php:182
+msgid "Everywhere"
+msgstr "En todas partes"
+
+#: modules/shipping/ShippingZones.php:250
+msgid "Choose at least one country or region (up to 100)."
+msgstr "Elige al menos un país o región (hasta 100)."
+
+#: modules/shipping/ShippingZones.php:290
+msgid "A postcode is too long."
+msgstr "Un código postal es demasiado largo."
+
+#: modules/shipping/ShippingZones.php:307
+msgid "Give the zone a name."
+msgstr "Dale un nombre a la zona."
+
+#: modules/shipping/ShippingZones.php:399
+#: modules/shipping/ShippingZones.php:481
+msgid "This zone does not exist."
+msgstr "Esta zona no existe."
+
+#: modules/shipping/ShippingZones.php:453
+msgid "The list of zones has changed. Reload the page and try again."
+msgstr "La lista de zonas ha cambiado. Recarga la página e inténtalo de nuevo."
+
+#: modules/shipping/ShippingZones.php:476
+msgid "The zone for everywhere else cannot be deleted."
+msgstr "La zona para el resto de lugares no se puede eliminar."
+
+#: modules/stock-history/Module.php:45
+msgid "No stock changes recorded yet. Changes are recorded from now on."
+msgstr ""
+"Aún no hay cambios de inventario registrados. Los cambios se registran a "
+"partir de ahora."
+
+#: modules/stock-history/Module.php:49
+msgid "WordPress admin"
+msgstr "Administración de WordPress"
+
+#: modules/stock-history/Module.php:51
+msgid "unknown"
+msgstr "desconocido"
+
+#: modules/stock-history/Module.php:53
+msgid "History older than 180 days is removed automatically."
+msgstr "El historial de más de 180 días se elimina automáticamente."
+
+#: modules/stock/Module.php:26
+msgid "See what is running low and change quantities with one tap."
+msgstr "Mira qué se está agotando y cambia las cantidades con un toque."
+
+#: modules/stock/Module.php:54
+msgid "Nothing is running low. Nice."
+msgstr "No se está agotando nada. ¡Bien!"
+
+#: modules/stock/Module.php:55
+msgid "Nothing is out of stock."
+msgstr "No hay nada sin existencias."
+
+#: modules/stock/Module.php:56
+msgid "Warn me when stock is at or below"
+msgstr "Avisarme cuando el inventario sea igual o inferior a"
+
+#: modules/stock/Module.php:57
+msgid "units"
+msgstr "unidades"
+
+#: modules/stock/Module.php:59
+msgid ""
+"Quantity is not tracked for this product. Turn on stock management in "
+"WooCommerce to use + and −."
+msgstr ""
+"No se controla la cantidad de este producto. Activa la gestión de inventario "
+"en WooCommerce para usar + y −."
+
+#: modules/stock/Module.php:60
+msgid "Decrease stock"
+msgstr "Reducir inventario"
+
+#: modules/stock/Module.php:61
+msgid "Increase stock"
+msgstr "Aumentar inventario"
+
+#: modules/stock/Rest.php:120
+msgid "Choose how many units to add or remove."
+msgstr "Elige cuántas unidades añadir o quitar."
+
+#: storecockpit.php:26
+msgid ""
+"StoreCockpit Lite and StoreCockpit Pro cannot be active together. Please "
+"deactivate one of them."
+msgstr "StoreCockpit Lite y StoreCockpit Pro no pueden estar activos a la vez. Desactive uno de ellos."
+
+#~ msgid "StoreCockpit – All-in-One Store Manager for WooCommerce"
+#~ msgstr "StoreCockpit – Gestor de tienda todo en uno para WooCommerce"
+
+#~ msgid ""
+#~ "Run your whole WooCommerce store from one panel, on desktop or phone: "
+#~ "orders, products, stock, receipts, fake-order protection, checkout, "
+#~ "shipping, bulk edit, reports and stock history."
+#~ msgstr ""
+#~ "Gestiona toda tu tienda WooCommerce desde un solo panel, en el ordenador "
+#~ "o en el móvil: pedidos, productos, inventario, recibos, protección contra "
+#~ "pedidos falsos, finalizar compra, envíos, edición masiva, informes e "
+#~ "historial de inventario."
+
+#~ msgid "Shop"
+#~ msgstr "Tienda"
+
+#~ msgid "SEO"
+#~ msgstr "SEO"
+
+#~ msgid ""
+#~ "Page titles and descriptions for products, plus the missing details in "
+#~ "product data for Google."
+#~ msgstr ""
+#~ "Títulos y descripciones de página para los productos, además de los datos "
+#~ "de producto que le faltan a Google."
+
+#~ msgid ""
+#~ "%s is active and already handles SEO. This module stays off so the two do "
+#~ "not clash."
+#~ msgstr ""
+#~ "%s está activo y ya se encarga del SEO. Este módulo permanece desactivado "
+#~ "para que no choquen."
+
+#~ msgid "Page titles and descriptions"
+#~ msgstr "Títulos y descripciones de página"
+
+#~ msgid "Use these templates"
+#~ msgstr "Usar estas plantillas"
+
+#~ msgid ""
+#~ "Many themes add no description at all. Search engines show it under your "
+#~ "link."
+#~ msgstr ""
+#~ "Muchos temas no añaden ninguna descripción. Los buscadores la muestran "
+#~ "debajo de tu enlace."
+
+#~ msgid ""
+#~ "You can use: {title}, {site}, {price}, {category}, {brand}, {sku}, "
+#~ "{excerpt} (products); {title}, {description}, {site} (categories)."
+#~ msgstr ""
+#~ "Puedes usar: {title}, {site}, {price}, {category}, {brand}, {sku}, "
+#~ "{excerpt} (productos); {title}, {description}, {site} (categorías)."
+
+#~ msgid "Product title"
+#~ msgstr "Título del producto"
+
+#~ msgid "Product description"
+#~ msgstr "Descripción del producto"
+
+#~ msgid "Category title"
+#~ msgstr "Título de la categoría"
+
+#~ msgid "Category description"
+#~ msgstr "Descripción de la categoría"
+
+#~ msgid "Shop page title"
+#~ msgstr "Título de la página de la tienda"
+
+#~ msgid "Shop page description"
+#~ msgstr "Descripción de la página de la tienda"
+
+#~ msgid "How it looks now"
+#~ msgstr "Cómo se ve ahora"
+
+#~ msgid "Switch the templates on and save to see them used."
+#~ msgstr "Activa las plantillas y guarda para verlas en uso."
+
+#~ msgid "Product data for Google"
+#~ msgstr "Datos de producto para Google"
+
+#~ msgid ""
+#~ "WooCommerce already shares name, price, stock and brand. These add "
+#~ "details it leaves out. Only share what is true for your store."
+#~ msgstr ""
+#~ "WooCommerce ya comparte el nombre, el precio, el inventario y la marca. "
+#~ "Esto añade los datos que omite. Comparte solo lo que sea cierto para tu "
+#~ "tienda."
+
+#~ msgid "Say every product is new"
+#~ msgstr "Indicar que todos los productos son nuevos"
+
+#~ msgid "Brand for products that have none"
+#~ msgstr "Marca para los productos que no tienen"
+
+#~ msgid ""
+#~ "Leave empty to add nothing. A store that makes its own products can use "
+#~ "its own name."
+#~ msgstr ""
+#~ "Déjalo vacío para no añadir nada. Una tienda que fabrica sus propios "
+#~ "productos puede usar su propio nombre."
+
+#~ msgid "Share the delivery charge"
+#~ msgstr "Compartir el coste de entrega"
+
+#~ msgid "Delivery takes at least (days)"
+#~ msgstr "La entrega tarda como mínimo (días)"
+
+#~ msgid "and at most (days)"
+#~ msgstr "y como máximo (días)"
+
+#~ msgid "Share your return policy"
+#~ msgstr "Compartir tu política de devoluciones"
+
+#~ msgid "Days to return (0 = returns not accepted)"
+#~ msgstr "Días para devolver (0 = no se aceptan devoluciones)"
+
+#~ msgid "Shop page"
+#~ msgstr "Página de la tienda"
+
+#~ msgid "Expired temporary data (transients)"
+#~ msgstr "Datos temporales caducados (transients)"
+
+#~ msgid ""
+#~ "Cached results WordPress and plugins stored for a while and no longer "
+#~ "need."
+#~ msgstr ""
+#~ "Resultados en caché que WordPress y los plugins guardaron durante un "
+#~ "tiempo y ya no necesitan."
+
+#~ msgid "Old shopper sessions"
+#~ msgstr "Sesiones de compradores antiguas"
+
+#~ msgid "Carts of visitors who left long ago and whose session has expired."
+#~ msgstr ""
+#~ "Carritos de visitantes que se fueron hace tiempo y cuya sesión ha "
+#~ "caducado."
+
+#~ msgid "Speed"
+#~ msgstr "Velocidad"
+
+#~ msgid ""
+#~ "Load fewer WooCommerce files on ordinary pages, and clean out old "
+#~ "temporary data."
+#~ msgstr ""
+#~ "Carga menos archivos de WooCommerce en las páginas normales y limpia los "
+#~ "datos temporales antiguos."
+
+#~ msgid ""
+#~ "%s is active. It already has options for this, so the two options below "
+#~ "stay off here to avoid clashing. Use its settings instead."
+#~ msgstr ""
+#~ "%s está activo. Ya tiene opciones para esto, así que las dos opciones de "
+#~ "abajo permanecen desactivadas aquí para evitar conflictos. Usa sus "
+#~ "ajustes en su lugar."
+
+#~ msgid "Fewer files on ordinary pages"
+#~ msgstr "Menos archivos en las páginas normales"
+
+#~ msgid ""
+#~ "Applies only to normal blog posts and pages that show no products, never "
+#~ "to the front page, shop, cart, checkout or account pages."
+#~ msgstr ""
+#~ "Se aplica solo a entradas y páginas normales que no muestran productos, "
+#~ "nunca a la portada, la tienda, el carrito, la página de pago ni las "
+#~ "páginas de la cuenta."
+
+#~ msgid "Stop the cart refresh script"
+#~ msgstr "Detener el script de actualización del carrito"
+
+#~ msgid "The cart count in your header may not update on those pages."
+#~ msgstr ""
+#~ "Puede que el contador del carrito de la cabecera no se actualice en esas "
+#~ "páginas."
+
+#~ msgid "Do not load WooCommerce styles and scripts"
+#~ msgstr "No cargar los estilos ni los scripts de WooCommerce"
+
+#~ msgid ""
+#~ "Check a few pages afterwards. Product boxes added by a page builder or "
+#~ "theme on those pages may need these files."
+#~ msgstr ""
+#~ "Revisa algunas páginas después. Los bloques de productos añadidos por un "
+#~ "maquetador o tema en esas páginas pueden necesitar estos archivos."
+
+#~ msgid "Clean up old data"
+#~ msgstr "Limpiar datos antiguos"
+
+#~ msgid ""
+#~ "Nothing is deleted until you tap the button and confirm. Your orders, "
+#~ "products and customers are never touched."
+#~ msgstr ""
+#~ "No se borra nada hasta que toques el botón y confirmes. Tus pedidos, "
+#~ "productos y clientes nunca se tocan."
+
+#~ msgid "Nothing to clean right now."
+#~ msgstr "No hay nada que limpiar ahora mismo."
+
+#~ msgid "Clean now"
+#~ msgstr "Limpiar ahora"
+
+#~ msgid "Check again"
+#~ msgstr "Volver a comprobar"
+
+#~ msgid "Delete these items?"
+#~ msgstr "¿Borrar estos elementos?"
+
+#~ msgid ""
+#~ "This removes the temporary data listed. It cannot be undone, but "
+#~ "WordPress makes it again when needed."
+#~ msgstr ""
+#~ "Esto elimina los datos temporales indicados. No se puede deshacer, pero "
+#~ "WordPress los vuelve a crear cuando hace falta."
+
+#~ msgid "Cleaned: %s"
+#~ msgstr "Limpiado: %s"
+
+#~ msgid "%s found"
+#~ msgstr "%s encontrados"
+
+#~ msgid "Checking…"
+#~ msgstr "Comprobando…"

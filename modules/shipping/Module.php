@@ -1,0 +1,259 @@
+<?php
+/**
+ * Shipping: delivery charge by district (a WooCommerce shipping method) and handing orders to couriers.
+ * Courier adapters implement StoreCockpit\Couriers\CourierInterface; Free includes a Manual courier, API couriers come from Pro.
+ *
+ * @package StoreCockpit
+ */
+
+namespace StoreCockpit\Modules\Shipping;
+
+use StoreCockpit\Couriers\CourierRegistry;
+use StoreCockpit\Module as BaseModule;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Module extends BaseModule {
+
+	public function id(): string {
+		return 'shipping';
+	}
+
+	public function title(): string {
+		return __( 'Delivery and couriers', 'storecockpit' );
+	}
+
+	public function description(): string {
+		return __( 'Delivery charge by region, and sending orders to a courier.', 'storecockpit' );
+	}
+
+	public function icon(): string {
+		return 'truck';
+	}
+
+	public function nav(): array {
+		return array(
+			array(
+				'label'     => __( 'Delivery', 'storecockpit' ),
+				'route'     => '/delivery',
+				'icon'      => 'truck',
+				'component' => 'shipping/delivery',
+			),
+		);
+	}
+
+	public function strings(): array {
+		return array(
+			'dlSetupTitle'        => __( 'Status', 'storecockpit' ),
+			'dlNotConfigured'     => __( 'Not set up yet. Customers will not see this delivery charge until you save it below.', 'storecockpit' ),
+			/* translators: %s: shipping zone name(s) */
+			'dlZoneOn'            => __( 'Switched on in the shipping zone: %s', 'storecockpit' ),
+			'dlZoneOff'           => __( 'It is not switched on in any WooCommerce shipping zone yet, so customers cannot choose it.', 'storecockpit' ),
+			/* translators: %s: country name */
+			'dlZoneButton'        => __( 'Switch it on for %s', 'storecockpit' ),
+			/* translators: %s: country name */
+			'dlZoneConfirmTitle'  => __( 'Switch on for %s?', 'storecockpit' ),
+			/* translators: %s: country name */
+			'dlZoneConfirmText'   => __( 'This adds the delivery charge to the shipping zone that covers %s (a zone with no regions covers everywhere), and creates a zone for it only if there is none. Your other shipping methods are not changed, so they may still appear at checkout until you switch them off in WooCommerce.', 'storecockpit' ),
+			'dlZoneConfirm'       => __( 'Switch on', 'storecockpit' ),
+			/* translators: %s: shipping zone name */
+			'dlZoneDone'          => __( 'Switched on in zone: %s', 'storecockpit' ),
+			/* translators: %s: names of other shipping methods */
+			'dlZoneOthers'        => __( 'These other methods are also on in that zone: %s. Customers may see them too.', 'storecockpit' ),
+			'dlWcLink'            => __( 'Open WooCommerce shipping settings', 'storecockpit' ),
+			'dlChargesTitle'      => __( 'Charges', 'storecockpit' ),
+			'dlLabel'             => __( 'Name shown at checkout', 'storecockpit' ),
+			'dlDefault'           => __( 'Charge for all other regions', 'storecockpit' ),
+			/* translators: %s: amount with currency symbol */
+			'dlFreeFrom'          => __( 'Free from %s', 'storecockpit' ),
+			'dlFreeOver'          => __( 'Free delivery when the order is at least (0 = never)', 'storecockpit' ),
+			'dlAreasTitle'        => __( 'Areas with their own charge', 'storecockpit' ),
+			'dlAreasHelp'         => __( 'Example: an area for the capital city with its own, lower charge.', 'storecockpit' ),
+			'dlAreaName'          => __( 'Area name', 'storecockpit' ),
+			'dlAreaCharge'        => __( 'Charge', 'storecockpit' ),
+			'dlAreaDistricts'     => __( 'Regions', 'storecockpit' ),
+			'dlChoose'            => __( 'Choose regions', 'storecockpit' ),
+			'dlNoDistricts'       => __( 'None chosen', 'storecockpit' ),
+			/* translators: %s: number of regions */
+			'dlCount'             => __( '%s regions', 'storecockpit' ),
+			'dlSearch'            => __( 'Search regions', 'storecockpit' ),
+			/* translators: %s: name of the area that already has this region */
+			'dlTakenBy'           => __( 'In: %s', 'storecockpit' ),
+			'dlDone'              => __( 'Done', 'storecockpit' ),
+			'dlAddArea'           => __( '+ Add an area', 'storecockpit' ),
+			'dlRemoveArea'        => __( 'Remove area', 'storecockpit' ),
+			'dlSave'              => __( 'Save', 'storecockpit' ),
+			'dlNewArea'           => __( 'New area', 'storecockpit' ),
+			/* translators: %s: country name */
+			'dlOnlyCountry'       => __( 'This charge is only offered for addresses in %s.', 'storecockpit' ),
+			'dlCountry'           => __( 'Country', 'storecockpit' ),
+			'dlCountryHelp'       => __( 'Customers in this country are offered this delivery charge.', 'storecockpit' ),
+			'dlNoRegions'         => __( 'This country has no states or provinces to choose from, so the charge above applies to the whole country.', 'storecockpit' ),
+			'dlRegionsCleared'    => __( 'The regions of your areas were cleared because they belong to the other country. Choose them again.', 'storecockpit' ),
+			'dlZonesTitle'        => __( 'Shipping zones', 'storecockpit' ),
+			'dlZonesHelp'         => __( 'WooCommerce shows customers the shipping methods of the first zone that matches their address. A zone is a set of countries or regions.', 'storecockpit' ),
+			'dlZoneAdd'           => __( '+ Add a shipping zone', 'storecockpit' ),
+			'dlZoneName'          => __( 'Zone name', 'storecockpit' ),
+			'dlZoneRegions'       => __( 'Zone regions', 'storecockpit' ),
+			'dlZoneSearch'        => __( 'Search for a continent, country or region', 'storecockpit' ),
+			'dlZoneContinent'     => __( 'Continent', 'storecockpit' ),
+			'dlZoneAllCountries'  => __( 'Every country', 'storecockpit' ),
+			/* translators: %s: name of the place */
+			'dlZoneRemove'        => __( 'Remove %s', 'storecockpit' ),
+			'dlZoneLimit'         => __( 'Limit to specific ZIP/postcodes', 'storecockpit' ),
+			'dlZonePostcodes'     => __( 'ZIP/postcodes', 'storecockpit' ),
+			'dlZonePostcodesHelp' => __( 'One per line. Wildcards (CB23*) and numeric ranges (90210...99000) work.', 'storecockpit' ),
+			'dlZoneDelivery'      => __( 'Offer the delivery charge in this zone', 'storecockpit' ),
+			'dlZoneSave'          => __( 'Add zone', 'storecockpit' ),
+			'dlZoneUp'            => __( 'Move zone up', 'storecockpit' ),
+			'dlZoneDown'          => __( 'Move zone down', 'storecockpit' ),
+			'dlZoneOrderHelp'     => __( 'Use the arrows to change which zone is checked first.', 'storecockpit' ),
+			'dlZoneOrdered'       => __( 'Zone order saved', 'storecockpit' ),
+			'dlZoneEdit'          => __( 'Edit shipping zone', 'storecockpit' ),
+			'dlZoneUpdate'        => __( 'Save zone', 'storecockpit' ),
+			'dlZoneUpdated'       => __( 'Shipping zone saved', 'storecockpit' ),
+			'dlZoneDelete'        => __( 'Delete zone', 'storecockpit' ),
+			'dlZoneDeleteTitle'   => __( 'Delete this shipping zone?', 'storecockpit' ),
+			'dlZoneDeleteText'    => __( 'Its shipping methods go with it, and customers whose address matched it are offered the next zone that matches.', 'storecockpit' ),
+			'dlZoneDeleted'       => __( 'Shipping zone deleted', 'storecockpit' ),
+			'dlZoneElseNote'      => __( 'This zone covers every place no other zone covers. Only its delivery charge can be switched here.', 'storecockpit' ),
+			'dlZoneAdded'         => __( 'Shipping zone added', 'storecockpit' ),
+			'dlZoneNoMethods'     => __( 'No shipping methods yet', 'storecockpit' ),
+			/* translators: %s: country name */
+			'dlZoneNotCovered'    => __( 'The delivery charge is only offered for %s, so it will not appear in this zone.', 'storecockpit' ),
+			'dlCouriersTitle'     => __( 'Couriers', 'storecockpit' ),
+			'dlCouriersHelp'      => __( 'Open an order to send it to a courier. Add-on plugins can offer automatic booking with courier services.', 'storecockpit' ),
+		);
+	}
+
+	public function boot(): void {
+		add_filter( 'woocommerce_shipping_methods', array( $this, 'register_method' ) );
+		add_filter( 'stcp_couriers', array( $this, 'register_manual_courier' ), 5 );
+		add_filter( 'stcp_order_detail', array( $this, 'add_courier_section' ), 20, 2 );
+
+		add_action(
+			'rest_api_init',
+			static function () {
+				( new Rest() )->register_routes();
+			}
+		);
+	}
+
+	/**
+	 * @param array<string, string> $methods Shipping method classes by id.
+	 * @return array<string, string>
+	 */
+	public function register_method( $methods ): array {
+		$methods[ DistrictMethod::ID ] = DistrictMethod::class;
+
+		return (array) $methods;
+	}
+
+	/**
+	 * @param array<int, mixed> $couriers Couriers so far.
+	 * @return array<int, mixed>
+	 */
+	public function register_manual_courier( $couriers ): array {
+		$couriers[] = new ManualCourier();
+
+		return (array) $couriers;
+	}
+
+	/**
+	 * Courier info and buttons on the order screen: the booking and its actions, or "send to…" for each ready courier.
+	 *
+	 * @param array<string, mixed> $detail Order detail.
+	 * @param \WC_Order            $order  Order.
+	 * @return array<string, mixed>
+	 */
+	public function add_courier_section( $detail, $order ): array {
+		$detail   = (array) $detail;
+		$actions  = isset( $detail['actions'] ) ? (array) $detail['actions'] : array();
+		$sections = isset( $detail['sections'] ) ? (array) $detail['sections'] : array();
+		$base     = '/orders/' . $order->get_id() . '/courier/';
+		$booking  = Booking::get( $order );
+
+		if ( $booking ) {
+			$courier = CourierRegistry::get( (string) $booking['courier'] );
+			$rows    = array(
+				array(
+					'label' => __( 'Courier', 'storecockpit' ),
+					'value' => (string) $booking['courier_label'],
+				),
+				array(
+					'label' => __( 'Tracking', 'storecockpit' ),
+					'value' => (string) $booking['tracking_code'],
+					'href'  => (string) $booking['tracking_url'],
+				),
+			);
+			if ( '' !== (string) $booking['status_label'] ) {
+				$rows[] = array(
+					'label' => __( 'Status', 'storecockpit' ),
+					'value' => (string) $booking['status_label'],
+				);
+			}
+			$sections[] = array(
+				'title' => __( 'Courier', 'storecockpit' ),
+				'rows'  => $rows,
+			);
+
+			if ( $courier && $courier->supports_tracking() ) {
+				$actions[] = array(
+					'id'    => 'courier_track',
+					'label' => __( 'Check courier status', 'storecockpit' ),
+					'tone'  => 'neutral',
+					'path'  => $base . 'track',
+					'body'  => new \stdClass(),
+				);
+			}
+
+			$can_cancel = $courier && $courier->supports_cancel();
+			$cancel     = array(
+				'id'    => 'courier_cancel',
+				'label' => $can_cancel ? __( 'Cancel at courier', 'storecockpit' ) : __( 'Remove courier details', 'storecockpit' ),
+				'tone'  => 'danger',
+				'path'  => $base . 'cancel',
+				'body'  => new \stdClass(),
+			);
+			if ( $can_cancel ) {
+				$cancel['confirm'] = array(
+					'title' => __( 'Cancel this parcel?', 'storecockpit' ),
+					'text'  => __( 'The courier will be told to stop this delivery.', 'storecockpit' ),
+					'label' => __( 'Cancel parcel', 'storecockpit' ),
+				);
+			}
+			$actions[] = $cancel;
+		} else {
+			foreach ( CourierRegistry::all() as $courier ) {
+				if ( ! $courier->is_ready() ) {
+					continue;
+				}
+
+				$action = array(
+					'id'    => 'courier_book_' . $courier->id(),
+					'label' => 'manual' === $courier->id() ? __( 'Add courier tracking', 'storecockpit' ) : sprintf( /* translators: %s: courier name */ __( 'Send to %s', 'storecockpit' ), $courier->label() ),
+					'tone'  => 'primary',
+					'path'  => $base . 'book',
+					'body'  => array( 'courier' => $courier->id() ),
+				);
+
+				if ( $courier->fields() ) {
+					$action['fields'] = $courier->fields();
+					$action['title']  = $action['label'];
+				} else {
+					$action['confirm'] = array(
+						'title' => sprintf( /* translators: %s: courier name */ __( 'Send to %s?', 'storecockpit' ), $courier->label() ),
+						'text'  => __( 'The parcel is booked with the courier now. This may cost money.', 'storecockpit' ),
+						'label' => __( 'Send', 'storecockpit' ),
+					);
+				}
+				$actions[] = $action;
+			}
+		}
+
+		$detail['actions']  = $actions;
+		$detail['sections'] = $sections;
+
+		return $detail;
+	}
+}
