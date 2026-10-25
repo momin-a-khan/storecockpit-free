@@ -88,7 +88,7 @@ final class Module extends BaseModule {
 
 		// Buttons in WooCommerce's own order list.
 		add_filter( 'woocommerce_admin_order_actions', array( $this, 'order_list_actions' ), 10, 2 );
-		add_action( 'admin_head', array( $this, 'order_list_css' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'order_list_css' ) );
 	}
 
 	/**
@@ -145,7 +145,7 @@ final class Module extends BaseModule {
 			return;
 		}
 
-		echo '<style>.wc-action-button-stcp_invoice,.wc-action-button-stcp_packing{width:auto!important;padding:0 8px!important;text-indent:0!important;white-space:nowrap}.wc-action-button-stcp_invoice::after,.wc-action-button-stcp_packing::after{content:none!important}</style>';
+		wp_enqueue_style( 'stcp-order-list', STCP_URL . 'assets/css/order-list.css', array(), STCP_VERSION );
 	}
 
 	/**

@@ -133,19 +133,34 @@ final class CourierService {
 	}
 
 	/**
-	 * Short lock so a double tap cannot book twice. add_option fails if the row exists; a lock older than a minute is stale.
+	 * Short lock so a double tap cannot book twice. add_option fails when the row exists (the option name is unique in
+	 * the database, so only one request can create it). A lock older than a minute is stale; taking it over is one
+	 * UPDATE that only changes the row while it still holds the old time, so when two requests find the same stale
+	 * lock, only one of them changes it and gets the lock.
 	 */
 	private static function lock( string $name ): bool {
+		global $wpdb;
+
 		if ( add_option( $name, time(), '', false ) ) {
 			return true;
 		}
 
-		if ( time() - (int) get_option( $name ) > MINUTE_IN_SECONDS ) {
-			update_option( $name, time(), false );
-			return true;
+		$held = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- A lock must be read from the database itself, not from a cache.
+
+		if ( null === $held || time() - (int) $held <= MINUTE_IN_SECONDS ) {
+			return false;
 		}
 
-		return false;
+		$taken = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", (string) time(), $name, (string) $held ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Atomic take-over of a stale lock.
+
+		if ( 1 !== $taken ) {
+			return false;
+		}
+
+		wp_cache_delete( $name, 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
+
+		return true;
 	}
 
 	private static function error( string $code, string $message, int $status ): \WP_Error {

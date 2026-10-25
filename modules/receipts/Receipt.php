@@ -43,7 +43,7 @@ final class Receipt {
 	/**
 	 * The kinds of receipt that can be printed. Add-ons (Pro) add their own with the `stcp_receipt_types` filter.
 	 *
-	 * @return array<string, array{label: string, template: string}> type => label and absolute template path.
+	 * @return array<string, array{label: string, template: string, style: string}> type => label, absolute template path and the handle of its stylesheet.
 	 */
 	public static function types(): array {
 		return (array) apply_filters(
@@ -52,10 +52,12 @@ final class Receipt {
 				'invoice' => array(
 					'label'    => __( 'Invoice', 'storecockpit' ),
 					'template' => STCP_PATH . 'modules/receipts/templates/invoice.php',
+					'style'    => 'stcp-receipt',
 				),
 				'packing' => array(
 					'label'    => __( 'Packing slip', 'storecockpit' ),
 					'template' => STCP_PATH . 'modules/receipts/templates/packing-slip.php',
+					'style'    => 'stcp-receipt',
 				),
 			)
 		);
@@ -74,8 +76,26 @@ final class Receipt {
 		}
 
 		$store = Settings::all( 'receipts' );
-		$css   = (string) file_get_contents( STCP_PATH . 'modules/receipts/templates/receipt.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin file.
 
 		include $template;
+	}
+
+	/**
+	 * The print pages are standalone documents, so their stylesheet and the print-button script are registered here
+	 * and printed by WordPress's own functions. A bulk print renders many templates in one request, and WordPress prints
+	 * a handle only once per request, so each call first marks the handles as not yet printed.
+	 *
+	 * @param string $style Handle of the stylesheet: stcp-receipt (A4) or stcp-thermal.
+	 */
+	public static function print_assets( string $style ): void {
+		wp_register_style( 'stcp-receipt', STCP_URL . 'assets/css/receipt.css', array(), STCP_VERSION );
+		wp_register_style( 'stcp-thermal', STCP_URL . 'assets/css/thermal.css', array(), STCP_VERSION );
+		wp_register_script( 'stcp-print', STCP_URL . 'assets/js/print.js', array(), STCP_VERSION, true );
+
+		wp_styles()->done  = array_values( array_diff( wp_styles()->done, array( $style ) ) );
+		wp_scripts()->done = array_values( array_diff( wp_scripts()->done, array( 'stcp-print' ) ) );
+
+		wp_print_styles( $style );
+		wp_print_scripts( 'stcp-print' );
 	}
 }

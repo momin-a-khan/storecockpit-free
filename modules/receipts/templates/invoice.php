@@ -4,7 +4,6 @@
  *
  * @var \WC_Order           $order Order.
  * @var array<string,mixed> $store Receipt settings.
- * @var string              $css   Print stylesheet.
  *
  * @package StoreCockpit
  */
@@ -25,12 +24,12 @@ $stcp_is_cod = 'cod' === $order->get_payment_method();
 	echo esc_html( sprintf( __( 'Invoice #%s', 'storecockpit' ), $order->get_order_number() ) );
 	?>
 	</title>
-	<style><?php echo $css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Our own static stylesheet. ?></style>
+	<?php \StoreCockpit\Modules\Receipts\Receipt::print_assets( 'stcp-receipt' ); ?>
 </head>
 <body>
 <div class="toolbar">
-	<button type="button" onclick="window.print()"><?php esc_html_e( 'Print', 'storecockpit' ); ?></button>
-	<button type="button" class="alt" onclick="history.length > 1 ? history.back() : window.close()"><?php esc_html_e( 'Back', 'storecockpit' ); ?></button>
+	<button type="button" data-stcp-print><?php esc_html_e( 'Print', 'storecockpit' ); ?></button>
+	<button type="button" class="alt" data-stcp-back><?php esc_html_e( 'Back', 'storecockpit' ); ?></button>
 </div>
 <div class="sheet">
 	<div class="head">

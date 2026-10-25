@@ -1,0 +1,13 @@
+/* StoreCockpit's invoice and packing-slip buttons on WooCommerce's order list: readable text instead of icons. */
+.wc-action-button-stcp_invoice,
+.wc-action-button-stcp_packing {
+	width: auto !important;
+	padding: 0 8px !important;
+	text-indent: 0 !important;
+	white-space: nowrap;
+}
+
+.wc-action-button-stcp_invoice::after,
+.wc-action-button-stcp_packing::after {
+	content: none !important;
+}

@@ -59,8 +59,13 @@ final class Plugin {
 	private function init(): void {
 		$this->modules = new ModuleManager();
 
+		// The Pro edition ships its own translation files and loads them; the free edition gets its translations from
+		// WordPress.org, which WordPress loads by itself.
+		if ( Edition::is_pro() ) {
+			( new ProTranslations() )->hooks();
+		}
+
 		// Module titles are translated, so modules boot on `init`, not earlier.
-		add_action( 'init', array( $this, 'load_textdomain' ), 1 );
 		add_action( 'init', array( $this, 'boot' ), 5 );
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
 
@@ -73,14 +78,6 @@ final class Plugin {
 		( new Pwa() )->hooks();
 		( new Privacy() )->hooks();
 		( new Preferences() )->hooks();
-	}
-
-	/**
-	 * Loads the translations that ship inside the plugin (Bengali and other common languages). WordPress.org
-	 * downloads translations itself for hosted plugins, but these may lag there, so the bundled files stay as a fallback.
-	 */
-	public function load_textdomain(): void {
-		load_plugin_textdomain( 'storecockpit', false, dirname( plugin_basename( STCP_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Bundled translations as a fallback, see the comment above.
 	}
 
 	public function boot(): void {
