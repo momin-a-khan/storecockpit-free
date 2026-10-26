@@ -33,6 +33,10 @@ final class Receipt {
 			wp_die( esc_html__( 'This order does not exist.', 'storecockpit' ), '', array( 'response' => 404 ) );
 		}
 
+		if ( ! Capabilities::can_view_order( $order_id ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'storecockpit' ), '', array( 'response' => 403 ) );
+		}
+
 		nocache_headers();
 		header( 'Content-Type: text/html; charset=utf-8' );
 

@@ -21,7 +21,7 @@ final class OrdersRest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'list_orders' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_view_orders' ),
 				'args'                => array(
 					'status'   => array(
 						'type'              => 'string',
@@ -54,7 +54,7 @@ final class OrdersRest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_order' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_view_order' ),
 			)
 		);
 
@@ -64,7 +64,7 @@ final class OrdersRest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'change_status' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_edit_order' ),
 				'args'                => array(
 					'status' => array(
 						'type'              => 'string',
@@ -81,7 +81,7 @@ final class OrdersRest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'add_note' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_edit_order' ),
 				'args'                => array(
 					'note'          => array(
 						'type'              => 'string',

@@ -88,7 +88,7 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'block_from_order' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_view_order' ),
 				'args'                => array(
 					'type'    => array(
 						'type'     => 'string',

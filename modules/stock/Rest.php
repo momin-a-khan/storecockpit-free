@@ -50,7 +50,7 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'adjust' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_edit_product' ),
 				'args'                => array(
 					'delta' => array(
 						'type'     => 'integer',
