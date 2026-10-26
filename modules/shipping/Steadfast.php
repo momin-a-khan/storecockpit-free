@@ -140,7 +140,7 @@ final class Steadfast {
 		$args = array(
 			'method'      => $method,
 			'timeout'     => 20,
-			'redirection' => 2,
+			'redirection' => 0, // Never follow a redirect: the keys are in the request headers.
 			'headers'     => array(
 				'Content-Type' => 'application/json',
 				'Accept'       => 'application/json',

@@ -20,7 +20,7 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'summary' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_view_orders' ),
 			)
 		);
 	}

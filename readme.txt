@@ -107,7 +107,7 @@ A switched-off module loads nothing. Admin files load only on the StoreCockpit p
 
 = Which languages does the panel speak? =
 
-English and Bengali are always available. Translations for Spanish, French, German, Brazilian Portuguese, Hindi, Indonesian, Turkish and Simplified Chinese are included too; a site admin adds them under Language → "Add or remove languages". Each person picks their own panel language, and it changes without reloading the page. The rest of wp-admin and your storefront keep the site language. Any other WordPress language can be added as well; its StoreCockpit text shows in English until a storecockpit-{locale}.mo file is added to wp-content/languages/plugins.
+English out of the box. Translations come from translate.wordpress.org, like for every plugin in this directory: once a language has translations there, WordPress installs them with your other updates, and anyone can help translate at https://translate.wordpress.org/projects/wp-plugins/storecockpit/. Each person picks their own panel language (it changes without reloading the page); the rest of wp-admin and your storefront keep the site language. The Pro edition ships with Bengali, Spanish, French, German, Brazilian Portuguese, Hindi, Indonesian, Turkish and Simplified Chinese built in.
 
 = What happens to my data if I delete the plugin? =
 
@@ -143,7 +143,7 @@ The panel's JavaScript in `assets/bundle/` is compiled from the readable sources
 * First release: a mobile-friendly panel for orders, products, stock, receipts, delivery, fake-order protection and analytics.
 * Analytics (Overview, Revenue, Products, Categories, Coupons, Taxes, Customers) with compare, charts, sortable tables and CSV.
 * Delivery zones, product add and edit, categories and brands in the panel.
-* Language switch without reloading, light and dark themes, notifications, and translations for 9 languages.
+* Language switch without reloading, light and dark themes, notifications, and translations through translate.wordpress.org.
 
 == Upgrade Notice ==
 

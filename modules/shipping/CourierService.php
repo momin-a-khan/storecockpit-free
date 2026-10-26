@@ -44,27 +44,29 @@ final class CourierService {
 			}
 
 			$result = $courier->book( $order, $input );
+
+			if ( is_wp_error( $result ) ) {
+				return $result;
+			}
+
+			$record = array(
+				'courier'        => $courier->id(),
+				'courier_label'  => (string) ( $result['courier_label'] ?? $courier->label() ),
+				'consignment_id' => (string) ( $result['consignment_id'] ?? '' ),
+				'tracking_code'  => (string) ( $result['tracking_code'] ?? '' ),
+				'tracking_url'   => esc_url_raw( (string) ( $result['tracking_url'] ?? '' ), array( 'http', 'https' ) ),
+				'status'         => (string) ( $result['status'] ?? 'booked' ),
+				'status_label'   => (string) ( $result['status_label'] ?? '' ),
+				'booked_at'      => gmdate( 'c' ),
+				'booked_by'      => get_current_user_id(),
+			);
+
+			// Saved while the lock is still held, so a second request cannot see "not booked yet" and book again.
+			Booking::save( $order, $record );
 		} finally {
 			delete_option( $lock );
 		}
 
-		if ( is_wp_error( $result ) ) {
-			return $result;
-		}
-
-		$record = array(
-			'courier'        => $courier->id(),
-			'courier_label'  => (string) ( $result['courier_label'] ?? $courier->label() ),
-			'consignment_id' => (string) ( $result['consignment_id'] ?? '' ),
-			'tracking_code'  => (string) ( $result['tracking_code'] ?? '' ),
-			'tracking_url'   => esc_url_raw( (string) ( $result['tracking_url'] ?? '' ), array( 'http', 'https' ) ),
-			'status'         => (string) ( $result['status'] ?? 'booked' ),
-			'status_label'   => (string) ( $result['status_label'] ?? '' ),
-			'booked_at'      => gmdate( 'c' ),
-			'booked_by'      => get_current_user_id(),
-		);
-
-		Booking::save( $order, $record );
 		$order->add_order_note(
 			sprintf(
 				/* translators: 1: courier name, 2: tracking number */

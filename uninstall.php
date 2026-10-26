@@ -7,11 +7,30 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+global $wpdb;
+
+// Courier keys and temporary data always go; the rest only when the owner chose so (below).
+delete_option( 'stcp_settings_steadfast' );
+delete_transient( 'stcp_dashboard_summary' );
+delete_transient( 'stcp_dashboard_summary_stale' );
+delete_option( 'stcp_dashboard_summary_lock' );
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Uninstall: one prepared lookup of our own option names; caching is pointless here.
+$stcp_temp = $wpdb->get_col(
+	$wpdb->prepare(
+		"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
+		$wpdb->esc_like( 'stcp_lock_' ) . '%',
+		$wpdb->esc_like( '_transient_stcp_' ) . '%',
+		$wpdb->esc_like( '_transient_timeout_stcp_' ) . '%'
+	)
+);
+// phpcs:enable WordPress.DB.DirectDatabaseQuery
+foreach ( $stcp_temp as $stcp_name ) {
+	delete_option( $stcp_name );
+}
+
 $stcp_settings = get_option( 'stcp_settings' );
 
 if ( is_array( $stcp_settings ) && ! empty( $stcp_settings['delete_data_on_uninstall'] ) ) {
-	global $wpdb;
-
 	delete_option( 'stcp_version' );
 	delete_option( 'stcp_db_version' );
 	delete_option( 'stcp_known_modules' );

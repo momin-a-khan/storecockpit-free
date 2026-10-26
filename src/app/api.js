@@ -40,6 +40,12 @@ async function request( method, path, body ) {
 		throw new ApiError( t( 'networkError' ), 0, 'network' );
 	}
 
+	// WordPress sends a fresh nonce with every answer: keep it, so a panel left open for days keeps working.
+	const freshNonce = response.headers.get( 'X-WP-Nonce' );
+	if ( freshNonce ) {
+		window.STCP.nonce = freshNonce;
+	}
+
 	let data = null;
 	try {
 		data = await response.json();

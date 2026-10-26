@@ -22,7 +22,7 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'payments' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_view_orders' ),
 				'args'                => array(
 					'from' => array(
 						'type'              => 'string',
@@ -44,7 +44,7 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'report' ),
-				'permission_callback' => array( $this, 'check_permission' ),
+				'permission_callback' => array( $this, 'check_view_orders' ),
 				'args'                => array(
 					'from'     => array(
 						'type'              => 'string',
@@ -117,9 +117,9 @@ final class Rest extends Controller {
 
 		if ( $available ) {
 			$table = $wpdb->prefix . 'wc_order_stats';
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Only asking whether WooCommerce's own table has rows.
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Only asking whether WooCommerce's own table has a row.
 			$has_table = $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-			$rows      = $has_table ? (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wc_order_stats" ) : 0; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from $wpdb->prefix.
+			$has_rows  = $has_table ? (int) $wpdb->get_var( "SELECT 1 FROM {$wpdb->prefix}wc_order_stats LIMIT 1" ) : 0; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from $wpdb->prefix.
 			// phpcs:enable
 			$orders = wc_get_orders(
 				array(
@@ -127,7 +127,7 @@ final class Rest extends Controller {
 					'return' => 'ids',
 				)
 			);
-			$ready  = $has_table && ( $rows > 0 || ! $orders );
+			$ready  = $has_table && ( $has_rows > 0 || ! $orders );
 		}
 
 		return array(

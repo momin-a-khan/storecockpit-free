@@ -39,7 +39,7 @@ final class Installer {
 	 * Run migrations when the installed version is older than the code.
 	 */
 	public static function maybe_upgrade(): void {
-		if ( (int) get_option( self::DB_VERSION_OPTION, 0 ) < self::DB_VERSION ) {
+		if ( (int) get_option( self::DB_VERSION_OPTION, 0 ) < self::DB_VERSION && ! get_transient( 'stcp_db_retry' ) ) {
 			self::create_tables();
 		}
 
@@ -94,6 +94,25 @@ final class Installer {
 			) $charset;"
 		);
 
-		update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
+		// Only say "done" when the tables are really there; otherwise try again in an hour.
+		if ( self::tables_exist() ) {
+			update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
+			delete_transient( 'stcp_db_retry' );
+		} else {
+			set_transient( 'stcp_db_retry', 1, HOUR_IN_SECONDS );
+		}
+	}
+
+	private static function tables_exist(): bool {
+		global $wpdb;
+
+		foreach ( array( 'stcp_blocklist', 'stcp_stock_log' ) as $name ) {
+			$table = $wpdb->prefix . $name;
+			if ( $table !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Asking whether our own table exists.
+				return false;
+			}
+		}
+
+		return true;
 	}
 }

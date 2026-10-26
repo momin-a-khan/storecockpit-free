@@ -120,6 +120,10 @@ final class Rest extends Controller {
 			return $this->error( 'stcp_invalid_quantity', __( 'Choose how many units to add or remove.', 'storecockpit' ), 400 );
 		}
 
+		if ( $delta < 0 && ! $product->backorders_allowed() && abs( $delta ) > (int) $product->get_stock_quantity() ) {
+			return $this->error( 'stcp_invalid_quantity', __( 'There is not that much in stock to remove.', 'storecockpit' ), 400 );
+		}
+
 		wc_update_product_stock( $product, abs( $delta ), $delta > 0 ? 'increase' : 'decrease' );
 
 		$fresh = wc_get_product( $product->get_id() );

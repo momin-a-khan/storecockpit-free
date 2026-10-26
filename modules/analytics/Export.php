@@ -37,7 +37,7 @@ final class Export {
 	}
 
 	public static function handle(): void {
-		if ( ! Capabilities::can_manage() ) {
+		if ( ! Capabilities::can_view_orders() ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'storecockpit' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::ACTION );
@@ -59,7 +59,7 @@ final class Export {
 
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streaming the download.
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-		fputcsv( $out, self::headings() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+		fputcsv( $out, self::headings(), ',', '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 
 		$page = 1;
 		do {
@@ -79,7 +79,7 @@ final class Export {
 
 			foreach ( $result->orders as $order ) {
 				if ( $order instanceof \WC_Order ) {
-					fputcsv( $out, array_map( array( __CLASS__, 'safe' ), self::row( $order ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+					fputcsv( $out, array_map( array( __CLASS__, 'safe' ), self::row( $order ) ), ',', '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 				}
 			}
 			++$page;

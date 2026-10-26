@@ -39,12 +39,29 @@ final class Blocklist {
 				return strlen( $phone ) >= 7 ? $phone : '';
 			case 'ip':
 				// Private and reserved addresses (127.0.0.1, 192.168.x.x, ::1) are refused: behind a proxy they would match every customer.
-				return false !== filter_var( $value, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ? strtolower( $value ) : '';
+				return false !== filter_var( $value, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ? self::canonical_ip( $value ) : '';
 			case 'email':
 				return is_email( $value ) ? strtolower( sanitize_email( $value ) ) : '';
 		}
 
 		return '';
+	}
+
+	/**
+	 * One spelling for one address: IPv6 in its shortest form, and an IPv4 address that arrives in IPv6 clothes
+	 * (::ffff:1.2.3.4) as plain IPv4, so the same visitor always matches the same entry.
+	 */
+	public static function canonical_ip( string $ip ): string {
+		$packed = @inet_pton( trim( $ip ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A bad address gives false, handled below.
+
+		if ( false === $packed ) {
+			return strtolower( trim( $ip ) );
+		}
+		if ( 16 === strlen( $packed ) && "\0\0\0\0\0\0\0\0\0\0\xff\xff" === substr( $packed, 0, 12 ) ) {
+			$packed = substr( $packed, 12 );
+		}
+
+		return strtolower( (string) inet_ntop( $packed ) );
 	}
 
 	/**

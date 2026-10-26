@@ -155,6 +155,9 @@ final class Rest extends Controller {
 			if ( ! in_array( $status, $allowed, true ) ) {
 				return $this->error( 'stcp_invalid_product_status', __( 'This status is not allowed here.', 'storecockpit' ), 400 );
 			}
+			if ( 'publish' === $status && 'publish' !== $product->get_status() && ! current_user_can( 'publish_products' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce's own capability.
+				return $this->error( 'stcp_forbidden', __( 'You are not allowed to publish products.', 'storecockpit' ), rest_authorization_required_code() );
+			}
 			$product->set_status( $status );
 		}
 
