@@ -48,6 +48,7 @@ final class ModulesController extends Controller {
 					'enabled' => array(
 						'type'              => 'boolean',
 						'required'          => true,
+						'validate_callback' => 'rest_validate_request_arg', // Only a real on/off value is accepted, so a typo cannot count as on.
 						'sanitize_callback' => 'rest_sanitize_boolean',
 					),
 				),

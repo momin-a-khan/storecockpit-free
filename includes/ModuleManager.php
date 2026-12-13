@@ -26,21 +26,30 @@ final class ModuleManager {
 	 */
 	private static function builtin(): array {
 		return array(
-			// The order here is the order of the menu: Dashboard (always first), Products, then Orders (the
-			// Dashboard module's list), and so on.
+			// The order here is the order of the menu: Dashboard (always first), then the daily work (Orders, which is the
+			// Dashboard module's list, Customers), the catalog (Products, Stock, Stock history, Bulk edit, Import and
+			// export), selling (Coupons, Delivery, Checkout), Analytics, protection and messages (Blocklist, Alerts), and
+			// the settings (Receipts, User management); Modules comes last.
+			\StoreCockpit\Modules\Dashboard\Module::class,
+			\StoreCockpit\Modules\Customers\Module::class,
+			\StoreCockpit\Modules\OrderFilters\Module::class,
 			\StoreCockpit\Modules\Products\Module::class,
 			\StoreCockpit\Modules\ProductsPro\Module::class,
-			\StoreCockpit\Modules\Dashboard\Module::class,
 			\StoreCockpit\Modules\Stock\Module::class,
-			\StoreCockpit\Modules\Receipts\Module::class,
+			\StoreCockpit\Modules\StockHistory\Module::class,
+			\StoreCockpit\Modules\BulkEdit\Module::class,
+			\StoreCockpit\Modules\ImportExport\Module::class,
+			\StoreCockpit\Modules\Coupons\Module::class,
 			\StoreCockpit\Modules\Shipping\Module::class,
 			\StoreCockpit\Modules\CourierScore\Module::class,
-			\StoreCockpit\Modules\FakeOrder\Module::class,
 			\StoreCockpit\Modules\Checkout\Module::class,
-			\StoreCockpit\Modules\BulkEdit\Module::class,
 			\StoreCockpit\Modules\Analytics\Module::class,
-			\StoreCockpit\Modules\StockHistory\Module::class,
+			\StoreCockpit\Modules\AnalyticsPro\Module::class,
+			\StoreCockpit\Modules\FakeOrder\Module::class,
+			\StoreCockpit\Modules\Push\Module::class,
+			\StoreCockpit\Modules\Receipts\Module::class,
 			\StoreCockpit\Modules\ReceiptsPro\Module::class,
+			\StoreCockpit\Modules\Team\Module::class,
 		);
 	}
 
@@ -263,7 +272,7 @@ final class ModuleManager {
 				'blocked'       => $module->unavailable_reason(),
 				'enabled'       => $is_on,
 				'requires'      => $module->requires(),
-				'nav'           => $is_on ? $this->nav_of( $module ) : array(),
+				'nav'           => $is_on ? self::permitted( $this->nav_of( $module ) ) : array(),
 				'data'          => $is_on ? $module->client_data() : array(),
 				'homeComponent' => $is_on ? $module->home_component() : '',
 				'homeScript'    => $is_on && $module->home_component() ? $module->script_url() : '',
@@ -346,6 +355,38 @@ final class ModuleManager {
 		}
 
 		return $rows;
+	}
+
+	/**
+	 * The menu entries the current person may open (User management permissions; see Support\Permissions). An entry
+	 * stays when one of its sub-menu entries is open to them.
+	 *
+	 * @param array<int, array<string, mixed>> $items Menu entries.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function permitted( array $items ): array {
+		$out = array();
+
+		foreach ( $items as $item ) {
+			if ( isset( $item['children'] ) ) {
+				$item['children'] = array_values(
+					array_filter(
+						$item['children'],
+						static fn( $child ) => Support\Permissions::nav_allowed( (string) $child['route'] )
+					)
+				);
+				if ( $item['children'] ) {
+					$out[] = $item;
+					continue;
+				}
+				unset( $item['children'] );
+			}
+			if ( Support\Permissions::nav_allowed( (string) $item['route'] ) ) {
+				$out[] = $item;
+			}
+		}
+
+		return $out;
 	}
 
 	private function title_of( string $id ): string {

@@ -6,7 +6,7 @@
 	--stcp-bg: #f4f6fa;
 	--stcp-surface: #fff;
 	--stcp-text: #111827;
-	--stcp-text-muted: #6b7280;
+	--stcp-text-muted: #5f6775;
 	--stcp-border: #e5e7eb;
 	--stcp-success: #16a34a;
 	--stcp-warning: #d97706;
@@ -16,7 +16,8 @@
 	--stcp-danger-fill: #dc2626;
 	--stcp-on-primary: #fff;
 	--stcp-inverse-text: #fff;
-	--stcp-toggle-off: #9ca3af;
+	--stcp-toggle-off: #868d99;
+	--stcp-border-control: #868d99;
 	--stcp-knob: #fff;
 	--stcp-skel-a: #e5e7eb;
 	--stcp-skel-b: #eef0f3;
@@ -52,7 +53,7 @@
 	--stcp-radius: 12px;
 	--stcp-radius-sm: 8px;
 	--stcp-topbar-h: 56px;
-	--stcp-bottomnav-h: 60px;
+	--stcp-bottomnav-h: 68px;
 
 	font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
 	font-size: 15px;
@@ -80,7 +81,8 @@ html[data-scheme="dark"] .stcp-app {
 	--stcp-danger: #f87171;
 	--stcp-info: #38bdf8;
 	--stcp-inverse-text: #111827;
-	--stcp-toggle-off: #4b5563;
+	--stcp-toggle-off: #6b7280;
+	--stcp-border-control: #6b7280;
 	--stcp-knob: #f9fafb;
 	--stcp-skel-a: #1f232c;
 	--stcp-skel-b: #2a2f3a;
@@ -136,7 +138,7 @@ html[data-scheme="dark"] .stcp-app {
 
 /* ---- Layout: phone first ---- */
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
 	/* Full-screen app feel on phones: cover wp-admin's own chrome. */
 	.stcp-app {
 		position: fixed;
@@ -234,7 +236,7 @@ html[data-scheme="dark"] .stcp-app {
 
 /* ---- Desktop ---- */
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-app {
 		min-height: calc(100vh - 32px - 65px);
 		margin-right: 20px;
@@ -247,7 +249,7 @@ html[data-scheme="dark"] .stcp-app {
 	.stcp-sidebar {
 		display: flex;
 		flex-direction: column;
-		flex: 0 0 220px;
+		flex: 0 0 236px;
 		padding: 16px 8px;
 		background: var(--stcp-surface);
 		border-right: 1px solid var(--stcp-border);
@@ -370,6 +372,13 @@ html[data-scheme="dark"] .stcp-app {
 }
 
 /* Toggle switch */
+
+.stcp-courier__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
 
 .stcp-switch {
 	display: inline-flex;
@@ -511,7 +520,7 @@ html[data-scheme="dark"] .stcp-app {
 	background: var(--stcp-danger);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-toasts {
 		bottom: 32px;
 	}
@@ -532,12 +541,15 @@ html[data-scheme="dark"] .stcp-app {
 	font-size: 16px;
 }
 
+/* Reduced motion: no movement or scaling, but state changes stay visible as short colour and opacity fades. */
 @media (prefers-reduced-motion: reduce) {
 	.stcp-app *,
 	.stcp-app *::before,
 	.stcp-app *::after {
 		animation: none !important;
-		transition: none !important;
+		transition-property: color, background-color, border-color, opacity, box-shadow !important;
+		transition-duration: 0.12s !important;
+		transition-delay: 0s !important;
 	}
 }
 
@@ -700,7 +712,7 @@ html[data-scheme="dark"] .stcp-app {
 	width: 100%;
 	min-height: 44px;
 	padding: 8px 12px;
-	border: 1px solid var(--stcp-border);
+	border: 1px solid var(--stcp-border-control);
 	border-radius: var(--stcp-radius-sm);
 	background: var(--stcp-surface);
 	color: var(--stcp-text);
@@ -792,10 +804,325 @@ textarea.stcp-input {
 	display: block;
 	max-width: 220px;
 	max-height: 80px;
+	margin-bottom: 4px;
 	object-fit: contain;
+	object-position: left center;
 }
 
 /* Order detail */
+
+/* Framed settings cards inside the Steadfast card (customer delivery history, automatic status updates). */
+.stcp-sfcard {
+	margin: 16px 0;
+	padding: 16px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-lg);
+	background: color-mix(in srgb, var(--stcp-text) 3%, var(--stcp-surface));
+}
+
+.stcp-sfcard__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	list-style: none;
+}
+
+.stcp-sfcard__head::-webkit-details-marker {
+	display: none;
+}
+
+details.stcp-sfcard > summary {
+	cursor: pointer;
+}
+
+details.stcp-sfcard[open] > summary {
+	margin-bottom: 12px;
+}
+
+.stcp-sfcard > .stcp-sfcard__head {
+	margin-bottom: 4px;
+}
+
+.stcp-sfcard__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--stcp-radius-sm);
+	background: color-mix(in srgb, var(--stcp-primary) 16%, transparent);
+	color: var(--stcp-primary);
+}
+
+.stcp-sfcard__title {
+	flex: 1 1 auto;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.stcp-sfcard__chev {
+	display: inline-flex;
+	color: var(--stcp-text-muted);
+	transition: transform 0.2s ease;
+}
+
+details.stcp-sfcard[open] .stcp-sfcard__chev {
+	transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-sfcard__chev {
+		transition: none;
+	}
+}
+
+/* One setting: its name and a short explanation on the left, the switch or box on the right. */
+.stcp-sfopt {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 0;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-sfcard > .stcp-sfcard__head + .stcp-sfopt {
+	margin-top: 12px;
+}
+
+.stcp-sfopt__text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.stcp-sfopt__label {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.stcp-sfopt__help {
+	margin: 0;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.stcp-sfopt__num {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 6px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-sfopt__num .stcp-input {
+	width: 60px;
+	padding: 0 8px;
+	min-height: 34px;
+	height: 34px;
+	font-size: 14px;
+	text-align: center;
+}
+
+.stcp-sfcard > .stcp-actionrow {
+	margin-top: 4px;
+	padding-top: 14px;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-sfcard > .stcp-actionrow .stcp-btn {
+	flex: 0 0 auto;
+	min-width: 140px;
+}
+
+/* A value with Copy (and Show) beside it. */
+.stcp-copyfield {
+	margin-top: 12px;
+}
+
+.stcp-copyfield__row {
+	display: flex;
+	gap: 8px;
+}
+
+.stcp-copyfield__row .stcp-input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.stcp-copyfield__btn {
+	flex: 0 0 auto;
+	min-height: 44px;
+}
+
+@media (max-width: 576px) {
+	.stcp-sfopt {
+		align-items: flex-start;
+	}
+
+	.stcp-sfcard > .stcp-actionrow .stcp-btn {
+		flex: 1 1 auto;
+	}
+}
+
+/* Steadfast Analytics on the Delivery screen. */
+.stcp-sf-stats {
+	margin: 16px 0;
+	padding: 16px;
+	border: 1px solid color-mix(in srgb, var(--stcp-success) 28%, var(--stcp-border));
+	border-radius: var(--stcp-radius-lg);
+	background: color-mix(in srgb, var(--stcp-success) 4%, var(--stcp-surface));
+}
+
+.stcp-sf-stats__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 12px;
+	margin-bottom: 16px;
+}
+
+.stcp-sf-stats__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--stcp-radius-sm);
+	background: color-mix(in srgb, var(--stcp-success) 16%, transparent);
+	color: var(--stcp-success);
+}
+
+.stcp-sf-stats__title {
+	flex: 1 1 auto;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* Wide screens: the total on the left, the bars beside it, the facts in a row underneath. */
+@media (min-width: 900px) {
+	.stcp-sf-stats .stcp-parcel {
+		display: grid;
+		grid-template-columns: minmax(180px, 240px) 1fr;
+		gap: 0 28px;
+		align-items: center;
+	}
+
+	.stcp-sf-stats .stcp-parcel__total {
+		margin: 0;
+		height: 100%;
+		justify-content: center;
+	}
+
+	.stcp-sf-stats .stcp-parcel__facts {
+		grid-column: 1 / -1;
+	}
+}
+
+.stcp-sf-stats .stcp-parcel__facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 12px 16px;
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-sf-stats .stcp-parcel__facts .stcp-kv {
+	flex-direction: column;
+	gap: 2px;
+	padding: 0;
+	font-size: 13px;
+}
+
+.stcp-sf-stats .stcp-parcel__facts .stcp-kv span:last-child {
+	font-size: 17px;
+	font-weight: 600;
+}
+
+/* Courier history card: a total and a bar for delivered, pending and cancelled parcels. */
+.stcp-parcel__total {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: 4px 0 14px;
+	padding: 16px 12px;
+	border: 1px solid color-mix(in srgb, var(--stcp-success) 30%, transparent);
+	border-radius: var(--stcp-radius, 12px);
+	background: var(--stcp-success-bg);
+	color: var(--stcp-success-fg);
+	text-align: center;
+}
+
+.stcp-parcel__total strong {
+	font-size: 32px;
+	line-height: 1.1;
+}
+
+.stcp-parcel__total span {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.stcp-parcel__item {
+	margin-bottom: 12px;
+}
+
+.stcp-parcel__head {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 6px;
+	font-size: 14px;
+}
+
+.stcp-parcel__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-parcel__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+
+.stcp-parcel__dot--success,
+.stcp-parcel__fill--success {
+	background: var(--stcp-success);
+}
+
+.stcp-parcel__dot--warning,
+.stcp-parcel__fill--warning {
+	background: var(--stcp-warning);
+}
+
+.stcp-parcel__dot--danger,
+.stcp-parcel__fill--danger {
+	background: var(--stcp-danger);
+}
+
+.stcp-parcel__track {
+	height: 8px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--stcp-text) 12%, transparent);
+}
+
+.stcp-parcel__fill {
+	height: 100%;
+	border-radius: 999px;
+}
 
 .stcp-kv {
 	display: flex;
@@ -841,6 +1168,15 @@ textarea.stcp-input {
 
 .stcp-actionbar .stcp-btn {
 	flex: 1 1 0;
+}
+
+/* On a wide screen the screen has 24px of padding, so the bar reaches the edges of it (no strip of content under the buttons). */
+@media (min-width: 1024px) {
+	.stcp-actionbar {
+		bottom: -24px;
+		margin: 16px -24px -24px;
+		padding-inline: 24px;
+	}
 }
 
 .stcp-tip {
@@ -928,7 +1264,7 @@ textarea.stcp-input {
 	font-weight: 600;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-backdrop {
 		align-items: center;
 	}
@@ -937,7 +1273,7 @@ textarea.stcp-input {
 	}
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
 	.stcp-iconbtn--ok {
 		color: var(--stcp-success);
 	}
@@ -1029,7 +1365,7 @@ textarea.stcp-input {
 .stcp-select {
 	min-height: 44px;
 	padding: 0 8px;
-	border: 1px solid var(--stcp-border);
+	border: 1px solid var(--stcp-border-control);
 	border-radius: var(--stcp-radius-sm);
 	background: var(--stcp-surface);
 	color: var(--stcp-text);
@@ -1217,28 +1553,6 @@ body.stcp-standalone .stcp-app {
 
 .stcp-topbar__left {
 	flex: 1 1 auto;
-}
-
-.stcp-app .stcp-adminbtn {
-	display: inline-flex;
-	flex: 0 0 auto;
-	align-items: center;
-	gap: 6px;
-	min-height: 40px;
-	margin-left: 8px;
-	padding: 0 14px;
-	border: 1px solid var(--stcp-border);
-	border-radius: 999px;
-	background: var(--stcp-surface);
-	color: var(--stcp-text);
-	font-size: 14px;
-	font-weight: 600;
-	white-space: nowrap;
-}
-
-.stcp-app .stcp-adminbtn:hover {
-	border-color: var(--stcp-primary);
-	color: var(--stcp-primary);
 }
 
 /* WordPress admin's common.css is not loaded on the standalone page; the media library (receipt logo) needs these two rules from it. */
@@ -1451,6 +1765,14 @@ body.stcp-standalone .hidden {
 	flex: 0 0 auto;
 }
 
+/* In a dashboard tile the sparkline keeps its own size; the full-bleed width of the stat cards below must not apply (it made the page scroll sideways). */
+.stcp-kpi .stcp-spark {
+	width: 112px;
+	max-width: 100%;
+	height: 40px;
+	margin: 0;
+}
+
 .stcp-spark__stop-a {
 	stop-color: var(--stcp-kpi-fg);
 	stop-opacity: 0.22;
@@ -1527,9 +1849,11 @@ body.stcp-standalone .hidden {
 }
 
 .stcp-panel__title {
+	flex: 0 1 auto;
 	margin: 0;
 	font-size: 15px;
 	font-weight: 600;
+	text-align: left;
 }
 
 .stcp-panel__sub {
@@ -1922,7 +2246,7 @@ body.stcp-standalone .hidden {
 	padding: 12px 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-only-wide {
 		display: table;
 	}
@@ -2083,22 +2407,12 @@ body.stcp-standalone .hidden {
 	text-transform: uppercase;
 }
 
-/* Narrow phones: logo + page name + the "Back to admin" button must all fit, so the button shows just its arrow. */
+/* Narrow phones: the logo gets less room. */
 @media (max-width: 479px) {
 	.stcp-sitelogo {
 		max-width: 64px;
 	}
 
-	.stcp-app .stcp-adminbtn span {
-		display: none;
-	}
-
-	.stcp-app .stcp-adminbtn {
-		width: 44px;
-		min-height: 44px;
-		justify-content: center;
-		padding: 0;
-	}
 }
 
 /* ======================= Top bar: language, theme, notifications ======================= */
@@ -2108,10 +2422,6 @@ body.stcp-standalone .hidden {
 	flex: 0 0 auto;
 	align-items: center;
 	gap: 4px;
-}
-
-.stcp-topbar__actions .stcp-adminbtn {
-	margin-left: 4px;
 }
 
 .stcp-iconbtn:hover {
@@ -2147,8 +2457,8 @@ body.stcp-standalone .hidden {
 	color: var(--stcp-text);
 }
 
-/* Language and theme live on the More screen on phones; the top bar keeps only the bell and the way back. */
-@media (max-width: 767px) {
+/* Language lives on the More screen on phones; the top bar keeps the theme button, the bell and the way back. */
+@media (max-width: 1023px) {
 	.stcp-app .stcp-topbar__pref {
 		display: none;
 	}
@@ -2453,6 +2763,23 @@ html.stcp-switching .stcp-main {
 	flex: 1 0 100%;
 }
 
+/* Bulk status bar: count, status and button sit in one row on wide screens, the button keeps its own size */
+@media (min-width: 640px) {
+	.stcp-actionbar--bulk {
+		flex-wrap: nowrap;
+		gap: 12px;
+	}
+
+	.stcp-actionbar--bulk .stcp-bar-count {
+		flex: 1 1 auto;
+	}
+
+	.stcp-actionbar--bulk .stcp-btn {
+		flex: 0 0 auto;
+		min-width: 140px;
+	}
+}
+
 .stcp-bar-row {
 	padding: 10px 16px;
 }
@@ -2481,14 +2808,23 @@ html.stcp-switching .stcp-main {
 	display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-sidebar-toggle {
 		display: inline-flex;
 	}
 
+	/* Sideways stays hidden (the folding animation); up and down scrolls when the screen is shorter than the menu. */
 	.stcp-sidebar {
-		overflow: hidden;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: none;
 		transition: flex-basis 0.2s ease, padding 0.2s ease;
+	}
+
+	/* The menu still scrolls (wheel, touch, keys); only the bar itself is not drawn. */
+	.stcp-sidebar::-webkit-scrollbar {
+		display: none;
 	}
 
 	.stcp-sidebar.is-collapsed {
@@ -2532,6 +2868,14 @@ html.stcp-switching .stcp-main {
 	width: 100%;
 	box-sizing: border-box;
 	padding-inline-end: 40px;
+}
+
+/* A long name stays on one line (and is cut with an ellipsis) instead of breaking into two. */
+.stcp-navgroup__head .stcp-nav__link span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .stcp-app .stcp-navgroup__toggle {
@@ -2582,18 +2926,6 @@ html.stcp-switching .stcp-main {
 	background: var(--stcp-accent-soft);
 }
 
-/* On phones the sub-menu is a row of tabs above the screen; the sidebar shows it on bigger screens. */
-
-.stcp-subnav {
-	margin-bottom: 4px;
-}
-
-@media (min-width: 768px) {
-	.stcp-subnav {
-		display: none;
-	}
-}
-
 /* Forms and lists */
 
 .stcp-toolbar {
@@ -2606,6 +2938,13 @@ html.stcp-switching .stcp-main {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
+}
+
+/* A form whose fields are too narrow side by side on a phone: one in each row up to 576px. */
+@media (max-width: 576px) {
+	.stcp-fieldgrid--stack {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 
 .stcp-checklist {
@@ -2694,7 +3033,7 @@ html.stcp-switching .stcp-main {
 	}
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-done .stcp-stats {
 		grid-template-columns: repeat(4, 1fr);
 	}
@@ -2738,7 +3077,7 @@ html.stcp-switching .stcp-main {
 	gap: 8px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
 	.stcp-listbar__actions {
 		flex: 1 1 100%;
 		order: -1;
@@ -2750,7 +3089,7 @@ html.stcp-switching .stcp-main {
 }
 
 /* On wide screens the panel has 24px of padding: the sticky rows reach all the way to its edges and top. */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-search,
 	.stcp-listbar {
 		top: -24px;
@@ -2890,7 +3229,6 @@ html.stcp-switching .stcp-main {
 .stcp-btn--secondary:active:not(:disabled),
 .stcp-iconbtn:active:not(:disabled),
 .stcp-app .stcp-prefbtn:active,
-.stcp-app .stcp-adminbtn:active,
 .stcp-chip:not(.is-active):active,
 .stcp-nav__link:active,
 .stcp-app .stcp-navgroup__toggle:active,
@@ -2950,7 +3288,7 @@ html.stcp-switching .stcp-main {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-fieldgrid--4 {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
@@ -3041,14 +3379,28 @@ html.stcp-switching .stcp-main {
 	gap: 6px;
 }
 
-/* ======================= Top bar: the logo above the sidebar, the buttons after it ======================= */
-
-/* Phones have no sidebar: the back button comes first, then the logo. */
-.stcp-topbar__left .stcp-iconbtn:not(.stcp-sidebar-toggle) {
-	order: -1;
+.stcp-pagebar__info {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
 }
 
-@media (min-width: 768px) {
+/* "Showing 1 to 20 of 96 entries" and the page buttons, for lists paged in the panel */
+.stcp-pagebar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 12px 0;
+}
+
+/* ======================= Top bar: the logo above the sidebar, the buttons after it ======================= */
+
+/* Phones have no sidebar: the logo comes first, then the back button (the same order as on a desktop). */
+
+@media (min-width: 1024px) {
 	.stcp-topbar {
 		padding-left: 0;
 	}
@@ -3057,9 +3409,9 @@ html.stcp-switching .stcp-main {
 		align-self: stretch;
 	}
 
-	/* The logo takes exactly the width of the sidebar below it (220px, 64px when folded) and shares its divider. */
+	/* The logo takes exactly the width of the sidebar below it (236px, 64px when folded) and shares its divider. */
 	.stcp-app .stcp-logolink {
-		flex: 0 0 220px;
+		flex: 0 0 236px;
 		align-self: stretch;
 		box-sizing: border-box;
 		justify-content: flex-start;
@@ -3076,16 +3428,12 @@ html.stcp-switching .stcp-main {
 		padding: 0;
 	}
 
-	.stcp-topbar__left .stcp-iconbtn:not(.stcp-sidebar-toggle) {
-		order: 0;
-	}
-
 	.stcp-sitelogo {
 		max-width: 100%;
 	}
 }
 
-@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
 	.stcp-app .stcp-logolink {
 		transition: none;
 	}
@@ -3123,6 +3471,36 @@ html.stcp-switching .stcp-main {
 	display: flex;
 	align-items: center;
 	gap: 8px;
+	margin-inline-start: auto;
+}
+
+/* A small centred number box and a compact Save, the same size as each other. */
+.stcp-setting__controls .stcp-input--short {
+	width: 64px;
+	min-height: 36px;
+	height: 36px;
+	padding: 0 8px;
+	font-size: 14px;
+	text-align: center;
+}
+
+.stcp-setting__controls .stcp-btn {
+	min-width: 84px;
+	min-height: 36px;
+	padding-inline: 16px;
+	font-size: 14px;
+}
+
+@media (max-width: 576px) {
+	.stcp-setting__controls {
+		flex: 1 1 100%;
+		padding-top: 12px;
+		border-top: 1px solid var(--stcp-border);
+	}
+
+	.stcp-setting__controls .stcp-btn {
+		margin-inline-start: auto;
+	}
 }
 
 .stcp-stockrow {
@@ -3247,12 +3625,8 @@ html.stcp-switching .stcp-main {
 		transform: scale(0.3);
 	}
 
-	60% {
-		opacity: 1;
-		transform: scale(1.15);
-	}
-
 	100% {
+		opacity: 1;
 		transform: scale(1);
 	}
 }
@@ -3401,7 +3775,7 @@ html.stcp-switching .stcp-main {
 }
 
 .stcp-done__icon--pop {
-	animation: stcp-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+	animation: stcp-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .stcp-done__icon--pop::after {
@@ -3561,24 +3935,25 @@ html.stcp-switching .stcp-main {
 /* Save stays in reach while the page scrolls */
 .stcp-savebar {
 	position: sticky;
-	bottom: 0;
+	bottom: -16px;
 	z-index: 2;
 	display: flex;
 	justify-content: flex-end;
-	margin: 12px -16px 0;
+	margin: 12px -16px -16px;
 	padding: 12px 16px;
 	border-top: 1px solid var(--stcp-border);
 	background: var(--stcp-surface);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-savebar {
-		margin: 12px -24px 0;
+		bottom: -24px;
+		margin: 12px -24px -24px;
 		padding: 12px 24px;
 	}
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
 	.stcp-savebar .stcp-btn {
 		width: 100%;
 	}
@@ -3853,6 +4228,15 @@ html.stcp-switching .stcp-main {
 	justify-content: flex-end;
 }
 
+/* Small buttons that keep their own width (for example Check balance and Disconnect on a courier card). */
+.stcp-actionrow--compact .stcp-btn {
+	flex: 0 0 auto;
+	min-width: 132px;
+	min-height: 40px;
+	padding-inline: 18px;
+	font-size: 14px;
+}
+
 /* Analytics */
 .stcp-stats--five {
 	grid-template-columns: repeat(2, 1fr);
@@ -3998,7 +4382,7 @@ html.stcp-switching .stcp-main {
 	grid-template-columns: repeat(2, 1fr);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-stats--seven {
 		grid-template-columns: repeat(4, 1fr);
 	}
@@ -4027,13 +4411,13 @@ html.stcp-switching .stcp-main {
 }
 
 /* Revenue polish: no lonely last card, steadier cards, a first column that stays put while the table scrolls. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
 	.stcp-stats--seven .stcp-stat--pick:last-child {
 		grid-column: 1 / -1;
 	}
 }
 
-@media (min-width: 768px) and (max-width: 1599px) {
+@media (min-width: 1024px) and (max-width: 1599px) {
 	.stcp-stats--seven {
 		grid-template-columns: repeat(12, 1fr);
 	}
@@ -4235,7 +4619,7 @@ html.stcp-switching .stcp-main {
 }
 
 .stcp-chart__tip span:last-child:not(:first-child) {
-	color: var(--stcp-warning);
+	color: var(--stcp-warning-fg);
 }
 
 /* Revenue table card: a title bar with Download and the column menu; headers that sort. */
@@ -4428,7 +4812,7 @@ html.stcp-switching .stcp-main {
 	grid-column: 1 / -1;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-stats--three {
 		grid-template-columns: repeat(3, 1fr);
 	}
@@ -4613,7 +4997,7 @@ html.stcp-switching .stcp-main {
 	margin-bottom: 16px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
 	.stcp-stats--four {
 		grid-template-columns: repeat(4, 1fr);
 	}
@@ -4645,7 +5029,7 @@ html.stcp-switching .stcp-main {
 }
 
 /* Phones: a long product, category or customer name wraps in its own column so the figures are not pushed off the screen. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
 	.stcp-tablecard .stcp-table td:first-child {
 		min-width: 120px;
 		max-width: 150px;
@@ -4675,16 +5059,2714 @@ html.stcp-switching .stcp-main {
 .stcp-row__main .stcp-tags {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: flex-start;
 	gap: 6px;
 	margin-top: 4px;
 }
 
-.stcp-cs {
+.stcp-notice__action {
+	margin-top: 8px;
+}
+
+/* ======================= Alerts: one card per way of telling ======================= */
+
+.stcp-channels__stack {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.stcp-channels {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+	gap: 16px;
+	align-items: start;
+}
+
+.stcp-channel {
+	padding: 0;
+	overflow: hidden;
+}
+
+.stcp-channel__head {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 18px 20px;
+}
+
+.stcp-channel__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+}
+
+.stcp-channel.is-off .stcp-channel__icon {
+	background: var(--stcp-neutral-bg);
+	color: var(--stcp-neutral-fg);
+}
+
+.stcp-channel__text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.stcp-channel__title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.stcp-channel__help {
+	margin: 2px 0 0;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.stcp-channel__body {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-channel__body > * + * {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-opt {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 14px 20px;
+}
+
+.stcp-opt__text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.stcp-opt__label {
+	font-weight: 600;
+}
+
+.stcp-opt__help {
+	margin-top: 2px;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.stcp-channel__block {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 16px 20px;
+}
+
+.stcp-channel__blocktitle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+}
+
+.stcp-channel__blocktitle .stcp-badge {
+	margin-left: 0;
+}
+
+.stcp-channel__note {
+	margin: 0;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.stcp-channel__devices {
+	display: flex;
+	flex-direction: column;
+}
+
+.stcp-channel__device {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 0;
+}
+
+.stcp-channel__device + .stcp-channel__device {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-box {
+	padding: 0;
+	overflow: hidden;
+}
+
+.stcp-box__head {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 10px;
+	padding: 14px 20px;
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+.stcp-box__head .stcp-badge {
+	margin-left: auto;
+}
+
+.stcp-box__title {
+	flex: 0 1 auto;
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	text-align: left;
+}
+
+.stcp-box__body {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 16px 20px;
+}
+
+.stcp-box__note {
+	margin: 0;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.stcp-box__sub {
+	margin-top: 6px;
+	padding-top: 12px;
+	border-top: 1px solid var(--stcp-border);
+	font-weight: 600;
+}
+
+.stcp-box__devices {
+	display: flex;
+	flex-direction: column;
+}
+
+.stcp-box__device {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 0;
+}
+
+.stcp-box__device + .stcp-box__device {
+	border-top: 1px solid var(--stcp-border);
+}
+
+
+.stcp-box__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 9px;
+	background: var(--stcp-accent-soft);
+	color: var(--stcp-primary);
+}
+
+@media (max-width: 480px) {
+	.stcp-channel__head,
+	.stcp-opt,
+	.stcp-channel__block,
+	.stcp-box__body,
+	.stcp-box__head {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+}
+
+/* User management: the users table */
+
+.stcp-tags {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.stcp-tag {
+	padding: 0 10px;
+	border: 1px solid var(--stcp-border);
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 1.8;
+	white-space: nowrap;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-utable {
+	padding: 0;
 	margin-top: 16px;
+}
+
+.stcp-utable__head,
+.stcp-utable__bar,
+.stcp-utable__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+}
+
+.stcp-utable__head {
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+.stcp-utable__title {
+	margin: 0;
+	font-size: 16px;
+}
+
+.stcp-utable__size {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-utable__bar .stcp-search,
+.stcp-utable__bar .stcp-search:not(:first-child) {
+	position: static;
+	flex: 0 1 260px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+}
+
+.stcp-utable__table th,
+.stcp-utable__table td {
+	padding: 10px 16px;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.stcp-utable__table th {
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.stcp-utable__table thead th {
+	background: var(--stcp-bg);
+}
+
+.stcp-utable__acts,
+.stcp-utable__pages {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+/* Row buttons are compact on a mouse; fingers keep the full 44px height. */
+@media (pointer: fine) {
+	.stcp-utable__acts .stcp-btn {
+		min-height: 32px;
+		margin-top: 0;
+		padding: 0 10px;
+		font-size: 13px;
+		gap: 5px;
+	}
+}
+
+.stcp-utable__table .stcp-utable__more td {
+	white-space: normal;
+	background: var(--stcp-bg);
+}
+
+.stcp-utable__panel {
+	padding: 4px 0 8px;
+	max-width: 640px;
+}
+
+.stcp-utable__facts {
+	display: grid;
+	gap: 8px;
+}
+
+.stcp-utable__fact {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+}
+
+.stcp-utable__fact > span:first-child {
+	flex: 0 0 140px;
+}
+
+.stcp-utable__fact .stcp-tags {
+	justify-content: flex-start;
+}
+
+.stcp-utable__foot {
+	border-top: 1px solid var(--stcp-border);
+}
+
+@media (max-width: 782px) {
+	.stcp-utable__bar .stcp-search {
+		flex: 1 1 100%;
+	}
+}
+
+/* The permissions in groups: name, "Select all", then a box for each thing, one group to a row */
+
+.stcp-permgrid {
+	display: flex;
+	flex-direction: column;
+}
+
+.stcp-permrow {
+	display: grid;
+	grid-template-columns: 180px 150px minmax(0, 1fr);
+	gap: 4px 16px;
+	align-items: start;
+	padding: 14px 0;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-permrow__name {
+	margin: 0;
+	padding-top: 10px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.stcp-permrow__keys {
+	display: flex;
+	flex-direction: column;
+}
+
+@media (max-width: 1023px) {
+	.stcp-permrow {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.stcp-permrow__name {
+		padding-top: 0;
+	}
+}
+
+/* ======================= Buttons, one look everywhere ======================= */
+
+.stcp-btn {
+	gap: 6px;
+	padding: 0 18px;
+	border-color: var(--stcp-border);
+	border-radius: 10px;
+	background: var(--stcp-surface);
+	color: var(--stcp-text);
+	font-size: 15px;
+	line-height: 1.2;
+	white-space: nowrap;
+	box-shadow: 0 1px 2px var(--stcp-shadow-sm);
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		box-shadow 0.15s ease,
+		transform 0.05s ease;
+}
+
+.stcp-btn svg {
+	flex: none;
+	margin-right: 0;
+}
+
+.stcp-btn:hover:not(:disabled) {
+	background: var(--stcp-bg);
+	border-color: var(--stcp-axis);
+	box-shadow: 0 2px 6px var(--stcp-shadow-sm);
+}
+
+.stcp-btn:active:not(:disabled) {
+	transform: translateY(1px);
+	box-shadow: none;
+}
+
+.stcp-btn:focus-visible,
+.stcp-iconbtn:focus-visible {
+	outline: 2px solid var(--stcp-primary);
+	outline-offset: 2px;
+}
+
+.stcp-btn--primary,
+.stcp-app .stcp-btn--primary {
+	border-color: var(--stcp-primary-fill);
+	background: var(--stcp-primary-fill);
+	color: var(--stcp-on-primary);
+	box-shadow: 0 1px 3px var(--stcp-shadow-lg);
+}
+
+.stcp-btn--primary:hover:not(:disabled) {
+	border-color: var(--stcp-primary-dark);
+	background: var(--stcp-primary-dark);
+	box-shadow: 0 3px 10px var(--stcp-shadow-lg);
+}
+
+.stcp-btn--danger,
+.stcp-app .stcp-btn--danger {
+	border-color: var(--stcp-danger-fill);
+	background: var(--stcp-danger-fill);
+	color: var(--stcp-on-primary);
+}
+
+.stcp-btn--danger:hover:not(:disabled) {
+	filter: brightness(0.92);
+	background: var(--stcp-danger-fill);
+	border-color: var(--stcp-danger-fill);
+}
+
+.stcp-btn--danger-soft {
+	border-color: var(--stcp-danger-border);
+	background: var(--stcp-danger-bg);
+	color: var(--stcp-danger-fg);
+	box-shadow: none;
+}
+
+.stcp-btn--danger-soft:hover:not(:disabled) {
+	border-color: var(--stcp-danger-fill);
+	background: var(--stcp-danger-bg);
+	filter: brightness(0.97);
+}
+
+.stcp-btn--small {
+	min-height: 40px;
+	margin-top: 8px;
+	padding: 0 14px;
+	font-size: 14px;
+}
+
+.stcp-utable__acts .stcp-btn,
+.stcp-actionrow .stcp-btn,
+.stcp-between .stcp-btn {
+	margin-top: 0;
+}
+
+.stcp-btn--dashed {
+	background: transparent;
+	box-shadow: none;
+}
+
+@media (pointer: fine) {
+	.stcp-btn {
+		min-height: 40px;
+	}
+
+	.stcp-btn--small,
+	.stcp-utable__acts .stcp-btn {
+		min-height: 32px;
+		padding: 0 12px;
+		font-size: 13px;
+	}
+}
+
+.stcp-actionrow {
+	gap: 10px;
+}
+
+.stcp-iconbtn {
+	border-radius: 10px;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.stcp-lchart__dot.stcp-lchart__dot--before {
+	fill: var(--stcp-warning);
+}
+
+/* ======================= Phones: the menu is a drawer from the left ======================= */
+
+/* The bar at the bottom of a phone: Dashboard, Orders, Products and More (the full menu). The screen you are on has a tinted pill round its icon. */
+.stcp-bottomnav {
+	align-items: stretch;
+	justify-content: space-around;
+	gap: 0;
+	padding-inline: 8px;
+}
+
+.stcp-app .stcp-tab {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-width: 0;
+	padding: 6px 4px;
+	border: 0;
+	background: transparent;
+	color: var(--stcp-text-muted);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.stcp-tab__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 28px;
+	border-radius: 14px;
+	transition: background-color 0.15s ease;
+}
+
+.stcp-tab__label {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stcp-app .stcp-tab.is-active {
+	color: var(--stcp-primary);
+	font-weight: 700;
+}
+
+.stcp-tab.is-active .stcp-tab__icon {
+	background: color-mix(in srgb, var(--stcp-primary) 16%, transparent);
+}
+
+.stcp-tab:focus-visible {
+	outline: 2px solid var(--stcp-primary);
+	outline-offset: -2px;
+	border-radius: var(--stcp-radius-sm);
+}
+
+@media (min-width: 1024px) {
+	.stcp-scrim {
+		display: none;
+	}
+}
+
+@media (max-width: 1023px) {
+	.stcp-app .stcp-sidebar {
+		display: flex;
+		flex-direction: column;
+		position: fixed;
+		inset-block: var(--stcp-topbar-h) calc(var(--stcp-bottomnav-h) + env(safe-area-inset-bottom));
+		inset-inline-start: 0;
+		z-index: 3;
+		box-sizing: border-box;
+		width: min(84vw, 300px);
+		padding: 16px 8px;
+		overflow-y: auto;
+		background: var(--stcp-surface);
+		border-right: 1px solid var(--stcp-border);
+		box-shadow: 0 0 24px rgba(0, 0, 0, 0.25);
+		transform: translateX(-105%);
+		visibility: hidden;
+		transition: transform 0.2s ease, visibility 0s linear 0.2s;
+	}
+
+	.stcp-app .stcp-sidebar.is-open {
+		transform: none;
+		visibility: visible;
+		transition: transform 0.2s ease;
+	}
+
+	.stcp-scrim {
+		position: fixed;
+		inset-block: var(--stcp-topbar-h) calc(var(--stcp-bottomnav-h) + env(safe-area-inset-bottom));
+		inset-inline: 0;
+		z-index: 2;
+		background: rgba(0, 0, 0, 0.45);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s ease;
+	}
+
+	.stcp-scrim.is-open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+	.stcp-app .stcp-sidebar,
+	.stcp-scrim {
+		transition: none;
+	}
+}
+
+/* Filter chips: smaller text on phones, so more of them show at once. The tap height stays 44px. */
+@media (max-width: 1023px) {
+	.stcp-app .stcp-chip {
+		padding: 0 14px;
+		font-size: 13px;
+	}
+}
+
+/* Phones: the search and the list bar scroll away with the page; stuck at the top they take too much of a small screen. */
+@media (max-width: 1023px) {
+	.stcp-search,
+	.stcp-listbar {
+		position: static;
+		margin: 0 0 12px;
+		padding: 0;
+	}
+
+	/* Search and page size share one line: the search takes what the number field leaves. */
+	.stcp-listbar .stcp-search {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.stcp-listbar__size {
+		flex: 0 0 auto;
+	}
+
+	.stcp-listbar__size .stcp-input--short {
+		width: 68px;
+	}
+
+	/* The page-size field stays; only its words go (screen readers still get the label). */
+	.stcp-listbar__size label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+
+/* Product cards on phones: the name gets the full width beside the picture, the stock badge and the buttons sit on
+   their own line, and the price / stock / status fields are tiles in two columns. */
+.stcp-product__tools {
+	display: contents;
+}
+
+@media (max-width: 1023px) {
+	.stcp-product {
+		padding: 14px 16px 16px;
+	}
+
+	.stcp-product__head {
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 10px 12px;
+	}
+
+	.stcp-product .stcp-thumb {
+		flex-basis: 56px;
+		width: 56px;
+		height: 56px;
+	}
+
+	.stcp-product__head .stcp-row__main {
+		flex: 1 1 0;
+		padding-top: 2px;
+		line-height: 1.35;
+	}
+
+	.stcp-product__tools {
+		display: flex;
+		flex: 1 1 100%;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.stcp-product__tools .stcp-badge,
+	.stcp-product__tools .stcp-pill {
+		margin: 0 auto 0 0;
+	}
+
+	.stcp-product__tools .stcp-iconbtn {
+		border: 1px solid var(--stcp-border);
+		background: var(--stcp-bg);
+	}
+
+	.stcp-product > .stcp-controls {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		margin-top: 12px;
+	}
+
+	.stcp-controls > .stcp-muted {
+		grid-column: 1 / -1;
+	}
+
+	.stcp-controls .stcp-inline {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 2px;
+		min-width: 0;
+		padding: 6px 12px 8px;
+		border: 1px solid var(--stcp-border);
+		border-radius: var(--stcp-radius-sm);
+		background: var(--stcp-bg);
+	}
+
+	.stcp-controls .stcp-inline__btn {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0;
+		min-height: 0;
+		padding: 0;
+		border: 0;
+		text-align: start;
+	}
+
+	.stcp-controls .stcp-inline__btn strong {
+		font-size: 17px;
+	}
+
+	.stcp-controls .stcp-inline > .stcp-select {
+		min-height: 24px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		font-weight: 600;
+	}
+}
+
+/* Drop-down choices on phones: taller rows for the finger. */
+@media (max-width: 1023px) {
+	.stcp-selectlist__option {
+		min-height: 44px;
+	}
+}
+
+/* The signed-in person at the foot of the menu (avatar, name, email); opens the way back to the admin */
+.stcp-usercard {
+	position: relative;
+}
+
+.stcp-usercard__btn {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--stcp-border);
+	border-radius: 10px;
+	background: var(--stcp-surface);
+	box-shadow: 0 1px 2px var(--stcp-shadow-sm);
+	color: var(--stcp-text);
+	text-align: left;
+	cursor: pointer;
+}
+
+.stcp-usercard__avatar {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: var(--stcp-primary-fill);
+	color: #fff;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.stcp-usercard__text {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.stcp-usercard__text strong,
+.stcp-usercard__text small {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stcp-usercard__text small {
+	color: var(--stcp-text-muted);
+}
+
+.stcp-usercard__chev {
+	flex: 0 0 auto;
+	display: inline-flex;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-popover:has(.stcp-usermenu) {
+	width: auto;
+	min-width: 260px;
+	padding: 8px;
+}
+
+.stcp-usermenu__who {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 4px 8px 12px;
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+.stcp-usermenu__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 0 8px;
+	border-radius: var(--stcp-radius-sm);
+	color: var(--stcp-text);
+	text-decoration: none;
+}
+
+.stcp-usermenu__item:hover {
+	background: var(--stcp-bg);
+}
+
+.stcp-usermenu__item--apart {
+	margin-top: 4px;
+	border-top: 1px solid var(--stcp-border);
+	border-radius: 0 0 var(--stcp-radius-sm) var(--stcp-radius-sm);
+}
+
+.stcp-sidebar.is-collapsed .stcp-usercard__btn {
+	justify-content: center;
+	padding: 8px 0;
+}
+
+.stcp-sidebar.is-collapsed .stcp-usercard__text,
+.stcp-sidebar.is-collapsed .stcp-usercard__chev {
+	display: none;
+}
+
+/* "Back to admin" is the last entry of the left menu, set apart from the screens above it. */
+.stcp-sidebar__admin {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-sidebar__admin .stcp-nav__link {
+	margin-top: 8px;
+}
+
+.stcp-sidebar .stcp-nav__list {
+	flex: 1 1 auto;
+}
+
+/* ======================= First-run welcome ======================= */
+
+.stcp-welcome {
+	max-width: 640px;
+	margin-inline: auto;
+	padding: 0;
+	overflow: hidden;
+}
+
+.stcp-welcome__head {
+	padding: 20px 20px 0;
+}
+
+.stcp-welcome__hello {
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.stcp-welcome__dots {
+	display: flex;
+	gap: 6px;
+	margin-top: 12px;
+}
+
+.stcp-welcome__dot {
+	flex: 1 1 0;
+	height: 4px;
+	border-radius: 999px;
+	background: var(--stcp-border);
+}
+
+.stcp-welcome__dot.is-on {
+	background: var(--stcp-primary-fill);
+}
+
+.stcp-welcome__body {
+	padding: 20px;
+}
+
+.stcp-welcome__title {
+	margin: 0 0 8px;
+	font-size: 18px;
+}
+
+.stcp-welcome__tools {
+	margin-top: 12px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+}
+
+.stcp-welcome__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 20px 20px;
+}
+
+.stcp-welcome__nav {
+	display: flex;
+	gap: 8px;
+}
+
+/* Edit product: Save, Cancel and Move to trash on one line, the links centred below */
+.stcp-formactions {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 8px;
+}
+
+.stcp-actionrow--one {
+	flex-wrap: nowrap;
+}
+
+.stcp-actionrow--one .stcp-btn {
+	flex: 1 1 0;
+	min-width: 0;
+	height: auto;
+	min-height: 44px;
+	padding: 6px 6px;
+	white-space: normal;
+	line-height: 1.2;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.stcp-formactions__links {
+	text-align: center;
+}
+
+@media (max-width: 480px) {
+	.stcp-actionrow--one .stcp-btn {
+		font-size: 14px;
+	}
+}
+
+/* Orders list as a table */
+.stcp-otable {
+	padding: 0;
+	overflow: hidden;
+}
+
+.stcp-otable__scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.stcp-otable__table {
+	min-width: 880px;
+	width: 100%;
+}
+
+.stcp-otable__table th,
+.stcp-otable__table td {
+	padding: 12px 10px;
+	text-align: left;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+.stcp-otable__table th {
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--stcp-text-muted);
+	background: var(--stcp-bg);
+}
+
+.stcp-otable__table .stcp-sorter {
+	font: inherit;
+	text-transform: inherit;
+	letter-spacing: inherit;
+	color: inherit;
+}
+
+.stcp-otable__pick {
+	width: 36px;
+	padding-right: 0;
+}
+
+.stcp-otable__pick input {
+	width: 18px;
+	height: 18px;
+}
+
+.stcp-otable__who {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-otable__guest {
+	padding: 1px 8px;
+	border-radius: 6px;
+	background: var(--stcp-warning-bg);
+	color: var(--stcp-warning-fg);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.stcp-otable__delivery {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+}
+
+.stcp-otable__code {
+	font-size: 12px;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-otable__assign,
+.stcp-otable__unassign {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 13px;
+}
+
+.stcp-otable__unassign {
+	color: var(--stcp-danger);
+}
+
+.stcp-otable__action .stcp-select {
+	min-width: 130px;
+}
+
+.stcp-otable__icons {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* Order details window (invoice layout) */
+.stcp-sheet--wide {
+	max-width: 900px;
+}
+
+@media (min-width: 1024px) {
+	.stcp-sheet--wide {
+		max-height: 90vh;
+		padding: 8px 28px 28px;
+	}
+}
+
+.stcp-invoice {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.stcp-invoice__head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 16px;
+	padding-bottom: 16px;
+	border-bottom: 2px solid var(--stcp-primary);
+}
+
+.stcp-invoice__brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+.stcp-invoice__logo {
+	width: 64px;
+	height: 64px;
+	object-fit: contain;
+	border-radius: 10px;
+}
+
+.stcp-invoice__shop {
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.stcp-invoice__small {
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+	white-space: pre-line;
+}
+
+.stcp-invoice__title {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 2px;
+	text-align: right;
+}
+
+.stcp-invoice__word {
+	color: var(--stcp-primary);
+	font-size: 26px;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.stcp-invoice__no {
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.stcp-invoice__pills {
+	display: flex;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.stcp-invoice__parties {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+}
+
+.stcp-invoice__block {
+	padding: 12px 14px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-bg);
+}
+
+.stcp-invoice__label {
+	margin-bottom: 6px;
+	color: var(--stcp-text-muted);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.stcp-invoice__text {
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.stcp-invoice__scroll {
+	overflow-x: auto;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+}
+
+.stcp-invoice__table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.stcp-invoice__table th,
+.stcp-invoice__table td {
+	padding: 10px 12px;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.stcp-invoice__table .is-num {
+	text-align: right;
+}
+
+.stcp-invoice__table thead th {
+	background: var(--stcp-bg);
+	color: var(--stcp-text-muted);
+	font-size: 12px;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+.stcp-invoice__table tbody tr + tr td {
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-invoice__table td.stcp-invoice__wrap {
+	min-width: 180px;
+	white-space: normal;
+}
+
+.stcp-invoice__sum {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	align-items: start;
+}
+
+@media (min-width: 1024px) {
+	.stcp-invoice__sum {
+		grid-template-columns: minmax(0, 1fr) 320px;
+	}
+}
+
+.stcp-invoice__note {
+	padding: 12px 14px;
+	border-left: 3px solid var(--stcp-warning);
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-warning-bg);
+	color: var(--stcp-warning-fg);
+	white-space: pre-line;
+}
+
+.stcp-invoice__totals {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 14px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius-sm);
+}
+
+.stcp-invoice__line {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 7px 0;
+}
+
+.stcp-invoice__line + .stcp-invoice__line {
+	border-top: 1px dashed var(--stcp-border);
+}
+
+.stcp-invoice__grand {
+	font-size: 18px;
+	font-weight: 800;
+	color: var(--stcp-primary);
+}
+
+.stcp-invoice__thanks {
+	margin: 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--stcp-border);
+	color: var(--stcp-text-muted);
+	text-align: center;
+	white-space: pre-line;
+}
+
+.stcp-invoice__actions {
+	margin: 0;
+	text-align: right;
+}
+
+/* The three invoice layouts in the order window, like the printed ones (assets/css/receipt.css). */
+
+/* Classic: serif type, centred head with a double rule, ruled table, boxed totals. */
+.stcp-invoice--classic {
+	font-family: Georgia, 'Times New Roman', 'Noto Serif Bengali', serif;
+}
+
+.stcp-invoice--classic .stcp-invoice__head {
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	border-bottom: 4px double var(--stcp-primary);
+	text-align: center;
+}
+
+.stcp-invoice--classic .stcp-invoice__brand {
+	flex-direction: column;
+	gap: 6px;
+}
+
+.stcp-invoice--classic .stcp-invoice__shop {
+	font-size: 24px;
+}
+
+.stcp-invoice--classic .stcp-invoice__title {
+	align-items: center;
+	width: 100%;
+	padding-top: 10px;
+	border-top: 1px solid var(--stcp-border);
+	text-align: center;
+}
+
+.stcp-invoice--classic .stcp-invoice__word {
+	font-size: 22px;
+	letter-spacing: 0.3em;
+}
+
+.stcp-invoice--classic .stcp-invoice__pills {
+	justify-content: center;
+}
+
+.stcp-invoice--classic .stcp-invoice__parties {
+	gap: 0;
+}
+
+.stcp-invoice--classic .stcp-invoice__block {
+	padding: 0 16px;
+	border: 0;
+	border-left: 1px solid var(--stcp-border);
+	border-radius: 0;
+	background: transparent;
+}
+
+.stcp-invoice--classic .stcp-invoice__block:first-child {
+	padding-left: 0;
+	border-left: 0;
+}
+
+.stcp-invoice--classic .stcp-invoice__label {
+	color: var(--stcp-primary);
+}
+
+.stcp-invoice--classic .stcp-invoice__scroll {
+	border-radius: 0;
+}
+
+.stcp-invoice--classic .stcp-invoice__table th,
+.stcp-invoice--classic .stcp-invoice__table td {
+	border: 1px solid var(--stcp-border);
+}
+
+.stcp-invoice--classic .stcp-invoice__table .is-num {
+	text-align: right;
+}
+
+.stcp-invoice--classic .stcp-invoice__totals {
+	border-radius: 0;
+}
+
+.stcp-invoice--classic .stcp-invoice__line + .stcp-invoice__line {
+	border-top-style: solid;
+}
+
+.stcp-invoice--classic .stcp-invoice__thanks {
+	font-style: italic;
+}
+
+/* Modern: a colour band, cards with a coloured top edge, a coloured table head with striped rows, a solid Total. */
+.stcp-invoice--modern .stcp-invoice__head {
+	align-items: flex-end;
+	padding: 20px;
+	border: 0;
+	border-radius: var(--stcp-radius-sm);
+	background: var(--stcp-primary-fill);
+	color: var(--stcp-on-primary);
+}
+
+.stcp-invoice--modern .stcp-invoice__head .stcp-invoice__word,
+.stcp-invoice--modern .stcp-invoice__head .stcp-invoice__small {
+	color: var(--stcp-on-primary);
+}
+
+.stcp-invoice--modern .stcp-invoice__word {
+	font-size: 30px;
+}
+
+.stcp-invoice--modern .stcp-invoice__head .stcp-pill {
+	background: rgba(255, 255, 255, 0.22);
+	color: var(--stcp-on-primary);
+}
+
+.stcp-invoice--modern .stcp-invoice__logo {
+	padding: 4px;
+	background: #fff;
+}
+
+.stcp-invoice--modern .stcp-invoice__block {
+	border: 0;
+	border-top: 4px solid var(--stcp-primary-fill);
+	border-radius: 0 0 var(--stcp-radius-sm) var(--stcp-radius-sm);
+	background: var(--stcp-neutral-bg);
+}
+
+.stcp-invoice--modern .stcp-invoice__label {
+	color: var(--stcp-primary);
+}
+
+.stcp-invoice--modern .stcp-invoice__scroll {
+	border: 0;
+}
+
+.stcp-invoice--modern .stcp-invoice__table thead th {
+	border: 0;
+	background: var(--stcp-primary-fill);
+	color: var(--stcp-on-primary);
+}
+
+.stcp-invoice--modern .stcp-invoice__table tbody tr + tr td {
+	border-top: 0;
+}
+
+.stcp-invoice--modern .stcp-invoice__table tbody tr:nth-child(even) td {
+	background: var(--stcp-neutral-bg);
+}
+
+.stcp-invoice--modern .stcp-invoice__totals {
+	overflow: hidden;
+	padding: 0 14px;
+	border: 0;
+	background: var(--stcp-neutral-bg);
+}
+
+.stcp-invoice--modern .stcp-invoice__grand {
+	margin: 0 -14px;
+	padding: 10px 14px;
+	border-top: 0;
+	background: var(--stcp-primary-fill);
+	color: var(--stcp-on-primary);
+}
+
+.stcp-invoice--modern .stcp-invoice__grand + .stcp-invoice__line {
+	border-top: 0;
+}
+
+/* Minimal: no colour, light type, the title first, hairlines only. */
+.stcp-invoice--minimal {
+	font-weight: 300;
+}
+
+.stcp-invoice--minimal strong,
+.stcp-invoice--minimal th {
+	font-weight: 600;
+}
+
+.stcp-invoice--minimal .stcp-invoice__head {
+	flex-direction: row-reverse;
+	align-items: flex-start;
+	border: 0;
+}
+
+.stcp-invoice--minimal .stcp-invoice__brand {
+	flex-direction: row-reverse;
+	text-align: right;
+}
+
+.stcp-invoice--minimal .stcp-invoice__logo {
+	width: 40px;
+	height: 40px;
+	filter: grayscale(1);
+}
+
+.stcp-invoice--minimal .stcp-invoice__shop {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.stcp-invoice--minimal .stcp-invoice__title {
+	align-items: flex-start;
+	text-align: left;
+}
+
+.stcp-invoice--minimal .stcp-invoice__word {
+	color: inherit;
+	font-size: 38px;
+	font-weight: 200;
+	letter-spacing: -0.01em;
+	line-height: 1.1;
+	text-transform: none;
+}
+
+.stcp-invoice--minimal .stcp-invoice__no {
+	font-size: 13px;
+}
+
+.stcp-invoice--minimal .stcp-invoice__pills {
+	gap: 0;
+}
+
+.stcp-invoice--minimal .stcp-pill {
+	padding: 0;
+	background: transparent;
+	color: var(--stcp-text-muted);
+}
+
+.stcp-invoice--minimal .stcp-pill + .stcp-pill::before {
+	content: '\00b7';
+	margin: 0 6px;
+}
+
+.stcp-invoice--minimal .stcp-invoice__parties {
+	gap: 28px;
+	padding-top: 14px;
+	border-top: 1px solid var(--stcp-text);
+}
+
+.stcp-invoice--minimal .stcp-invoice__block {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+
+.stcp-invoice--minimal .stcp-invoice__label {
+	font-size: 10px;
+	letter-spacing: 0.12em;
+}
+
+.stcp-invoice--minimal .stcp-invoice__scroll {
+	border: 0;
+	border-radius: 0;
+}
+
+.stcp-invoice--minimal .stcp-invoice__table thead th {
+	border-bottom: 1px solid var(--stcp-text);
+	background: transparent;
+	font-size: 10px;
+}
+
+.stcp-invoice--minimal .stcp-invoice__table tbody tr + tr td {
+	border-top: 0;
+}
+
+.stcp-invoice--minimal .stcp-invoice__table tbody tr:last-child td {
+	border-bottom: 1px solid var(--stcp-border);
+}
+
+.stcp-invoice--minimal .stcp-invoice__totals {
+	padding: 0;
+	border: 0;
+}
+
+.stcp-invoice--minimal .stcp-invoice__line + .stcp-invoice__line {
+	border-top: 0;
+}
+
+.stcp-invoice--minimal .stcp-invoice__grand {
+	margin-top: 4px;
+	border-top: 1px solid var(--stcp-text);
+	color: inherit;
+	font-weight: 600;
+}
+
+.stcp-invoice--minimal .stcp-invoice__note {
+	border-left-color: var(--stcp-text);
+	background: transparent;
+	color: inherit;
+}
+
+.stcp-invoice--minimal .stcp-invoice__thanks {
+	border-top: 0;
+	text-align: left;
+}
+
+@media (max-width: 600px) {
+	.stcp-invoice__title {
+		align-items: flex-start;
+		text-align: left;
+	}
+
+	.stcp-invoice__word {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 600px) {
+	.stcp-invoice--minimal .stcp-invoice__head {
+		flex-direction: column;
+	}
+
+	.stcp-invoice--minimal .stcp-invoice__brand {
+		flex-direction: row;
+		text-align: left;
+	}
+
+	.stcp-invoice--classic .stcp-invoice__block {
+		padding: 0 0 10px;
+		border-left: 0;
+	}
+}
+
+/* Filter chips: a softer pill with a little lift, a coloured dot for the status they stand for, a clear active state */
+.stcp-app .stcp-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 16px;
+	border-radius: 10px;
+	border-color: var(--stcp-border);
+	box-shadow: 0 1px 2px var(--stcp-shadow-sm);
+	font-weight: 500;
+	transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.stcp-app .stcp-chip.is-active {
+	box-shadow: 0 2px 8px color-mix(in srgb, var(--stcp-primary-fill) 40%, transparent);
+	font-weight: 600;
+}
+
+.stcp-chip__dot {
+	flex: 0 0 auto;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--stcp-toggle-off);
+}
+
+.stcp-chip__dot--success {
+	background: var(--stcp-success);
+}
+
+.stcp-chip__dot--warning {
+	background: var(--stcp-warning);
+}
+
+.stcp-chip__dot--danger {
+	background: var(--stcp-danger);
+}
+
+.stcp-chip__dot--info {
+	background: var(--stcp-info);
+}
+
+.stcp-chip.is-active .stcp-chip__dot {
+	box-shadow: 0 0 0 2px var(--stcp-on-primary);
+}
+
+.stcp-chips {
+	padding: 4px 4px 8px;
+	margin-left: -4px;
+	margin-right: -4px;
+}
+
+@media (max-width: 1023px) {
+	.stcp-app .stcp-chip {
+		padding: 0 13px;
+		min-height: 38px;
+	}
+}
+
+.stcp-history__user {
+	color: var(--stcp-text);
+	font-weight: 600;
+}
+
+.stcp-rcpdesign {
+	margin-bottom: 16px;
+}
+
+.stcp-colorpick {
+	width: 44px;
+	height: 44px;
+	padding: 2px;
+	border: 1px solid var(--stcp-border);
+	border-radius: 10px;
+	background: transparent;
+	cursor: pointer;
+}
+
+.stcp-rcp__brand {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 12px;
+	border: 1px dashed var(--stcp-border);
+	border-radius: var(--stcp-radius);
+}
+
+.stcp-rcp__logo {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 88px;
+	height: 88px;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--stcp-bg);
+	color: var(--stcp-text-muted);
+}
+
+.stcp-rcp__logo img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.stcp-rcp__brandside {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.stcp-rcp__full {
+	grid-column: 1 / -1;
+}
+
+.stcp-rpdesigns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 10px;
+}
+
+.stcp-rpdesigns__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	padding: 10px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.stcp-rpdesigns__item.is-active {
+	border-color: var(--stcp-primary);
+	box-shadow: 0 0 0 1px var(--stcp-primary);
+}
+
+.stcp-rpdesigns__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--stcp-border);
+	border-radius: 6px;
+	background: #fff;
+}
+
+.stcp-rcpoptions {
+	margin-top: 16px;
+}
+
+/* Receipts: the Save button is a compact button at the right under a thin line (full width only on a phone). */
+.stcp-rcp .stcp-actionrow,
+.stcp-rcpdesign .stcp-actionrow,
+.stcp-rcpoptions .stcp-actionrow {
+	margin-top: 4px;
 	padding-top: 16px;
 	border-top: 1px solid var(--stcp-border);
 }
 
-.stcp-notice__action {
-	margin-top: 8px;
+.stcp-rcp .stcp-actionrow .stcp-btn,
+.stcp-rcpdesign .stcp-actionrow .stcp-btn,
+.stcp-rcpoptions .stcp-actionrow .stcp-btn {
+	flex: 0 0 auto;
+	min-width: 140px;
+}
+
+@media (max-width: 576px) {
+	.stcp-rcp .stcp-actionrow .stcp-btn,
+	.stcp-rcpdesign .stcp-actionrow .stcp-btn,
+	.stcp-rcpoptions .stcp-actionrow .stcp-btn {
+		flex: 1 1 auto;
+	}
+}
+
+/* The colour row: swatch, its code as a small tag, and a quiet reset button. */
+.stcp-rcpoptions .stcp-inline-form code {
+	padding: 6px 10px;
+	border: 1px solid var(--stcp-border);
+	border-radius: 8px;
+	background: var(--stcp-bg);
+	font-size: 13px;
+}
+
+.stcp-rcpoptions .stcp-inline-form .stcp-btn {
+	min-height: 36px;
+	padding: 0 12px;
+	font-size: 14px;
+}
+
+/* Customers: the tag buttons at the end of a row; the chosen one is filled. */
+.stcp-customer__tags { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.stcp-customer__tags .stcp-btn.is-active { background: var(--stcp-primary); border-color: var(--stcp-primary); color: #fff; }
+@media (max-width: 576px) {
+	.stcp-customer { flex-wrap: wrap; }
+	.stcp-customer__tags { justify-content: flex-start; width: 100%; }
+}
+/* Automatic Risky tag card: the same card as the Steadfast settings (.stcp-sfcard). */
+.stcp-cuauto { margin-top: 16px; }
+@media (max-width: 576px) {
+	.stcp-cuauto > .stcp-actionrow .stcp-btn { flex: 0 0 auto; }
+}
+
+/* The paging bar under a list: one tidy strip. The page-size box is a small centred number with no spinner arrows,
+   a thin line sets it apart from "Showing…", and the page buttons sit at the end. */
+.stcp-pagebar {
+	padding: 10px 14px;
+	border: 1px solid var(--stcp-border);
+	border-radius: var(--stcp-radius);
+	background: var(--stcp-surface);
+}
+
+.stcp-pagebar__info {
+	gap: 8px 16px;
+}
+
+.stcp-pagebar .stcp-listbar__size {
+	gap: 10px;
+	padding-right: 16px;
+	border-right: 1px solid var(--stcp-border);
+}
+
+.stcp-pagebar .stcp-listbar__size .stcp-input--short {
+	width: 64px;
+	min-height: 36px;
+	padding: 4px 8px;
+	font-size: 15px;
+	text-align: center;
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+.stcp-pagebar .stcp-input--short::-webkit-inner-spin-button,
+.stcp-pagebar .stcp-input--short::-webkit-outer-spin-button {
+	margin: 0;
+	-webkit-appearance: none;
+}
+
+.stcp-pagebar .stcp-utable__pages .stcp-btn {
+	min-width: 36px;
+}
+
+@media (max-width: 576px) {
+	.stcp-pagebar .stcp-listbar__size {
+		padding-right: 0;
+		border-right: 0;
+	}
+
+	/* The page buttons stay together at the end of the line (below "Showing [30]" only when the line is too short). */
+	.stcp-pagebar .stcp-utable__pages {
+		margin-left: auto;
+		justify-content: flex-end;
+	}
+}
+
+/* Right under a list card the bar is the foot of that card, not a part of its own: no gap, one shared line,
+   corners squared where they meet. */
+.stcp-card + .stcp-pagebar {
+	margin-top: -1px;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+
+.stcp-card:has(+ .stcp-pagebar) {
+	margin-bottom: 0;
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+/* Phones and tablets: no "Showing 1 to 2 of 5 entries" in the paging bar (the page-size box and the page buttons stay). */
+@media (max-width: 1023px) {
+	.stcp-pagebar__info > .stcp-muted {
+		display: none;
+	}
+
+	/* With the text gone, the thin line that set the box apart from it goes too. */
+	.stcp-pagebar .stcp-listbar__size {
+		padding-right: 0;
+		border-right: 0;
+	}
+}
+
+/* The page-size box in the paging bar is labelled "Showing" at every width (the bar then reads "Showing [30] 1 to 20 of 96
+   entries"); elsewhere (the top bars) its long label stays, and is hidden on a phone as before. */
+.stcp-pgsize__short {
+	display: none;
+}
+
+.stcp-pagebar .stcp-listbar__size label {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: visible;
+	clip-path: none;
+	white-space: nowrap;
+}
+
+.stcp-pagebar .stcp-pgsize__long {
+	display: none;
+}
+
+.stcp-pagebar .stcp-pgsize__short {
+	display: inline;
+}
+
+/* Narrow phones: "Showing [30]" is a line of its own and the page buttons sit centred under it, close together. */
+@media (max-width: 480px) {
+	.stcp-pagebar .stcp-utable__pages {
+		width: 100%;
+		margin-left: 0;
+		justify-content: center;
+		gap: 8px;
+	}
+}
+
+/* Order filters: the row under the status chips (a date range, then the filters you saved). */
+.stcp-ofbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-bottom: 12px;
+}
+
+.stcp-ofbar__date {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-ofbar__day {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-ofbar__day .stcp-input {
+	width: auto;
+	min-height: 40px;
+}
+
+.stcp-ofbar__more {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-ofbar__saved {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-ofchip {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--stcp-border);
+	border-radius: 999px;
+	background: var(--stcp-surface);
+}
+
+.stcp-ofchip.is-active {
+	border-color: var(--stcp-primary);
+	background: var(--stcp-primary);
+	color: #fff;
+}
+
+.stcp-ofchip__name,
+.stcp-ofchip__x {
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.stcp-ofchip__name {
+	padding: 8px 4px 8px 14px;
+	font-size: 14px;
+}
+
+.stcp-ofchip__x {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 10px 8px 4px;
+	opacity: 0.6;
+}
+
+.stcp-ofchip__x:hover {
+	opacity: 1;
+}
+
+/* Order table: the customer's tags (Good, Risky, a delivery rate…) sit on the same line as the name, not pushed to
+   the end of the cell by the users table's right-aligned tag row. */
+.stcp-otable td .stcp-tags {
+	display: inline-flex;
+	justify-content: flex-start;
+	margin-left: 8px;
+	vertical-align: middle;
+}
+
+/* Import and export: a card for each thing, its buttons in a row. */
+.stcp-ie {
+	margin-bottom: 16px;
+}
+
+.stcp-ie__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.stcp-ie__buttons .stcp-btn {
+	flex: 0 0 auto;
+}
+
+.stcp-ie__if {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+}
+
+.stcp-ieresult {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.stcp-ieresult__problems {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--stcp-text-muted);
+	font-size: 14px;
+}
+
+/* Coupons */
+.stcp-row__end.stcp-coupon__acts {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	max-width: 420px;
+	gap: 6px;
+}
+
+.stcp-coupon__acts .stcp-btn--small {
+	margin-top: 0;
+}
+
+.stcp-cpcode {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+}
+
+.stcp-cpcode .stcp-field {
+	flex: 1;
+	min-width: 0;
+}
+
+@media (max-width: 1023px) {
+	.stcp-coupon {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.stcp-coupon__acts {
+		justify-content: flex-start;
+	}
+
+	.stcp-cpcode {
+		flex-wrap: wrap;
+	}
+}
+
+/* Skip link and the hidden screen name (for screen readers) */
+.stcp-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.stcp-skip {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 1000;
+	padding: 10px 16px;
+	border-radius: 8px;
+	background: var(--stcp-primary, #1f4fe0);
+	color: #fff;
+	font-weight: 600;
+	transform: translateY(-200%);
+}
+
+.stcp-skip:focus {
+	transform: none;
+}
+
+.stcp-main:focus {
+	outline: none;
+}
+
+.stcp-listcount {
+	margin: 4px 2px 10px;
+	font-size: 14px;
+}
+
+/* Order screen: the list inside an action menu. */
+.stcp-menulist {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.stcp-menulist .stcp-btn {
+	justify-content: flex-start;
+	min-height: 44px;
+}
+
+/* Order screen action buttons and their menus: every word starts with a capital letter. */
+.stcp-actionrow--order .stcp-btn,
+.stcp-menulist .stcp-btn {
+	text-transform: capitalize;
+}
+
+/* Titles of sheets, popovers, section headings and the order screen's cards: every word starts with a capital letter. */
+.stcp-sheet__title,
+.stcp-popover__title,
+.stcp-section-title,
+.stcp-title-caps,
+.stcp-panel__title,
+.stcp-kpi__label,
+.stcp-hero__chip,
+.stcp-area__title,
+.stcp-box__title,
+.stcp-channel__title,
+.stcp-channel__blocktitle,
+.stcp-empty__title,
+.stcp-running__title,
+.stcp-opt__label,
+.stcp-inline__label,
+.stcp-sfcard__title,
+.stcp-sf-stats__title,
+.stcp-stat__label,
+.stcp-utable__title,
+.stcp-welcome__title,
+.stcp-lchart__head .stcp-row__title,
+.stcp-tablecard__head .stcp-row__title,
+.stcp-card > .stcp-row__title,
+.stcp-field-row .stcp-row__title,
+.stcp-lchart__legend .stcp-row__title {
+	text-transform: capitalize;
+}
+
+/* On a wide screen the screen has 24px of padding: the bars that stick to the top reach its edges too (a strip of content would show above them). */
+@media (min-width: 1024px) {
+	.stcp-search,
+	.stcp-listbar:first-child {
+		top: -24px;
+		margin: -24px -24px 12px;
+		padding-inline: 24px;
+	}
+}
+
+/* A square button holding only an icon (the three-dot row menu in the user and role tables). */
+.stcp-btn--icon {
+	width: 36px;
+	min-width: 36px;
+	padding: 0;
+	justify-content: center;
+}
+
+.stcp-utable td .stcp-btn--icon {
+	margin-top: 0;
+}
+
+/* The three-dot row menu on a desktop: a small popover with small items (a phone keeps the roomy sheet). */
+.stcp-popover:has( .stcp-menulist--compact ) {
+	width: 168px;
+	padding: 6px;
+}
+
+.stcp-popover:has( .stcp-menulist--compact ) .stcp-popover__title {
+	margin: 2px 6px 6px;
+	font-size: 12px;
+}
+
+.stcp-menulist--compact {
+	gap: 8px;
+	max-width: 220px;
+	margin: 0 auto;
+}
+
+.stcp-menulist--compact .stcp-btn {
+	justify-content: center;
+}
+
+.stcp-popover:has( .stcp-menulist--compact ) .stcp-popover__title,
+.stcp-sheet:has( .stcp-menulist--compact ) .stcp-sheet__title {
+	text-align: center;
+}
+
+/* A soft blue action button, the counterpart of the soft red one. */
+.stcp-btn--primary-soft {
+	border-color: color-mix( in srgb, var(--stcp-primary) 35%, transparent );
+	background: color-mix( in srgb, var(--stcp-primary) 16%, transparent );
+	color: var(--stcp-text);
+}
+
+.stcp-btn--primary-soft:hover:not( :disabled ) {
+	background: color-mix( in srgb, var(--stcp-primary) 26%, transparent );
+}
+
+.stcp-menulist--compact .stcp-btn {
+	min-height: 36px;
+	padding: 0 10px;
+	font-size: 13px;
+	gap: 8px;
+}
+
+/* A help line right under a card (for example under the coupon list) keeps a gap from it. */
+.stcp-card + .stcp-help {
+	margin-top: 12px;
+}
+
+/* An empty state inside a card (the coupon list): compact, so it does not fill a phone screen. */
+.stcp-card > .stcp-empty {
+	gap: 6px;
+	padding: 18px 16px;
+}
+
+.stcp-card > .stcp-empty .stcp-empty__icon {
+	width: 44px;
+	height: 44px;
+	margin-bottom: 2px;
+}
+
+.stcp-card > .stcp-empty .stcp-empty__icon svg {
+	width: 22px;
+	height: 22px;
+}
+
+.stcp-card > .stcp-empty .stcp-empty__title {
+	font-size: 16px;
+}
+
+.stcp-card > .stcp-empty .stcp-empty__text {
+	font-size: 13px;
+}
+
+/* The main buttons ("New coupon", "Add", "Save"…): every word starts with a capital letter. */
+.stcp-btn--primary,
+.stcp-listbar .stcp-btn {
+	text-transform: capitalize;
+}
+
+/* A price or stock box being edited: a small popover under it (title, the box, save and cancel in one row). */
+.stcp-popover:has( .stcp-inlinepop ) {
+	width: 248px;
+	padding: 10px;
+	z-index: 100004;
+}
+
+.stcp-inlinepop {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.stcp-inlinepop .stcp-inline__input {
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 0;
+	min-height: 40px;
+}
+
+.stcp-inlinepop .stcp-iconbtn {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+}
+
+/* Save and other full-width buttons: full width stays on a phone (easy to hit), but on a wide screen they keep their own size. */
+@media (min-width: 1024px) {
+	.stcp-btn--block {
+		width: auto;
+		min-width: 140px;
+	}
+}
+
+/* The checkout field table. On a phone each field is a small card; from 1024px it is a table with columns. */
+
+.stcp-fieldtable__head {
+	display: none;
+}
+
+.stcp-fieldtable .stcp-field-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 8px 12px;
+	align-items: center;
+	padding: 12px 16px;
+}
+
+.stcp-fieldtable .stcp-field-row__move {
+	grid-column: 2;
+	grid-row: 1;
+	display: flex;
+}
+
+.stcp-fieldtable .stcp-field-row__name {
+	grid-column: 1;
+	grid-row: 1;
+	min-width: 0;
+}
+
+.stcp-fieldtable .stcp-field-row__type {
+	display: none;
+}
+
+.stcp-fieldtable .stcp-field-row__text {
+	display: none;
+}
+
+.stcp-fieldtable .stcp-field-row__cell {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 13px;
+}
+
+.stcp-field-row__key {
+	display: block;
+	overflow: hidden;
+	color: var(--stcp-text-muted);
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.stcp-fieldtable .stcp-field-row.is-hidden .stcp-field-row__text {
+	opacity: 0.5;
+}
+
+@media (min-width: 1024px) {
+	.stcp-fieldtable__head,
+	.stcp-fieldtable .stcp-field-row {
+		display: grid;
+		grid-template-columns: 76px minmax(150px, 1.1fr) 72px minmax(150px, 1.3fr) minmax(150px, 1.3fr) 84px 84px 72px;
+		gap: 12px;
+		align-items: center;
+		padding: 8px 16px;
+	}
+
+	.stcp-fieldtable__head {
+		padding-block: 12px;
+		border-bottom: 1px solid var(--stcp-border);
+		color: var(--stcp-text-muted);
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.stcp-fieldtable .stcp-field-row__move,
+	.stcp-fieldtable .stcp-field-row__name,
+	.stcp-fieldtable .stcp-field-row__cell {
+		grid-column: auto;
+		grid-row: auto;
+	}
+
+	.stcp-fieldtable .stcp-field-row__type,
+	.stcp-fieldtable .stcp-field-row__text {
+		display: block;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.stcp-fieldtable .stcp-field-row__cap {
+		display: none;
+	}
+
+	.stcp-fieldtable .stcp-field-row__cell {
+		justify-content: flex-start;
+	}
+}
+
+.stcp-fieldtable .stcp-field-row__edit {
+	grid-column: 1 / -1;
+	min-height: 40px;
+	font-size: 14px;
+}
+
+@media (min-width: 1024px) {
+	.stcp-fieldtable .stcp-field-row__edit {
+		grid-column: auto;
+		min-width: 0;
+		padding-inline: 12px;
+	}
+}
+
+/* A tick or a dash in the field table. */
+
+.stcp-mark {
+	color: var(--stcp-text-muted);
+	font-size: 16px;
+}
+
+.stcp-mark.is-on {
+	color: var(--stcp-text);
+	font-weight: 700;
+}
+
+/* The Edit field pop-up: labels on the left, boxes on the right, a bar of buttons at the bottom. */
+
+.stcp-sheet--wide:has(.stcp-fieldform) {
+	max-width: 860px;
+}
+
+/* Roomier frame for the Edit field pop-up at tablet and desktop widths: space around, a line under the title. */
+@media (min-width: 600px) {
+	.stcp-sheet--wide:has(.stcp-fieldform) {
+		padding: 20px 28px 24px;
+	}
+
+	.stcp-sheet--wide:has(.stcp-fieldform) .stcp-sheet__head {
+		margin-bottom: 20px;
+		padding-bottom: 14px;
+		border-bottom: 1px solid var(--stcp-border);
+	}
+
+	.stcp-sheet--wide:has(.stcp-fieldform) .stcp-sheet__title {
+		font-size: 20px;
+	}
+}
+
+.stcp-fieldsheet {
+	display: grid;
+	grid-template-columns: 170px minmax(0, 1fr);
+	gap: 24px;
+}
+
+.stcp-fieldsheet__nav {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding-top: 4px;
+}
+
+.stcp-fieldsheet__tab {
+	min-height: 44px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--stcp-radius-sm);
+	background: transparent;
+	color: var(--stcp-text);
+	font: inherit;
+	font-size: 14px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.stcp-fieldsheet__tab.is-active {
+	background: var(--stcp-primary);
+	color: #fff;
+	font-weight: 600;
+}
+
+.stcp-ruleblock {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-bottom: 14px;
+	border-bottom: 1px dashed var(--stcp-border);
+}
+
+.stcp-ruleblock__lead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+}
+
+.stcp-ruleblock__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+	gap: 8px;
+	align-items: center;
+}
+
+.stcp-ruleblock__row.is-cart {
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+}
+
+.stcp-ruleblock__row .stcp-select,
+.stcp-ruleblock__row .stcp-input {
+	width: 100%;
+}
+
+@media (max-width: 599px) {
+	.stcp-fieldsheet {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	.stcp-fieldsheet__nav {
+		flex-direction: row;
+	}
+
+	.stcp-fieldsheet__tab {
+		flex: 1;
+		text-align: center;
+	}
+
+	.stcp-ruleblock__row {
+		grid-template-columns: 1fr auto;
+	}
+
+	.stcp-ruleblock__row .stcp-select,
+	.stcp-ruleblock__row .stcp-input {
+		grid-column: 1;
+	}
+}
+
+.stcp-fieldform {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding-top: 4px;
+}
+
+.stcp-fieldform__section {
+	margin: 0;
+	color: var(--stcp-text-muted);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.stcp-fieldform__row {
+	display: grid;
+	grid-template-columns: 170px minmax(0, 1fr);
+	gap: 8px 20px;
+	align-items: center;
+}
+
+.stcp-fieldform__label {
+	font-size: 14px;
+	font-weight: 700;
+	text-align: right;
+}
+
+.stcp-fieldform__row .stcp-input,
+.stcp-fieldform__row .stcp-select {
+	width: 100%;
+}
+
+.stcp-fieldform__row .stcp-check {
+	min-height: 36px;
+}
+
+.stcp-fieldform .stcp-help {
+	padding-left: 190px;
+}
+
+.stcp-fieldform .stcp-help--flush {
+	padding-left: 0;
+}
+
+.stcp-fieldform__foot {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 4px;
+	padding-top: 14px;
+	border-top: 1px solid var(--stcp-border);
+}
+
+.stcp-fieldform__foot .stcp-btn {
+	min-width: 120px;
+	min-height: 40px;
+	font-size: 14px;
+}
+
+@media (max-width: 599px) {
+	.stcp-fieldform__row {
+		grid-template-columns: 1fr;
+	}
+
+	.stcp-fieldform__label {
+		text-align: left;
+	}
+
+	.stcp-fieldform .stcp-help {
+		padding-left: 0;
+	}
+}
+
+/* Rule groups: AND adds a condition to the group, OR starts a new group. */
+
+.stcp-ruleblock__group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.stcp-ruleblock__or {
+	color: var(--stcp-text-muted);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+
+.stcp-ruleblock__actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.stcp-ruleblock__chip {
+	min-height: 32px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 4px;
+	background: var(--stcp-primary);
+	color: #fff;
+	font: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.stcp-ruleblock__chip:focus-visible {
+	outline: 2px solid var(--stcp-text);
+	outline-offset: 2px;
+}
+
+.stcp-ruleblock__x {
+	color: var(--stcp-danger, #d62d2d);
+}
+
+.stcp-ruleblock__row {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+
+@media (max-width: 599px) {
+	.stcp-ruleblock__row {
+		grid-template-columns: 1fr;
+	}
+
+	.stcp-ruleblock__actions {
+		justify-content: flex-end;
+	}
 }

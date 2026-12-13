@@ -12,6 +12,7 @@ import {
 	LoadMore,
 	SaveSelect,
 	SearchBar,
+	EmptyList,
 	Skeleton,
 	api,
 	navigate,
@@ -19,7 +20,7 @@ import {
 	toast,
 	usePagedList,
 } from '@storecockpit/app';
-import { PageSizeField, usePageSize } from './PageSize';
+import { LoadedCount, PageSizeField, usePageSize } from './PageSize';
 
 /** POST a quick edit; the reply is the fresh product (passed to `onSaved` so the row's badge stays right). */
 async function save( product, fields, onSaved ) {
@@ -123,7 +124,10 @@ function Controls( { product, onSaved } ) {
 					label={ t( 'qtyLabel' ) }
 					value={ product.stock_status }
 					options={ [
-						{ value: 'instock', label: t( 'stockIn' ) },
+						{
+							value: 'instock',
+							label: t( 'stockIn' ),
+						},
 						{ value: 'outofstock', label: t( 'stockOut' ) },
 						{ value: 'onbackorder', label: t( 'stockBackorder' ) },
 					] }
@@ -139,7 +143,7 @@ function Controls( { product, onSaved } ) {
 				/>
 			) }
 			<SaveSelect
-				bare
+				label={ t( 'statusLabel' ) }
 				value={ product.status }
 				options={ statuses.map( ( s ) => ( {
 					value: s,
@@ -183,27 +187,31 @@ function ProductRow( { product: initial, onTrashed } ) {
 							.join( ' · ' ) }
 					</div>
 				</div>
-				<Badge status={ product.stock_status }>
-					{ stockLabel( product.stock_status ) }
-				</Badge>
-				<button
-					type="button"
-					className="stcp-iconbtn"
-					aria-label={ t( 'pdEdit' ) + ': ' + product.name }
-					title={ t( 'pdEdit' ) }
-					onClick={ () => navigate( '/products/edit/' + product.id ) }
-				>
-					<Icon name="edit" size={ 20 } />
-				</button>
-				<button
-					type="button"
-					className="stcp-iconbtn"
-					aria-label={ t( 'pdTrash' ) + ': ' + product.name }
-					title={ t( 'pdTrash' ) }
-					onClick={ () => setAsking( true ) }
-				>
-					<Icon name="trash" size={ 20 } />
-				</button>
+				<div className="stcp-product__tools">
+					<Badge status={ product.stock_status }>
+						{ stockLabel( product.stock_status ) }
+					</Badge>
+					<button
+						type="button"
+						className="stcp-iconbtn"
+						aria-label={ t( 'pdEdit' ) + ': ' + product.name }
+						title={ t( 'pdEdit' ) }
+						onClick={ () =>
+							navigate( '/products/edit/' + product.id )
+						}
+					>
+						<Icon name="edit" size={ 20 } />
+					</button>
+					<button
+						type="button"
+						className="stcp-iconbtn"
+						aria-label={ t( 'pdTrash' ) + ': ' + product.name }
+						title={ t( 'pdTrash' ) }
+						onClick={ () => setAsking( true ) }
+					>
+						<Icon name="trash" size={ 20 } />
+					</button>
+				</div>
 			</div>
 			{ asking && (
 				<ConfirmSheet
@@ -286,9 +294,7 @@ export function Products( { query } ) {
 	} else if ( list.loading && list.page === 1 ) {
 		body = <Skeleton />;
 	} else if ( ! list.items.length ) {
-		body = (
-			<p className="stcp-muted stcp-center">{ t( 'productsEmpty' ) }</p>
-		);
+		body = <EmptyList icon="package" title={ t( 'productsEmpty' ) } />;
 	} else {
 		body = (
 			<div className="stcp-card stcp-list">
@@ -329,13 +335,23 @@ export function Products( { query } ) {
 			<Chips
 				items={ [
 					{ value: 'all', label: t( 'stockAll' ) },
-					{ value: 'instock', label: t( 'stockIn' ) },
-					{ value: 'low', label: t( 'stockLow' ) },
-					{ value: 'out', label: t( 'stockOut' ) },
+					{
+						value: 'instock',
+						label: t( 'stockIn' ),
+						tone: 'success',
+					},
+					{ value: 'low', label: t( 'stockLow' ), tone: 'warning' },
+					{ value: 'out', label: t( 'stockOut' ), tone: 'danger' },
 				] }
 				active={ stock }
 				onSelect={ setStock }
 			/>
+			{ ! list.error && list.data && (
+				<LoadedCount
+					shown={ list.items.length }
+					total={ list.data.total }
+				/>
+			) }
 			{ body }
 			<div className="stcp-more">
 				{ ! list.error && list.pages > list.page && (

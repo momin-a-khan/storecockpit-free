@@ -78,6 +78,7 @@ final class Module extends BaseModule {
 			'qtyLabel'        => __( 'Stock', 'storecockpit' ),
 			'qtyNotTracked'   => __( 'Quantity is not tracked', 'storecockpit' ),
 			'statusPublish'   => __( 'Published', 'storecockpit' ),
+			'statusLabel'     => __( 'Status', 'storecockpit' ),
 			'statusDraft'     => __( 'Draft', 'storecockpit' ),
 			'statusPrivate'   => __( 'Private', 'storecockpit' ),
 			'showVariations'  => __( 'Show variations', 'storecockpit' ),
@@ -89,6 +90,8 @@ final class Module extends BaseModule {
 			// Add product.
 			'pdName'          => __( 'Product name', 'storecockpit' ),
 			'pdSalePrice'     => __( 'Sale price', 'storecockpit' ),
+			'pdCostPrice'     => __( 'Cost price (what you pay)', 'storecockpit' ),
+			'pdCostHelp'      => __( 'Only you see this. It is used for the profit figure in Analytics.', 'storecockpit' ),
 			'pdSku'           => __( 'SKU (optional)', 'storecockpit' ),
 			'pdTrackStock'    => __( 'Track the quantity in stock', 'storecockpit' ),
 			'pdStockQty'      => __( 'Quantity in stock', 'storecockpit' ),
@@ -154,8 +157,12 @@ final class Module extends BaseModule {
 			'tmPrev'          => __( 'Previous', 'storecockpit' ),
 			'tmNext'          => __( 'Next', 'storecockpit' ),
 			'tmPager'         => __( 'Pages', 'storecockpit' ),
-			/* translators: 1: first number on the page, 2: last number on the page, 3: total */
-			'tmRange'         => __( 'Showing %1$s–%2$s of %3$s', 'storecockpit' ),
+			/* translators: 1: first number on the page, 2: last number on the page, 3: total entries */
+			'pgShowing'       => __( 'Showing', 'storecockpit' ),
+			/* translators: 1: first entry, 2: last entry, 3: total; "Showing" comes just before it */
+			'pgRange'         => __( '%1$s to %2$s of %3$s entries', 'storecockpit' ),
+			/* translators: 1: first entry, 2: last entry, 3: total */
+			'tmRange'         => __( 'Showing %1$s to %2$s of %3$s entries', 'storecockpit' ),
 			'tmEdit'          => __( 'Edit', 'storecockpit' ),
 			// Variations (attributes).
 		);

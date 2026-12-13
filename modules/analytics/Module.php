@@ -171,6 +171,8 @@ final class Module extends BaseModule {
 			'anNotReady'      => __( 'WooCommerce is still preparing its analytics data. Import your past orders in WooCommerce under Analytics, Settings, then come back.', 'storecockpit' ),
 			'anUnavailable'   => __( 'WooCommerce Analytics is turned off or not available on this site.', 'storecockpit' ),
 			'anOpenWc'        => __( 'Open WooCommerce Analytics', 'storecockpit' ),
+			'anFallbackNote'  => __( 'Plain figures from your orders (paid, being processed or on hold), before refunds. WooCommerce Analytics gives the full report.', 'storecockpit' ),
+			'anFallbackPart'  => __( 'Only the newest 2,000 orders in this range were added up, so these figures are partial.', 'storecockpit' ),
 			'anNote'          => __( 'The numbers are WooCommerce\'s own. Which order statuses count is set in WooCommerce under Analytics, Settings.', 'storecockpit' ),
 		);
 	}

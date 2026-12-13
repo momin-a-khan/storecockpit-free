@@ -22,11 +22,6 @@ defined( 'ABSPATH' ) || exit;
 final class Summary {
 
 	const TRANSIENT = 'stcp_dashboard_summary';
-	const STALE     = 'stcp_dashboard_summary_stale';
-	const LOCK      = 'stcp_dashboard_summary_lock';
-
-	/** The most orders of the week that are read (50 pages of 100): a safety limit for very large shops. */
-	const MAX_PAGES = 50;
 
 	const SALES_STATUSES = array( 'processing', 'on-hold', 'completed' );
 	const OPEN_STATUSES  = array( 'pending', 'on-hold', 'processing' );
@@ -41,28 +36,8 @@ final class Summary {
 			return $cached;
 		}
 
-		// One request rebuilds the numbers; the others that arrive meanwhile show the last ones instead of all
-		// reading the week's orders at the same time. (A lock older than a minute is treated as left behind.)
-		$stale  = get_transient( self::STALE );
-		$locked = add_option( self::LOCK, time(), '', false );
-
-		if ( ! $locked && time() - (int) get_option( self::LOCK ) > MINUTE_IN_SECONDS ) {
-			update_option( self::LOCK, time(), false );
-			$locked = true;
-		}
-		if ( ! $locked && is_array( $stale ) ) {
-			return $stale;
-		}
-
-		try {
-			$data = self::build();
-			set_transient( self::TRANSIENT, $data, MINUTE_IN_SECONDS * 5 );
-			set_transient( self::STALE, $data, HOUR_IN_SECONDS );
-		} finally {
-			if ( $locked ) {
-				delete_option( self::LOCK );
-			}
-		}
+		$data = self::build();
+		set_transient( self::TRANSIENT, $data, MINUTE_IN_SECONDS * 5 );
 
 		return $data;
 	}
@@ -286,7 +261,7 @@ final class Summary {
 				}
 			}
 			++$page;
-		} while ( $page <= $result->max_num_pages && $page <= self::MAX_PAGES );
+		} while ( $page <= $result->max_num_pages );
 
 		foreach ( $days as $key => $day ) {
 			$days[ $key ]['sales_formatted'] = Format::money( $day['sales'] );

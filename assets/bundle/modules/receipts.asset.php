@@ -3,5 +3,5 @@
 		'react-jsx-runtime',
 		'stcp-app'
 	),
-	'version' => 'abed4e127f7df2ab9e3c'
+	'version' => '09e31c9ae0435fe7e0dd'
 );

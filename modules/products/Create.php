@@ -8,6 +8,8 @@
 namespace StoreCockpit\Modules\Products;
 
 use StoreCockpit\Rest\Controller;
+use StoreCockpit\Support\Cost;
+use StoreCockpit\Support\Permissions;
 use StoreCockpit\Support\Presenter;
 
 defined( 'ABSPATH' ) || exit;
@@ -69,6 +71,7 @@ final class Create extends Controller {
 					'categories'     => Terms::tree( 'product_cat' ),
 					'brands'         => Terms::tree( 'product_brand' ),
 					'brands_enabled' => taxonomy_exists( 'product_brand' ),
+					'cost_visible'   => Permissions::allows( 'products_edit_price' ),
 					'manage_stock'   => 'yes' === get_option( 'woocommerce_manage_stock' ),
 					'edit_url'       => esc_url_raw( admin_url( 'post-new.php?post_type=product' ) ),
 				)
@@ -111,9 +114,18 @@ final class Create extends Controller {
 			return $this->error( 'stcp_invalid_sale_price', __( 'The sale price must be lower than the regular price.', 'storecockpit' ), 400 );
 		}
 
+		$cost = $variable ? '' : Rest::clean_price( $body['cost_price'] ?? '' );
+		if ( null === $cost ) {
+			return $this->error( 'stcp_invalid_cost', __( 'Enter the cost as a number, like 150 or 99.50.', 'storecockpit' ), 400 );
+		}
+
 		$status = sanitize_key( (string) ( $body['status'] ?? 'publish' ) );
 		if ( ! in_array( $status, array( 'publish', 'draft', 'private' ), true ) ) {
 			return $this->error( 'stcp_invalid_product_status', __( 'This status is not allowed here.', 'storecockpit' ), 400 );
+		}
+
+		if ( 'publish' === $status && ! current_user_can( 'publish_products' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce's own capability.
+			return $this->error( 'stcp_forbidden', __( 'You are not allowed to do this.', 'storecockpit' ), rest_authorization_required_code() );
 		}
 
 		$sku = $variable ? '' : wc_clean( (string) ( $body['sku'] ?? '' ) );
@@ -159,6 +171,9 @@ final class Create extends Controller {
 				$product->set_regular_price( $regular );
 				$product->set_sale_price( $sale );
 				$product->set_sku( $sku );
+				if ( '' !== $cost ) {
+					Cost::set( $product, (float) $cost );
+				}
 			}
 			$product->set_short_description( wp_kses_post( (string) ( $body['short_description'] ?? '' ) ) );
 			$product->set_description( wp_kses_post( (string) ( $body['description'] ?? '' ) ) );

@@ -18,6 +18,76 @@ function overlayRoot() {
 	return document.getElementById( 'stcp-app' ) || document.body;
 }
 
+/* ------------------------------------------------------------ parcel stats */
+
+/**
+ * A card body with a big total and one bar per share (for example delivered, pending, cancelled parcels), then
+ * optional label/value rows. Everything comes from the server, already translated: `total`, `total_label`, `items`
+ * (label, count, percent, tone of success, warning or danger) and `rows`.
+ */
+export function ParcelStats( { stats } ) {
+	const rows = stats.rows || [];
+
+	return (
+		<div className="stcp-parcel">
+			<div className="stcp-parcel__total">
+				<strong>{ stats.total }</strong>
+				<span>{ stats.total_label }</span>
+			</div>
+			<div className="stcp-parcel__bars">
+				{ stats.items.map( ( item ) => (
+					<div className="stcp-parcel__item" key={ item.label }>
+						<div className="stcp-parcel__head">
+							<span className="stcp-parcel__label">
+								<i
+									className={
+										'stcp-parcel__dot stcp-parcel__dot--' +
+										item.tone
+									}
+									aria-hidden="true"
+								/>
+								{ item.label }
+							</span>
+							<span>
+								<strong>{ item.count }</strong>{ ' ' }
+								<span className="stcp-muted">
+									({ item.percent }%)
+								</span>
+							</span>
+						</div>
+						<div
+							className="stcp-parcel__track"
+							role="progressbar"
+							aria-label={ item.label }
+							aria-valuemin={ 0 }
+							aria-valuemax={ 100 }
+							aria-valuenow={ item.percent }
+						>
+							<div
+								className={
+									'stcp-parcel__fill stcp-parcel__fill--' +
+									item.tone
+								}
+								style={ { width: item.percent + '%' } }
+							/>
+						</div>
+					</div>
+				) ) }
+			</div>
+			{ rows.length > 0 && (
+				<div className="stcp-parcel__facts">
+					{ rows.map( ( row ) => (
+						<div key={ row.label } className="stcp-kv">
+							<span className="stcp-muted">{ row.label }</span>
+							<span>{ row.value }</span>
+						</div>
+					) ) }
+				</div>
+			) }
+		</div>
+	);
+}
+
 /* ------------------------------------------------------------------ toast */
 
 const toastListeners = new Set();
@@ -105,6 +175,22 @@ export function EmptyState( {
 					{ actionLabel }
 				</button>
 			) }
+		</div>
+	);
+}
+
+/**
+ * The empty list of a screen: the empty state inside a card, so it looks like the list it stands in for. The title is
+ * the message without its full stop; `text` is an optional second line.
+ */
+export function EmptyList( { icon = 'box', title, text } ) {
+	return (
+		<div className="stcp-card">
+			<EmptyState
+				icon={ icon }
+				title={ String( title || '' ).replace( /\.$/, '' ) }
+				text={ text }
+			/>
 		</div>
 	);
 }
@@ -280,7 +366,7 @@ function useFocusReturn( ref ) {
 /**
  * Bottom sheet (centred dialog on desktop). Escape and the backdrop close it.
  */
-export function Sheet( { title, onClose, children } ) {
+export function Sheet( { title, onClose, children, wide = false } ) {
 	const ref = useRef( null );
 	useEscape( onClose );
 	useFocusReturn( ref );
@@ -298,7 +384,7 @@ export function Sheet( { title, onClose, children } ) {
 		>
 			<div
 				ref={ ref }
-				className="stcp-sheet"
+				className={ 'stcp-sheet' + ( wide ? ' stcp-sheet--wide' : '' ) }
 				role="dialog"
 				aria-modal="true"
 				aria-label={ title }
@@ -326,17 +412,58 @@ export function Sheet( { title, onClose, children } ) {
  * A small panel that drops down from a button (desktop). Closes on a click outside, Escape, a route change
  * or a resize. `anchor` is a ref to the button.
  */
-export function Popover( { anchor, label, title, onClose, children } ) {
+export function Popover( {
+	anchor,
+	label,
+	title,
+	onClose,
+	side,
+	keepOnResize,
+	children,
+} ) {
 	const ref = useRef( null );
 	const [ place, setPlace ] = useState( { top: 0, right: 8 } );
 
 	useLayoutEffect( () => {
 		const rect = anchor.current.getBoundingClientRect();
-		setPlace( {
-			top: Math.round( rect.bottom + 8 ),
-			right: Math.max( 8, Math.round( window.innerWidth - rect.right ) ),
-		} );
-	}, [ anchor ] );
+		const right = Math.max(
+			8,
+			Math.round( window.innerWidth - rect.right )
+		);
+		const room = window.innerHeight - rect.bottom;
+
+		// `side`: opens beside the button, its bottom edge level with the button's (a button at the foot of the menu).
+		if ( side ) {
+			setPlace( {
+				left: Math.round( rect.right + 8 ),
+				bottom: Math.max(
+					8,
+					Math.round( window.innerHeight - rect.bottom )
+				),
+			} );
+		} else if ( room < 220 && rect.top > 220 ) {
+			// Little room below (a phone keyboard): open above the button.
+			setPlace( {
+				bottom: Math.round( window.innerHeight - rect.top + 8 ),
+				right,
+			} );
+		} else {
+			setPlace( { top: Math.round( rect.bottom + 8 ), right } );
+		}
+	}, [ anchor, side ] );
+
+	// A panel wider than the room on its left (a box in the left column of a phone card) is moved back into the screen.
+	useLayoutEffect( () => {
+		const box = ref.current;
+		if ( ! box || side ) {
+			return;
+		}
+		const rect = box.getBoundingClientRect();
+		if ( rect.left < 8 ) {
+			box.style.right = 'auto';
+			box.style.left = '8px';
+		}
+	}, [ place, side ] );
 
 	const escape = useCallback( () => {
 		onClose();
@@ -361,13 +488,16 @@ export function Popover( { anchor, label, title, onClose, children } ) {
 		const close = () => onClose();
 		document.addEventListener( 'pointerdown', onPointer, true );
 		window.addEventListener( 'hashchange', close );
-		window.addEventListener( 'resize', close );
+		// A phone keyboard resizes the window; a popover with a text box must stay.
+		if ( ! keepOnResize ) {
+			window.addEventListener( 'resize', close );
+		}
 		return () => {
 			document.removeEventListener( 'pointerdown', onPointer, true );
 			window.removeEventListener( 'hashchange', close );
 			window.removeEventListener( 'resize', close );
 		};
-	}, [ anchor, onClose ] );
+	}, [ anchor, onClose, keepOnResize ] );
 
 	return createPortal(
 		<div
@@ -386,16 +516,21 @@ export function Popover( { anchor, label, title, onClose, children } ) {
 }
 
 const wideQuery = window.matchMedia
-	? window.matchMedia( '(min-width: 768px)' )
+	? window.matchMedia( '(min-width: 1024px)' )
 	: { matches: true };
 
 /**
  * A popover under its button on desktop, a bottom sheet on phones.
  */
-export function Dropdown( { anchor, title, onClose, children } ) {
+export function Dropdown( { anchor, title, side, onClose, children } ) {
 	if ( wideQuery.matches && anchor && anchor.current ) {
 		return (
-			<Popover anchor={ anchor } title={ title } onClose={ onClose }>
+			<Popover
+				anchor={ anchor }
+				title={ title }
+				side={ side }
+				onClose={ onClose }
+			>
 				{ children }
 			</Popover>
 		);
@@ -409,26 +544,11 @@ export function Dropdown( { anchor, title, onClose, children } ) {
 
 /* ----------------------------------------------------------------- Select */
 
-/** True on desktop-width screens; follows the window as it is resized. */
-function useWide() {
-	const [ wide, setWide ] = useState( wideQuery.matches );
-	useEffect( () => {
-		if ( ! wideQuery.addEventListener ) {
-			return undefined;
-		}
-		const change = () => setWide( wideQuery.matches );
-		wideQuery.addEventListener( 'change', change );
-		return () => wideQuery.removeEventListener( 'change', change );
-	}, [] );
-	return wide;
-}
-
-const OPTION_HEIGHT = 40;
+const OPTION_HEIGHT = 44;
 
 /**
- * A drop-down choice. Desktop: our own styled list (keyboard: arrows, Home/End, Enter/Space, Escape, typing the
- * first letters); phones: the device's own picker, which is easier to use there. `onChange` gets the option's
- * value; options are `{ value, label }`.
+ * A drop-down choice: our own styled list on every screen (keyboard: arrows, Home/End, Enter/Space, Escape, typing
+ * the first letters). `onChange` gets the option's value; options are `{ value, label }`.
  */
 export function Select( {
 	value,
@@ -440,7 +560,6 @@ export function Select( {
 	block,
 	className,
 } ) {
-	const wide = useWide();
 	const button = useRef( null );
 	const list = useRef( null );
 	const typed = useRef( { text: '', at: 0 } );
@@ -532,32 +651,6 @@ export function Select( {
 			}
 		}
 	}, [ open, active ] );
-
-	if ( ! wide ) {
-		return (
-			<select
-				id={ id }
-				className={ classes }
-				aria-label={ label }
-				value={ value }
-				disabled={ disabled }
-				onChange={ ( event ) => {
-					const option = options.find(
-						( o ) => String( o.value ) === event.target.value
-					);
-					if ( option ) {
-						onChange( option.value );
-					}
-				} }
-			>
-				{ options.map( ( o ) => (
-					<option key={ o.value } value={ o.value }>
-						{ o.label }
-					</option>
-				) ) }
-			</select>
-		);
-	}
 
 	const onKeyDown = ( event ) => {
 		const { key } = event;
@@ -678,6 +771,7 @@ export function Select( {
 /* ----------------------------------------------------------- list helpers */
 
 /** Row of filter chips (one active). */
+/** Filter chips; an item may carry a `tone` (success, warning, danger, info) that draws a small coloured dot before its name. */
 export function Chips( { items, active, onSelect } ) {
 	return (
 		<div className="stcp-chips" role="group">
@@ -692,6 +786,14 @@ export function Chips( { items, active, onSelect } ) {
 					aria-pressed={ item.value === active }
 					onClick={ () => onSelect( item.value ) }
 				>
+					{ item.tone && (
+						<span
+							className={
+								'stcp-chip__dot stcp-chip__dot--' + item.tone
+							}
+							aria-hidden="true"
+						/>
+					) }
 					{ tabCase( item.label ) }
 				</button>
 			) ) }
@@ -940,6 +1042,7 @@ export function InlineEdit( {
 	const [ busy, setBusy ] = useState( false );
 	const [ saved, setSaved ] = useState( false );
 	const input = useRef( null );
+	const anchor = useRef( null );
 
 	useEffect( () => {
 		if ( editing && input.current ) {
@@ -972,65 +1075,114 @@ export function InlineEdit( {
 		}
 	};
 
-	if ( ! editing ) {
+	// On a desktop the box turns into a text box in the same place; the popover below is for phones only.
+	if ( editing && wideQuery.matches ) {
 		return (
 			<span className="stcp-inline">
+				<span className="stcp-inline__label">{ label }</span>
+				<input
+					ref={ input }
+					type="text"
+					inputMode={ inputMode }
+					className="stcp-inline__input"
+					aria-label={ label }
+					placeholder={ placeholder }
+					value={ text }
+					onChange={ ( event ) => setText( event.target.value ) }
+					onKeyDown={ ( event ) => {
+						if ( event.key === 'Enter' ) {
+							event.preventDefault();
+							save();
+						} else if ( event.key === 'Escape' ) {
+							event.stopPropagation();
+							setEditing( false );
+						}
+					} }
+				/>
 				<button
 					type="button"
-					className="stcp-inline__btn"
-					aria-label={ label + ': ' + current.display }
-					onClick={ () => {
-						setText( String( current.value ?? '' ) );
-						setEditing( true );
-					} }
+					className="stcp-iconbtn stcp-iconbtn--ok"
+					aria-label={ t( 'editSave' ) }
+					disabled={ busy }
+					onClick={ save }
 				>
-					<span className="stcp-inline__label">{ label }</span>
-					<strong>{ current.display }</strong>
-					{ saved && <Icon name="check" size={ 16 } /> }
+					<Icon name="check" size={ 20 } />
+				</button>
+				<button
+					type="button"
+					className="stcp-iconbtn"
+					aria-label={ t( 'editCancel' ) }
+					onClick={ () => setEditing( false ) }
+				>
+					<Icon name="x" size={ 20 } />
 				</button>
 			</span>
 		);
 	}
 
 	return (
-		<span className="stcp-inline">
-			<span className="stcp-inline__label">{ label }</span>
-			<input
-				ref={ input }
-				type="text"
-				inputMode={ inputMode }
-				className="stcp-inline__input"
-				aria-label={ label }
-				placeholder={ placeholder }
-				value={ text }
-				onChange={ ( event ) => setText( event.target.value ) }
-				onKeyDown={ ( event ) => {
-					if ( event.key === 'Enter' ) {
-						event.preventDefault();
-						save();
-					} else if ( event.key === 'Escape' ) {
-						event.stopPropagation();
-						setEditing( false );
-					}
+		<span className="stcp-inline" ref={ anchor }>
+			<button
+				type="button"
+				className="stcp-inline__btn"
+				aria-label={ label + ': ' + current.display }
+				aria-haspopup="dialog"
+				aria-expanded={ editing }
+				onClick={ () => {
+					setText( String( current.value ?? '' ) );
+					setEditing( ! editing );
 				} }
-			/>
-			<button
-				type="button"
-				className="stcp-iconbtn stcp-iconbtn--ok"
-				aria-label={ t( 'editSave' ) }
-				disabled={ busy }
-				onClick={ save }
 			>
-				<Icon name="check" size={ 20 } />
+				<span className="stcp-inline__label">{ label }</span>
+				<strong>{ current.display }</strong>
+				{ saved && <Icon name="check" size={ 16 } /> }
 			</button>
-			<button
-				type="button"
-				className="stcp-iconbtn"
-				aria-label={ t( 'editCancel' ) }
-				onClick={ () => setEditing( false ) }
-			>
-				<Icon name="x" size={ 20 } />
-			</button>
+			{ editing && (
+				<Popover
+					anchor={ anchor }
+					title={ label }
+					keepOnResize
+					onClose={ () => setEditing( false ) }
+				>
+					<div className="stcp-inlinepop">
+						<input
+							ref={ input }
+							type="text"
+							inputMode={ inputMode }
+							className="stcp-inline__input"
+							aria-label={ label }
+							placeholder={ placeholder }
+							value={ text }
+							onChange={ ( event ) =>
+								setText( event.target.value )
+							}
+							onKeyDown={ ( event ) => {
+								if ( event.key === 'Enter' ) {
+									event.preventDefault();
+									save();
+								}
+							} }
+						/>
+						<button
+							type="button"
+							className="stcp-iconbtn stcp-iconbtn--ok"
+							aria-label={ t( 'editSave' ) }
+							disabled={ busy }
+							onClick={ save }
+						>
+							<Icon name="check" size={ 20 } />
+						</button>
+						<button
+							type="button"
+							className="stcp-iconbtn"
+							aria-label={ t( 'editCancel' ) }
+							onClick={ () => setEditing( false ) }
+						>
+							<Icon name="x" size={ 20 } />
+						</button>
+					</div>
+				</Popover>
+			) }
 		</span>
 	);
 }
@@ -1117,6 +1269,90 @@ export function TextField( {
 				/>
 			) }
 			{ help && <div className="stcp-muted">{ help }</div> }
+		</div>
+	);
+}
+
+/**
+ * A card for one thing the owner can switch on: a head with an icon, a name, one line and the switch; while it is on,
+ * a body (options, fields). Used by the Alerts and the Blocklist screens.
+ *
+ * @param {Object}                           props
+ * @param {string}                           props.icon     Icon name.
+ * @param {string}                           props.title    Name.
+ * @param {string}                           props.help     One line under the name.
+ * @param {boolean}                          props.enabled  Whether it is on.
+ * @param {(next: boolean) => Promise<void>} props.onToggle Called with the new value.
+ * @param {*}                                props.children Shown while it is on.
+ */
+export function Channel( { icon, title, help, enabled, onToggle, children } ) {
+	return (
+		<section
+			className={
+				'stcp-card stcp-channel' + ( enabled ? '' : ' is-off' )
+			}
+		>
+			<header className="stcp-channel__head">
+				<span className="stcp-channel__icon" aria-hidden="true">
+					<Icon name={ icon } size={ 22 } />
+				</span>
+				<div className="stcp-channel__text">
+					<h2 className="stcp-channel__title">{ title }</h2>
+					{ help && <p className="stcp-channel__help">{ help }</p> }
+				</div>
+				<Toggle
+					checked={ enabled }
+					label={ title }
+					onToggle={ onToggle }
+				/>
+			</header>
+			{ enabled && (
+				<div className="stcp-channel__body">{ children }</div>
+			) }
+		</section>
+	);
+}
+
+/** A row with a switch: the name, a quiet explanation under it, the switch on the right. */
+export function Option( { label, help, checked, onToggle } ) {
+	return (
+		<div className="stcp-opt">
+			<div className="stcp-opt__text">
+				<div className="stcp-opt__label">{ label }</div>
+				{ help && <div className="stcp-opt__help">{ help }</div> }
+			</div>
+			<Toggle checked={ checked } label={ label } onToggle={ onToggle } />
+		</div>
+	);
+}
+
+/** A card with an icon and a title (and an optional badge) over whatever belongs to it. */
+export function Panel( { icon, title, badge, children } ) {
+	return (
+		<section className="stcp-card stcp-box">
+			<header className="stcp-box__head">
+				<span className="stcp-box__icon" aria-hidden="true">
+					<Icon name={ icon } size={ 18 } />
+				</span>
+				<h2 className="stcp-box__title">{ title }</h2>
+				{ badge }
+			</header>
+			<div className="stcp-box__body">{ children }</div>
+		</section>
+	);
+}
+
+/** A padded part of a Channel's body, with an optional small heading (and a badge beside it). */
+export function Block( { title, badge, children } ) {
+	return (
+		<div className="stcp-channel__block">
+			{ title && (
+				<div className="stcp-channel__blocktitle">
+					{ title }
+					{ badge }
+				</div>
+			) }
+			{ children }
 		</div>
 	);
 }

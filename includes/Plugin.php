@@ -11,6 +11,7 @@ use StoreCockpit\Admin\Assets;
 use StoreCockpit\Admin\Menu;
 use StoreCockpit\Rest\MeController;
 use StoreCockpit\Rest\ModulesController;
+use StoreCockpit\Rest\WelcomeController;
 use StoreCockpit\Rest\SettingsController;
 
 defined( 'ABSPATH' ) || exit;
@@ -78,6 +79,8 @@ final class Plugin {
 		( new Pwa() )->hooks();
 		( new Privacy() )->hooks();
 		( new Preferences() )->hooks();
+		Support\Permissions::hooks();
+		Support\Cost::register();
 	}
 
 	public function boot(): void {
@@ -89,6 +92,7 @@ final class Plugin {
 		( new ModulesController( $this->modules ) )->register_routes();
 		( new SettingsController( $this->modules ) )->register_routes();
 		( new MeController() )->register_routes();
+		( new WelcomeController() )->register_routes();
 
 		/**
 		 * Lets add-ons (Pro) register extra routes.

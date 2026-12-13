@@ -3,13 +3,17 @@
 import { useState } from '@wordpress/element';
 import {
 	Badge,
+	Block,
+	Channel,
 	Chips,
 	ConfirmSheet,
-	EmptyState,
+	EmptyList,
 	ErrorState,
 	Icon,
 	LoadMore,
+	Panel,
 	SearchBar,
+	Select,
 	Skeleton,
 	TextField,
 	Toggle,
@@ -18,8 +22,8 @@ import {
 	toast,
 	usePagedList,
 	useSettings,
-	Select,
 } from '@storecockpit/app';
+import { LoadedCount } from '../../products/src/PageSize';
 
 const TYPES = [ 'phone', 'ip', 'email' ];
 const typeLabel = ( type ) =>
@@ -59,8 +63,7 @@ function AddForm( { onAdded } ) {
 	};
 
 	return (
-		<section className="stcp-card stcp-form">
-			<h2 className="stcp-row__title">{ t( 'blAddTitle' ) }</h2>
+		<Panel icon="plus" title={ t( 'blAddTitle' ) }>
 			<div className="stcp-blockform">
 				<div className="stcp-field">
 					<label className="stcp-label" htmlFor="stcp-bl-type">
@@ -128,7 +131,7 @@ function AddForm( { onAdded } ) {
 					{ t( 'blAdd' ) }
 				</button>
 			</div>
-		</section>
+		</Panel>
 	);
 }
 
@@ -179,6 +182,7 @@ function EntryRow( { entry, onRemoved } ) {
 	);
 }
 
+/** The order limit and the messages: three cards that share one copy of the settings. */
 function LimitSettings() {
 	const form = useSettings( 'fake-order' );
 
@@ -190,69 +194,144 @@ function LimitSettings() {
 	}
 
 	const { values, set } = form;
+	// A switch saves at once; the typed fields are saved with the Save button.
+	const flip = ( key ) => async ( next ) => {
+		set( key, next );
+		await form.save( { ...values, [ key ]: next } );
+	};
+	const save = () => form.save().catch( () => {} );
 
 	return (
-		<section className="stcp-card stcp-form">
-			<div className="stcp-between">
-				<span className="stcp-label">{ t( 'blLimitOn' ) }</span>
-				<Toggle
-					checked={ !! values.limit_enabled }
-					label={ t( 'blLimitOn' ) }
-					onToggle={ ( next ) => set( 'limit_enabled', next ) }
-				/>
-			</div>
-			<p className="stcp-help">{ t( 'blLimitHelp' ) }</p>
-			<div className="stcp-fieldgrid">
-				<TextField
-					id="stcp-bl-limit_max_orders"
-					label={ t( 'blLimitMax' ) }
-					inputMode="numeric"
-					value={ String( values.limit_max_orders ) }
-					onChange={ ( value ) => set( 'limit_max_orders', value ) }
-				/>
-				<TextField
-					id="stcp-bl-limit_window_hours"
-					label={ t( 'blLimitHours' ) }
-					inputMode="numeric"
-					value={ String( values.limit_window_hours ) }
-					onChange={ ( value ) => set( 'limit_window_hours', value ) }
-				/>
-			</div>
-			<div className="stcp-fieldgrid">
+		<>
+			<Channel
+				icon="gauge"
+				title={ t( 'blLimitTitle' ) }
+				help={ t( 'blLimitOn' ) }
+				enabled={ !! values.limit_enabled }
+				onToggle={ flip( 'limit_enabled' ) }
+			>
+				<Block>
+					<div className="stcp-fieldgrid">
+						<TextField
+							id="stcp-bl-limit_max_orders"
+							label={ t( 'blLimitMax' ) }
+							inputMode="numeric"
+							value={ String( values.limit_max_orders ) }
+							onChange={ ( value ) =>
+								set( 'limit_max_orders', value )
+							}
+						/>
+						<TextField
+							id="stcp-bl-limit_window_hours"
+							label={ t( 'blLimitHours' ) }
+							inputMode="numeric"
+							value={ String( values.limit_window_hours ) }
+							onChange={ ( value ) =>
+								set( 'limit_window_hours', value )
+							}
+						/>
+					</div>
+					<p className="stcp-channel__note">{ t( 'blLimitHelp' ) }</p>
+					<TextField
+						id="stcp-bl-limit_message"
+						label={ t( 'blMsgLimit' ) }
+						value={ values.limit_message }
+						onChange={ ( value ) => set( 'limit_message', value ) }
+					/>
+					<div className="stcp-actionrow stcp-actionrow--end">
+						<button
+							type="button"
+							className="stcp-btn stcp-btn--primary"
+							disabled={ form.saving }
+							onClick={ save }
+						>
+							{ t( 'blSaveSettings' ) }
+						</button>
+					</div>
+				</Block>
+			</Channel>
+
+			<Channel
+				icon="shield"
+				title={ t( 'blRepeatTitle' ) }
+				help={ t( 'blRepeatOn' ) }
+				enabled={ !! values.repeat_enabled }
+				onToggle={ flip( 'repeat_enabled' ) }
+			>
+				<Block>
+					<div className="stcp-fieldgrid">
+						<TextField
+							id="stcp-bl-repeat_max"
+							label={ t( 'blRepeatMax' ) }
+							inputMode="numeric"
+							value={ String( values.repeat_max ) }
+							onChange={ ( value ) => set( 'repeat_max', value ) }
+						/>
+						<TextField
+							id="stcp-bl-repeat_days"
+							label={ t( 'blRepeatDays' ) }
+							inputMode="numeric"
+							value={ String( values.repeat_days ) }
+							onChange={ ( value ) =>
+								set( 'repeat_days', value )
+							}
+						/>
+					</div>
+					<p className="stcp-channel__note">
+						{ t( 'blRepeatHelp' ) }
+					</p>
+					<TextField
+						id="stcp-bl-repeat_message"
+						label={ t( 'blMsgRepeat' ) }
+						value={ values.repeat_message }
+						onChange={ ( value ) => set( 'repeat_message', value ) }
+					/>
+					<div className="stcp-actionrow stcp-actionrow--end">
+						<button
+							type="button"
+							className="stcp-btn stcp-btn--primary"
+							disabled={ form.saving }
+							onClick={ save }
+						>
+							{ t( 'blSaveSettings' ) }
+						</button>
+					</div>
+				</Block>
+			</Channel>
+
+			<Panel icon="globe" title={ t( 'blMessagesTitle' ) }>
 				<TextField
 					id="stcp-bl-blocked_message"
 					label={ t( 'blMsgBlocked' ) }
 					value={ values.blocked_message }
 					onChange={ ( value ) => set( 'blocked_message', value ) }
 				/>
-				<TextField
-					id="stcp-bl-limit_message"
-					label={ t( 'blMsgLimit' ) }
-					value={ values.limit_message }
-					onChange={ ( value ) => set( 'limit_message', value ) }
-				/>
-			</div>
-			<p className="stcp-help">{ t( 'blCustomerSees' ) }</p>
-			<div className="stcp-between">
-				<span className="stcp-label">{ t( 'blTrustProxy' ) }</span>
-				<Toggle
-					checked={ !! values.trust_proxy_headers }
-					label={ t( 'blTrustProxy' ) }
-					onToggle={ ( next ) => set( 'trust_proxy_headers', next ) }
-				/>
-			</div>
-			<p className="stcp-help">{ t( 'blTrustProxyHelp' ) }</p>
-			<div className="stcp-actionrow stcp-actionrow--end">
-				<button
-					type="button"
-					className="stcp-btn stcp-btn--primary"
-					disabled={ form.saving }
-					onClick={ () => form.save().catch( () => {} ) }
-				>
-					{ t( 'blSaveSettings' ) }
-				</button>
-			</div>
-		</section>
+				<p className="stcp-box__note">{ t( 'blCustomerSees' ) }</p>
+				<div className="stcp-box__sub">
+					<div className="stcp-between">
+						<span className="stcp-label">
+							{ t( 'blTrustProxy' ) }
+						</span>
+						<Toggle
+							checked={ !! values.trust_proxy_headers }
+							label={ t( 'blTrustProxy' ) }
+							onToggle={ flip( 'trust_proxy_headers' ) }
+						/>
+					</div>
+				</div>
+				<p className="stcp-box__note">{ t( 'blTrustProxyHelp' ) }</p>
+				<div className="stcp-actionrow stcp-actionrow--end">
+					<button
+						type="button"
+						className="stcp-btn stcp-btn--primary"
+						disabled={ form.saving }
+						onClick={ save }
+					>
+						{ t( 'blSaveSettings' ) }
+					</button>
+				</div>
+			</Panel>
+		</>
 	);
 }
 
@@ -275,7 +354,7 @@ export function Blocklist() {
 	} else if ( list.loading && list.page === 1 ) {
 		body = <Skeleton rows={ 2 } />;
 	} else if ( ! items.length ) {
-		body = <EmptyState icon="shield" text={ t( 'blEmpty' ) } />;
+		body = <EmptyList icon="shield" title={ t( 'blEmpty' ) } />;
 	} else {
 		body = (
 			<div className="stcp-card stcp-list">
@@ -293,29 +372,48 @@ export function Blocklist() {
 	}
 
 	return (
-		<>
-			<AddForm onAdded={ list.reload } />
-			<div className="stcp-gap" />
-			<SearchBar placeholder={ t( 'blSearch' ) } onSearch={ setSearch } />
-			<Chips
-				items={ [
-					{ value: 'all', label: t( 'blTypeAll' ) },
-					...TYPES.map( ( item ) => ( {
-						value: item,
-						label: typeLabel( item ),
-					} ) ),
-				] }
-				active={ type }
-				onSelect={ setType }
-			/>
-			{ body }
-			<div className="stcp-more">
-				{ ! list.error && list.pages > list.page && (
-					<LoadMore busy={ list.loading } onClick={ list.loadMore } />
-				) }
+		<div className="stcp-channels">
+			<div className="stcp-channels__stack">
+				<AddForm onAdded={ list.reload } />
+				<Panel icon="shield" title={ t( 'blListTitle' ) }>
+					<SearchBar
+						placeholder={ t( 'blSearch' ) }
+						onSearch={ setSearch }
+					/>
+					<Chips
+						items={ [
+							{ value: 'all', label: t( 'blTypeAll' ) },
+							...TYPES.map( ( item ) => ( {
+								value: item,
+								label: typeLabel( item ),
+							} ) ),
+						] }
+						active={ type }
+						onSelect={ setType }
+					/>
+					{ ! list.error && list.data && (
+						<LoadedCount
+							shown={ items.length }
+							total={ Math.max(
+								0,
+								list.data.total - removed.length
+							) }
+						/>
+					) }
+					{ body }
+					<div className="stcp-more">
+						{ ! list.error && list.pages > list.page && (
+							<LoadMore
+								busy={ list.loading }
+								onClick={ list.loadMore }
+							/>
+						) }
+					</div>
+				</Panel>
 			</div>
-			<h2 className="stcp-section-title">{ t( 'blLimitTitle' ) }</h2>
-			<LimitSettings />
-		</>
+			<div className="stcp-channels__stack">
+				<LimitSettings />
+			</div>
+		</div>
 	);
 }

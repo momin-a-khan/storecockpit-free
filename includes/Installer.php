@@ -39,14 +39,25 @@ final class Installer {
 	 * Run migrations when the installed version is older than the code.
 	 */
 	public static function maybe_upgrade(): void {
-		if ( (int) get_option( self::DB_VERSION_OPTION, 0 ) < self::DB_VERSION && ! get_transient( 'stcp_db_retry' ) ) {
+		if ( (int) get_option( self::DB_VERSION_OPTION, 0 ) < self::DB_VERSION ) {
 			self::create_tables();
+		}
+
+		// Courier keys saved by an older version as plain text are encrypted once.
+		if ( ! get_option( 'stcp_secrets_encrypted' ) ) {
+			Settings::encrypt_saved();
+			update_option( 'stcp_secrets_encrypted', 1, false );
 		}
 
 		$installed = get_option( self::VERSION_OPTION, '0' );
 
 		if ( version_compare( (string) $installed, STCP_VERSION, '>=' ) ) {
 			return;
+		}
+
+		// A store that already used the plugin does not need the first-run welcome.
+		if ( '0' !== (string) $installed && false === get_option( 'stcp_welcome_done' ) ) {
+			add_option( 'stcp_welcome_done', 1, '', false );
 		}
 
 		// Version-specific migrations go here, e.g. creating tables.
@@ -94,25 +105,6 @@ final class Installer {
 			) $charset;"
 		);
 
-		// Only say "done" when the tables are really there; otherwise try again in an hour.
-		if ( self::tables_exist() ) {
-			update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
-			delete_transient( 'stcp_db_retry' );
-		} else {
-			set_transient( 'stcp_db_retry', 1, HOUR_IN_SECONDS );
-		}
-	}
-
-	private static function tables_exist(): bool {
-		global $wpdb;
-
-		foreach ( array( 'stcp_blocklist', 'stcp_stock_log' ) as $name ) {
-			$table = $wpdb->prefix . $name;
-			if ( $table !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Asking whether our own table exists.
-				return false;
-			}
-		}
-
-		return true;
+		update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
 	}
 }

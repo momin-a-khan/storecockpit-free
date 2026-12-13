@@ -2,6 +2,8 @@
 
 import {
 	ErrorState,
+	Extension,
+	Icon,
 	Skeleton,
 	TextField,
 	t,
@@ -33,26 +35,34 @@ function LogoField( { url, onPick, onRemove } ) {
 	};
 
 	return (
-		<div className="stcp-field">
-			<div className="stcp-label">{ t( 'rcpLogo' ) }</div>
-			{ url && <img className="stcp-logo" src={ url } alt="" /> }
-			<div className="stcp-inline-form">
-				<button
-					type="button"
-					className="stcp-btn stcp-btn--secondary"
-					onClick={ pick }
-				>
-					{ url ? t( 'rcpChangeLogo' ) : t( 'rcpChooseLogo' ) }
-				</button>
-				{ url && (
+		<div className="stcp-rcp__brand">
+			<div className="stcp-rcp__logo">
+				{ url ? (
+					<img src={ url } alt="" />
+				) : (
+					<Icon name="upload" size={ 28 } />
+				) }
+			</div>
+			<div className="stcp-rcp__brandside">
+				<div className="stcp-label">{ t( 'rcpLogo' ) }</div>
+				<div className="stcp-inline-form">
 					<button
 						type="button"
 						className="stcp-btn stcp-btn--secondary"
-						onClick={ onRemove }
+						onClick={ pick }
 					>
-						{ t( 'rcpRemoveLogo' ) }
+						{ url ? t( 'rcpChangeLogo' ) : t( 'rcpChooseLogo' ) }
 					</button>
-				) }
+					{ url && (
+						<button
+							type="button"
+							className="stcp-btn stcp-btn--secondary"
+							onClick={ onRemove }
+						>
+							{ t( 'rcpRemoveLogo' ) }
+						</button>
+					) }
+				</div>
 			</div>
 		</div>
 	);
@@ -81,8 +91,12 @@ export function Receipts() {
 
 	return (
 		<>
+			<Extension name="receipts-pro/design" />
 			<p className="stcp-muted">{ t( 'rcpIntro' ) }</p>
-			<section className="stcp-card stcp-form">
+			<section className="stcp-card stcp-form stcp-rcp">
+				<div className="stcp-row__title">
+					{ t( 'rcpStoreDetails' ) }
+				</div>
 				<LogoField
 					url={ values.logo_url }
 					onPick={ ( id, url ) =>
@@ -100,25 +114,38 @@ export function Receipts() {
 						} )
 					}
 				/>
-				{ field( 'store_name', t( 'rcpName' ) ) }
-				{ field( 'store_address_multiline', t( 'rcpAddress' ), {
-					multiline: true,
-				} ) }
-				{ field( 'phone', t( 'rcpPhone' ), { inputMode: 'tel' } ) }
-				{ field( 'email', t( 'rcpEmail' ), { inputMode: 'email' } ) }
-				{ field( 'footer_note_multiline', t( 'rcpFooter' ), {
-					multiline: true,
-					help: t( 'rcpFooterHelp' ),
-				} ) }
+				<div className="stcp-fieldgrid stcp-fieldgrid--stack">
+					<div className="stcp-rcp__full">
+						{ field( 'store_name', t( 'rcpName' ) ) }
+					</div>
+					{ field( 'phone', t( 'rcpPhone' ), { inputMode: 'tel' } ) }
+					{ field( 'email', t( 'rcpEmail' ), {
+						inputMode: 'email',
+					} ) }
+					<div className="stcp-rcp__full">
+						{ field( 'store_address_multiline', t( 'rcpAddress' ), {
+							multiline: true,
+						} ) }
+					</div>
+					<div className="stcp-rcp__full">
+						{ field( 'footer_note_multiline', t( 'rcpFooter' ), {
+							multiline: true,
+							help: t( 'rcpFooterHelp' ),
+						} ) }
+					</div>
+				</div>
+				<div className="stcp-actionrow stcp-actionrow--end">
+					<button
+						type="button"
+						className="stcp-btn stcp-btn--primary"
+						disabled={ form.saving }
+						onClick={ () => form.save().catch( () => {} ) }
+					>
+						{ t( 'rcpSave' ) }
+					</button>
+				</div>
 			</section>
-			<button
-				type="button"
-				className="stcp-btn stcp-btn--primary stcp-btn--block"
-				disabled={ form.saving }
-				onClick={ () => form.save().catch( () => {} ) }
-			>
-				{ t( 'rcpSave' ) }
-			</button>
+			<Extension name="receipts-pro/options" />
 		</>
 	);
 }

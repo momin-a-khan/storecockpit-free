@@ -141,6 +141,7 @@ export function SalesChart( { week, currency } ) {
 								key={ day.date }
 								className={ classes }
 								tabIndex={ 0 }
+								role="img"
 								aria-label={
 									day.date +
 									': ' +

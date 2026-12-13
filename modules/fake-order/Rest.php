@@ -8,6 +8,7 @@
 namespace StoreCockpit\Modules\FakeOrder;
 
 use StoreCockpit\Rest\Controller;
+use StoreCockpit\Support\Permissions;
 use StoreCockpit\Support\Presenter;
 
 defined( 'ABSPATH' ) || exit;
@@ -88,7 +89,7 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'block_from_order' ),
-				'permission_callback' => array( $this, 'check_view_order' ),
+				'permission_callback' => array( $this, 'check_block_from_order' ),
 				'args'                => array(
 					'type'    => array(
 						'type'     => 'string',
@@ -103,6 +104,24 @@ final class Rest extends Controller {
 				),
 			)
 		);
+	}
+
+	/**
+	 * Blocking changes the store-wide blocklist, so seeing the order is not enough: the person must be allowed to edit
+	 * the order and to add to (or remove from) the blocklist.
+	 *
+	 * @return true|\WP_Error
+	 */
+	public function check_block_from_order( \WP_REST_Request $request ) {
+		$allowed = $this->check_edit_order( $request );
+
+		if ( true !== $allowed ) {
+			return $allowed;
+		}
+
+		return Permissions::allows( $request['blocked'] ? 'blocklist_add' : 'blocklist_delete' )
+			? true
+			: $this->error( 'stcp_forbidden', __( 'You are not allowed to do this.', 'storecockpit' ), rest_authorization_required_code() );
 	}
 
 	public function list_entries( \WP_REST_Request $request ): \WP_REST_Response {

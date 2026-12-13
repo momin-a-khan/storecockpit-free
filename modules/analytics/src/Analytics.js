@@ -7,15 +7,15 @@ import {
 	Chips,
 	EmptyState,
 	ErrorState,
+	Extension,
 	Icon,
+	ProOnly,
 	Select,
 	Skeleton,
 	format,
-	navigate,
 	t,
 	toast,
 	useApi,
-	useApp,
 } from '@storecockpit/app';
 
 const pad = ( n ) => String( n ).padStart( 2, '0' );
@@ -104,6 +104,7 @@ const REPORTS = [
 	[ 'coupons', 'anCoupons' ],
 	[ 'taxes', 'anTaxes' ],
 	[ 'customers', 'anCustomers' ],
+	[ 'insights', 'anInsights' ],
 ];
 
 function Change( { change, year } ) {
@@ -1025,12 +1026,39 @@ function Report( { report, range, interval, onInterval, compare } ) {
 	}
 	if ( ! data.available || ! data.ready ) {
 		return (
-			<div className="stcp-notice stcp-notice--danger" role="status">
-				{ data.available ? t( 'anNotReady' ) : t( 'anUnavailable' ) }{ ' ' }
-				<a className="stcp-link" href={ data.wc_url }>
-					{ t( 'anOpenWc' ) }
-				</a>
-			</div>
+			<>
+				<div className="stcp-notice stcp-notice--danger" role="status">
+					{ data.available
+						? t( 'anNotReady' )
+						: t( 'anUnavailable' ) }{ ' ' }
+					<a className="stcp-link" href={ data.wc_url }>
+						{ t( 'anOpenWc' ) }
+					</a>
+				</div>
+				{ data.fallback && (
+					<>
+						<div className="stcp-stats stcp-stats--five">
+							{ data.fallback.cards.map( ( card ) => (
+								<div
+									key={ card.id }
+									className="stcp-card stcp-stat"
+								>
+									<div className="stcp-stat__label">
+										{ t( CARD_LABELS[ card.id ] ) }
+									</div>
+									<div className="stcp-stat__value">
+										{ card.value }
+									</div>
+								</div>
+							) ) }
+						</div>
+						<p className="stcp-help">
+							{ t( 'anFallbackNote' ) }{ ' ' }
+							{ data.fallback.partial && t( 'anFallbackPart' ) }
+						</p>
+					</>
+				) }
+			</>
 		);
 	}
 
@@ -1071,31 +1099,7 @@ const kept = {
 	compare: 'period',
 };
 
-/** The reports as a row of tabs on phones, where the sidebar (which shows them on bigger screens) is not there. */
-function SubNav( { path } ) {
-	const { navItems } = useApp();
-	const section = navItems.find( ( item ) => item.route === '/analytics' );
-	const pathname = path.split( '?' )[ 0 ];
-
-	if ( ! section || ! section.children ) {
-		return null;
-	}
-
-	return (
-		<div className="stcp-subnav">
-			<Chips
-				items={ section.children.map( ( child ) => ( {
-					value: child.route,
-					label: child.label,
-				} ) ) }
-				active={ pathname }
-				onSelect={ navigate }
-			/>
-		</div>
-	);
-}
-
-export function Analytics( { params, path } ) {
+export function Analytics( { params } ) {
 	const requested = params && params[ 0 ];
 	const report = REPORTS.some( ( [ value ] ) => value === requested )
 		? requested
@@ -1108,7 +1112,6 @@ export function Analytics( { params, path } ) {
 
 	return (
 		<>
-			<SubNav path={ path || '/analytics' } />
 			<Chips
 				items={ [
 					{ value: 'today', label: t( 'anToday' ) },
@@ -1199,14 +1202,23 @@ export function Analytics( { params, path } ) {
 				</div>
 			) }
 			{ /* A new key per report and period: the figures load fresh. */ }
-			<Report
-				key={ report + range.from + range.to + interval + compare }
-				report={ report }
-				range={ range }
-				interval={ interval }
-				onInterval={ setStep }
-				compare={ compare }
-			/>
+			{ report === 'insights' ? (
+				<Extension
+					key={ range.from + range.to }
+					name="analytics-pro/insights"
+					range={ range }
+					fallback={ <ProOnly /> }
+				/>
+			) : (
+				<Report
+					key={ report + range.from + range.to + interval + compare }
+					report={ report }
+					range={ range }
+					interval={ interval }
+					onInterval={ setStep }
+					compare={ compare }
+				/>
+			) }
 		</>
 	);
 }

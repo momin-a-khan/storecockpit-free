@@ -49,6 +49,10 @@ final class Module extends BaseModule {
 			'trust_proxy_headers' => false,
 			'blocked_message'     => '',
 			'limit_message'       => '',
+			'repeat_enabled'      => false,
+			'repeat_max'          => 2,
+			'repeat_days'         => 90,
+			'repeat_message'      => '',
 		);
 	}
 
@@ -71,6 +75,8 @@ final class Module extends BaseModule {
 			'blRemoveText'     => __( 'This customer will be able to order again.', 'storecockpit' ),
 			'blRemoved'        => __( 'Removed', 'storecockpit' ),
 			'blCancel'         => __( 'Cancel', 'storecockpit' ),
+			'blListTitle'      => __( 'Blocked now', 'storecockpit' ),
+			'blMessagesTitle'  => __( 'Messages and network', 'storecockpit' ),
 			'blLimitTitle'     => __( 'Order limit', 'storecockpit' ),
 			'blLimitOn'        => __( 'Limit orders per phone number and IP address', 'storecockpit' ),
 			'blLimitMax'       => __( 'Most orders allowed', 'storecockpit' ),
@@ -81,6 +87,12 @@ final class Module extends BaseModule {
 			'blTrustProxy'     => __( 'My site is behind a proxy or CDN (such as Cloudflare)', 'storecockpit' ),
 			'blTrustProxyHelp' => __( 'Only switch this on if you are sure. Then the visitor address is read from the proxy headers, which anyone can fake if your site is not really behind a proxy.', 'storecockpit' ),
 			'blLimitHelp'      => __( 'Cancelled, failed and refunded orders do not count.', 'storecockpit' ),
+			'blRepeatTitle'    => __( 'Repeat bad orders', 'storecockpit' ),
+			'blRepeatOn'       => __( 'Stop a customer who keeps placing bad orders', 'storecockpit' ),
+			'blRepeatMax'      => __( 'Bad orders before the next one is stopped', 'storecockpit' ),
+			'blRepeatDays'     => __( 'counted over this many days', 'storecockpit' ),
+			'blRepeatHelp'     => __( 'Cancelled, failed and fully refunded orders count. They are counted by phone number, IP address and device, so changing only one of them does not get past. The customer is let in again by itself when those orders are older than the days above. A cookie with a random code is saved in the customer\'s browser to know the device.', 'storecockpit' ),
+			'blMsgRepeat'      => __( 'Message when stopped for repeat bad orders (optional)', 'storecockpit' ),
 			'blCustomerSees'   => __( 'Leave empty to use a polite default message.', 'storecockpit' ),
 		);
 	}
@@ -88,6 +100,7 @@ final class Module extends BaseModule {
 	public function boot(): void {
 		( new CheckoutGuard() )->hooks();
 
+		add_action( 'admin_init', array( $this, 'privacy_text' ) );
 		add_filter( 'stcp_order_detail', array( $this, 'add_order_actions' ), 10, 2 );
 
 		add_action(
@@ -99,11 +112,23 @@ final class Module extends BaseModule {
 	}
 
 	/**
+	 * Adds the device cookie to the suggested privacy policy text (WordPress, Settings, Privacy).
+	 */
+	public function privacy_text(): void {
+		if ( function_exists( 'wp_add_privacy_policy_content' ) ) {
+			wp_add_privacy_policy_content(
+				'StoreCockpit',
+				wp_kses_post( '<p>' . __( 'When the repeat bad order rule is on, the checkout saves a cookie named stcp_device with a random code for one year. It is used only to recognise the same browser if it places cancelled, failed or refunded orders again. The code is kept with the order.', 'storecockpit' ) . '</p>' )
+			);
+		}
+	}
+
+	/**
 	 * The value of an order that can be blocked: normalised phone, or the customer's IP.
 	 */
 	public static function order_value( \WC_Order $order, string $type ): string {
 		if ( 'phone' === $type ) {
-			return Phone::normalize( (string) $order->get_billing_phone() );
+			return Phone::normalize( (string) $order->get_billing_phone(), (string) $order->get_billing_country() );
 		}
 		if ( 'ip' === $type ) {
 			// The address we recorded from the connection at checkout, not WooCommerce's own copy (which can come from a forged header).
@@ -146,6 +171,14 @@ final class Module extends BaseModule {
 					'blocked' => ! $blocked,
 				),
 			);
+
+			if ( ! $blocked ) {
+				$actions[ count( $actions ) - 1 ]['confirm'] = array(
+					'title' => $text[0] . '?',
+					'text'  => __( 'New orders from this are refused. You can unblock it later under Blocklist.', 'storecockpit' ),
+					'label' => __( 'Block', 'storecockpit' ),
+				);
+			}
 
 			if ( $blocked ) {
 				$notices[] = array(

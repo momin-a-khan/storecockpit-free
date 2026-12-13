@@ -15,6 +15,11 @@ defined( 'ABSPATH' ) || exit;
 
 final class Rest extends Controller {
 
+	/**
+	 * Most orders the plain Overview figures (no WooCommerce Analytics) will add up.
+	 */
+	const FALLBACK_LIMIT = 2000;
+
 	public function register_routes(): void {
 		register_rest_route(
 			self::NAMESPACE,
@@ -22,7 +27,7 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'payments' ),
-				'permission_callback' => array( $this, 'check_view_orders' ),
+				'permission_callback' => array( $this, 'check_permission' ),
 				'args'                => array(
 					'from' => array(
 						'type'              => 'string',
@@ -44,7 +49,7 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'report' ),
-				'permission_callback' => array( $this, 'check_view_orders' ),
+				'permission_callback' => array( $this, 'check_permission' ),
 				'args'                => array(
 					'from'     => array(
 						'type'              => 'string',
@@ -117,9 +122,9 @@ final class Rest extends Controller {
 
 		if ( $available ) {
 			$table = $wpdb->prefix . 'wc_order_stats';
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Only asking whether WooCommerce's own table has a row.
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Only asking whether WooCommerce's own table has rows.
 			$has_table = $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-			$has_rows  = $has_table ? (int) $wpdb->get_var( "SELECT 1 FROM {$wpdb->prefix}wc_order_stats LIMIT 1" ) : 0; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from $wpdb->prefix.
+			$rows      = $has_table ? (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wc_order_stats" ) : 0; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from $wpdb->prefix.
 			// phpcs:enable
 			$orders = wc_get_orders(
 				array(
@@ -127,7 +132,7 @@ final class Rest extends Controller {
 					'return' => 'ids',
 				)
 			);
-			$ready  = $has_table && ( $has_rows > 0 || ! $orders );
+			$ready  = $has_table && ( $rows > 0 || ! $orders );
 		}
 
 		return array(
@@ -252,20 +257,77 @@ final class Rest extends Controller {
 	}
 
 	/**
+	 * Three plain figures for the Overview when WooCommerce Analytics cannot answer: orders, sales (order totals before
+	 * refunds) and the average order, for paid or being-processed orders in the range. At most FALLBACK_LIMIT orders are
+	 * added up; with more, the figures are marked as partial.
+	 *
+	 * @return array{cards: array<int, array{id: string, value: string}>, partial: bool}
+	 */
+	private function fallback( string $from, string $to ): array {
+		$zone  = wp_timezone();
+		$start = ( new \DateTimeImmutable( $from . ' 00:00:00', $zone ) )->getTimestamp();
+		$end   = ( new \DateTimeImmutable( $to . ' 23:59:59', $zone ) )->getTimestamp();
+		$found = wc_get_orders(
+			array(
+				'type'         => 'shop_order',
+				'status'       => array( 'wc-completed', 'wc-processing', 'wc-on-hold' ),
+				'date_created' => $start . '...' . $end,
+				'limit'        => self::FALLBACK_LIMIT + 1,
+				'orderby'      => 'date',
+				'order'        => 'DESC',
+				'return'       => 'objects',
+			)
+		);
+		$found = is_array( $found ) ? $found : array();
+
+		$partial = count( $found ) > self::FALLBACK_LIMIT;
+		$found   = array_slice( $found, 0, self::FALLBACK_LIMIT );
+		$count   = count( $found );
+		$sales   = 0.0;
+
+		foreach ( $found as $order ) {
+			$sales += (float) $order->get_total();
+		}
+
+		return array(
+			'cards'   => array(
+				array(
+					'id'    => 'gross',
+					'value' => Format::money( $sales ),
+				),
+				array(
+					'id'    => 'orders',
+					'value' => (string) $count,
+				),
+				array(
+					'id'    => 'average',
+					'value' => Format::money( $count ? $sales / $count : 0.0 ),
+				),
+			),
+			'partial' => $partial,
+		);
+	}
+
+	/**
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function report( \WP_REST_Request $request ) {
 		$status = $this->status();
 		$base   = array_merge( $status, array( 'report' => (string) $request['report'] ) );
 
-		if ( ! $status['available'] || ! $status['ready'] ) {
-			return rest_ensure_response( $base );
-		}
-
 		$name  = (string) $request['report'];
 		$from  = (string) $request['from'];
 		$to    = (string) $request['to'];
 		$check = Report::range( $from, $to );
+
+		if ( ! $status['available'] || ! $status['ready'] ) {
+			// Only the Overview gets a few plain figures of its own; everything else waits for WooCommerce Analytics.
+			if ( 'overview' === $name && ! is_wp_error( $check ) ) {
+				$base['fallback'] = $this->fallback( $from, $to );
+			}
+
+			return rest_ensure_response( $base );
+		}
 
 		if ( is_wp_error( $check ) ) {
 			return $check;

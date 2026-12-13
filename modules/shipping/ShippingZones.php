@@ -173,10 +173,10 @@ final class ShippingZones {
 	 * @return array<int, array{value: string, label: string, kind: string}>
 	 */
 	public static function places( string $text ): array {
-		$needle = self::lower( trim( $text ) );
+		$needle = mb_strtolower( trim( $text ) );
 		$found  = array();
 		$match  = static function ( string $label ) use ( $needle ): bool {
-			return '' === $needle || false !== self::position( self::lower( $label ), $needle );
+			return '' === $needle || false !== mb_strpos( mb_strtolower( $label ), $needle );
 		};
 
 		$everywhere = __( 'Everywhere', 'storecockpit' );
@@ -221,7 +221,7 @@ final class ShippingZones {
 					$label = $country . ' — ' . $plain;
 					// By the region's own name; with a space typed ("germany ber") by the full label too, so a
 					// country's name does not drag in all of its regions.
-					if ( $match( $plain ) || ( false !== self::position( $needle, ' ' ) && $match( $country . ' ' . $plain ) ) ) {
+					if ( $match( $plain ) || ( false !== mb_strpos( $needle, ' ' ) && $match( $country . ' ' . $plain ) ) ) {
 						$found[] = array(
 							'value' => 'state:' . $code . ':' . $state,
 							'label' => $label,
@@ -296,6 +296,19 @@ final class ShippingZones {
 			'locations'  => $locations,
 			'covers_own' => $covers_own,
 		);
+	}
+
+	/**
+	 * Whether these places and postcodes could make a zone.
+	 *
+	 * @param string[] $places    Places, as for {@see self::create()}.
+	 * @param string[] $postcodes Postcodes.
+	 * @return true|\WP_Error
+	 */
+	public static function check( array $places, array $postcodes ) {
+		$parsed = self::locations( $places, $postcodes );
+
+		return is_wp_error( $parsed ) ? $parsed : true;
 	}
 
 	/**
@@ -547,21 +560,5 @@ final class ShippingZones {
 			'already'       => $already,
 			'other_methods' => $others,
 		);
-	}
-
-	/**
-	 * Lower case that also works on a host without the mbstring extension.
-	 */
-	private static function lower( string $text ): string {
-		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text ) : strtolower( $text );
-	}
-
-	/**
-	 * Position of a text inside another (false when it is not there); works without the mbstring extension.
-	 *
-	 * @return int|false
-	 */
-	private static function position( string $haystack, string $needle ) {
-		return function_exists( 'mb_strpos' ) ? mb_strpos( $haystack, $needle ) : strpos( $haystack, $needle );
 	}
 }

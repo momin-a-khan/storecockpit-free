@@ -4,7 +4,7 @@ import { useEffect, useState } from '@wordpress/element';
 import {
 	Badge,
 	ConfirmSheet,
-	EmptyState,
+	EmptyList,
 	ErrorState,
 	FormSheet,
 	Icon,
@@ -112,14 +112,7 @@ export function Terms( { kind } ) {
 
 	return (
 		<>
-			<div className="stcp-toolbar stcp-toolbar--split">
-				<PageSizeField
-					id="stcp-terms-per-page"
-					label={
-						brands ? t( 'tmPerPageBrand' ) : t( 'tmPerPageCat' )
-					}
-					state={ pageSize }
-				/>
+			<div className="stcp-toolbar">
 				<button
 					type="button"
 					className="stcp-btn stcp-btn--primary"
@@ -188,9 +181,9 @@ export function Terms( { kind } ) {
 					) ) }
 				</div>
 			) : (
-				<EmptyState
+				<EmptyList
 					icon={ brands ? 'award' : 'folder' }
-					text={
+					title={
 						brands ? t( 'tmEmptyBrand' ) : t( 'tmEmptyCategory' )
 					}
 				/>
@@ -201,6 +194,16 @@ export function Terms( { kind } ) {
 				size={ pageSize.size }
 				total={ terms.length }
 				onPage={ setPage }
+				always
+				extra={
+					<PageSizeField
+						id="stcp-terms-per-page"
+						label={
+							brands ? t( 'tmPerPageBrand' ) : t( 'tmPerPageCat' )
+						}
+						state={ pageSize }
+					/>
+				}
 			/>
 			{ editing && (
 				<FormSheet

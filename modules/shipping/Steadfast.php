@@ -11,7 +11,9 @@
 
 namespace StoreCockpit\Modules\Shipping;
 
+use StoreCockpit\Couriers\Region;
 use StoreCockpit\Settings;
+use StoreCockpit\Support\Format;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +32,15 @@ final class Steadfast {
 			'api_key'       => '',
 			'secret_key'    => '',
 			'webhook_token' => '',
+			'enabled'       => '',
 		);
+	}
+
+	/**
+	 * Is Steadfast switched on (see CourierSwitch)?
+	 */
+	public static function enabled(): bool {
+		return CourierSwitch::enabled( self::SCOPE, self::has_keys() );
 	}
 
 	/**
@@ -49,6 +59,14 @@ final class Steadfast {
 		$keys = self::keys();
 
 		return '' !== $keys['api_key'] && '' !== $keys['secret_key'];
+	}
+
+	/**
+	 * Is Steadfast offered on this site? It works in Bangladesh only, so: for a store based there (or when the owner
+	 * chose to show it), and always when keys are already saved, so nobody who set it up loses it.
+	 */
+	public static function available(): bool {
+		return self::has_keys() || Region::bangladesh();
 	}
 
 	/**
@@ -85,7 +103,7 @@ final class Steadfast {
 	}
 
 	public static function disconnect(): void {
-		Settings::update( self::SCOPE, self::defaults() );
+		Settings::update( self::SCOPE, array_merge( self::defaults(), CourierSwitch::keep( self::SCOPE ) ) );
 	}
 
 	/**
@@ -97,6 +115,9 @@ final class Steadfast {
 		$keys = self::keys();
 
 		return array(
+			'available'     => self::available(),
+			'enabled'       => self::enabled(),
+			'country'       => Region::store_country_name(),
 			'connected'     => self::has_keys(),
 			'key_hint'      => self::has_keys() ? substr( $keys['api_key'], -4 ) : '',
 			'webhook_url'   => esc_url_raw( rest_url( 'storecockpit/v1/webhooks/steadfast' ) ),
@@ -122,6 +143,134 @@ final class Steadfast {
 	}
 
 	/**
+	 * The figures of Steadfast's Stats page for the parcels booked between two days (`GET /stats`): how many ended up
+	 * delivered, with the rider, or cancelled, and the cash on delivery in each. Parcels still in review or on hold are
+	 * not in Steadfast's total.
+	 *
+	 * @param string $from First day, Y-m-d ('' for Steadfast's default of 30 days ago).
+	 * @param string $to   Last day, Y-m-d ('' for today).
+	 * @return array<string, mixed>|\WP_Error See read_stats().
+	 */
+	public static function stats( string $from = '', string $to = '' ) {
+		$query = array_filter(
+			array(
+				'from' => $from,
+				'to'   => $to,
+			)
+		);
+		$reply = self::request( 'GET', 'stats' . ( $query ? '?' . http_build_query( $query ) : '' ) );
+
+		return is_wp_error( $reply ) ? $reply : self::read_stats( $reply );
+	}
+
+	/**
+	 * Steadfast's five outcomes folded into the three of its dashboard card: Delivered (delivered and partly delivered,
+	 * which is also how Steadfast counts its own success rate), Pending / In Review (still with the rider, or delivered
+	 * and waiting for Steadfast's approval) and Cancelled.
+	 *
+	 * @param array<string, mixed> $reply Decoded `/stats` reply.
+	 * @return array<string, mixed>|\WP_Error total, from, to, success_rate, cancel_rate, groups (key => count, cod).
+	 */
+	public static function read_stats( array $reply ) {
+		if ( ! isset( $reply['total'] ) || ! is_array( $reply['total'] ) || ! isset( $reply['total']['count'] ) || ! is_numeric( $reply['total']['count'] ) ) {
+			return self::reply_error();
+		}
+
+		$part  = static function ( string ...$names ) use ( $reply ): array {
+			$count = 0;
+			$cod   = 0.0;
+			foreach ( $names as $name ) {
+				if ( isset( $reply[ $name ] ) && is_array( $reply[ $name ] ) ) {
+					$count += isset( $reply[ $name ]['count'] ) && is_numeric( $reply[ $name ]['count'] ) ? max( 0, (int) $reply[ $name ]['count'] ) : 0;
+					$cod   += isset( $reply[ $name ]['cod_amount'] ) && is_numeric( $reply[ $name ]['cod_amount'] ) ? (float) $reply[ $name ]['cod_amount'] : 0.0;
+				}
+			}
+
+			return array(
+				'count' => $count,
+				'cod'   => $cod,
+			);
+		};
+		$rate  = static fn( string $name ): ?int => isset( $reply[ $name ] ) && is_numeric( $reply[ $name ] ) ? max( 0, min( 100, (int) round( (float) $reply[ $name ] ) ) ) : null;
+		$total = max( 0, (int) $reply['total']['count'] );
+
+		return array(
+			'total'        => $total,
+			'cod_total'    => isset( $reply['total']['cod_amount'] ) && is_numeric( $reply['total']['cod_amount'] ) ? (float) $reply['total']['cod_amount'] : 0.0,
+			'from'         => isset( $reply['from'] ) && is_scalar( $reply['from'] ) ? sanitize_text_field( (string) $reply['from'] ) : '',
+			'to'           => isset( $reply['to'] ) && is_scalar( $reply['to'] ) ? sanitize_text_field( (string) $reply['to'] ) : '',
+			'success_rate' => $rate( 'success_rate' ),
+			'cancel_rate'  => $rate( 'cancel_rate' ),
+			'delivered'    => $part( 'delivered', 'partial' ),
+			'pending'      => $part( 'pending', 'approval' ),
+			'cancelled'    => $part( 'cancelled' ),
+		);
+	}
+
+	/**
+	 * What the panel draws for read_stats(): the card's total and bars (the three tones of the order screen's card) and
+	 * a few plain rows.
+	 *
+	 * @param array<string, mixed> $stats What read_stats() returned.
+	 * @return array<string, mixed>
+	 */
+	public static function card( array $stats ): array {
+		$total = (int) $stats['total'];
+		$share = static fn( int $n ): int => $total > 0 ? (int) round( 100 * $n / $total ) : 0;
+		$rows  = array();
+
+		if ( null !== $stats['success_rate'] ) {
+			$rows[] = array(
+				'label' => __( 'Success rate', 'storecockpit' ),
+				'value' => $stats['success_rate'] . '%',
+			);
+		}
+		if ( null !== $stats['cancel_rate'] ) {
+			$rows[] = array(
+				'label' => __( 'Cancel rate', 'storecockpit' ),
+				'value' => $stats['cancel_rate'] . '%',
+			);
+		}
+		$rows[] = array(
+			'label' => __( 'Cash on delivery: delivered', 'storecockpit' ),
+			'value' => Format::money( $stats['delivered']['cod'] ),
+		);
+		$rows[] = array(
+			'label' => __( 'Cash on delivery: cancelled', 'storecockpit' ),
+			'value' => Format::money( $stats['cancelled']['cod'] ),
+		);
+
+		return array(
+			'title'       => __( 'Steadfast Analytics', 'storecockpit' ),
+			'total'       => $total,
+			'total_label' => __( 'Total booked orders', 'storecockpit' ),
+			'from'        => $stats['from'],
+			'to'          => $stats['to'],
+			'items'       => array(
+				array(
+					'label'   => __( 'Delivered', 'storecockpit' ),
+					'count'   => $stats['delivered']['count'],
+					'percent' => $share( $stats['delivered']['count'] ),
+					'tone'    => 'success',
+				),
+				array(
+					'label'   => __( 'Pending / In Review', 'storecockpit' ),
+					'count'   => $stats['pending']['count'],
+					'percent' => $share( $stats['pending']['count'] ),
+					'tone'    => 'warning',
+				),
+				array(
+					'label'   => __( 'Cancelled', 'storecockpit' ),
+					'count'   => $stats['cancelled']['count'],
+					'percent' => $share( $stats['cancelled']['count'] ),
+					'tone'    => 'danger',
+				),
+			),
+			'rows'        => $rows,
+		);
+	}
+
+	/**
 	 * One request. Returns the decoded reply, or a WP_Error that already says what happened in plain words.
 	 *
 	 * @param string                                          $method GET or POST.
@@ -140,7 +289,7 @@ final class Steadfast {
 		$args = array(
 			'method'      => $method,
 			'timeout'     => 20,
-			'redirection' => 0, // Never follow a redirect: the keys are in the request headers.
+			'redirection' => 2,
 			'headers'     => array(
 				'Content-Type' => 'application/json',
 				'Accept'       => 'application/json',

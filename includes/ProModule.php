@@ -1,6 +1,6 @@
 <?php
 /**
- * Base for the modules that are paid features. They exist only in the Pro build; the free build does not contain these folders.
+ * Base for the modules that are paid features. Everything ships in this one plugin; there is no free edition.
  *
  * @package StoreCockpit
  */

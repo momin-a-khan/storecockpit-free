@@ -58,7 +58,7 @@ export function ThemeButton() {
 			<button
 				ref={ ref }
 				type="button"
-				className="stcp-iconbtn stcp-topbar__pref"
+				className="stcp-iconbtn"
 				aria-haspopup="dialog"
 				aria-expanded={ open }
 				aria-label={ label }
@@ -131,7 +131,7 @@ export function LanguageButton() {
 			<button
 				ref={ ref }
 				type="button"
-				className="stcp-prefbtn stcp-topbar__pref"
+				className="stcp-prefbtn"
 				aria-haspopup="dialog"
 				aria-expanded={ open }
 				aria-label={ t( 'langTitle' ) + ': ' + name }

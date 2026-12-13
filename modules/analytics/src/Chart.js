@@ -119,6 +119,8 @@ export function Chart( {
 		}
 	} );
 	const beforePath = runs.map( smoothPath ).join( ' ' );
+	// A lone day between gaps has no line to draw, so it gets a dot.
+	const beforeDots = runs.filter( ( run ) => run.length === 1 );
 	const peak = now.indexOf( Math.max( ...now ) );
 	const animKey = [
 		metric,
@@ -427,6 +429,16 @@ export function Chart( {
 										className="stcp-lchart__line stcp-lchart__line--before"
 									/>
 								) }
+								{ hasBefore &&
+									beforeDots.map( ( [ [ cx, cy ] ] ) => (
+										<circle
+											key={ cx }
+											cx={ cx }
+											cy={ cy }
+											r="3.5"
+											className="stcp-lchart__dot stcp-lchart__dot--before"
+										/>
+									) ) }
 								{ drawNow && (
 									<path
 										d={ linePath }

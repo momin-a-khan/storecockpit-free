@@ -2,6 +2,7 @@
 
 import {
 	useCallback,
+	useContext,
 	useEffect,
 	useMemo,
 	useRef,
@@ -16,16 +17,22 @@ import {
 	loadLanguage,
 	onSystemThemeChange,
 } from './context';
-import { ErrorState, Icon, Toasts, toast } from './components';
+import { Dropdown, ErrorState, Icon, Toasts, toast } from './components';
 import { Bell } from './shell/Notifications';
 import { LanguageButton, ThemeButton } from './shell/Preferences';
 import { Home } from './views/Home';
 import { Modules } from './views/Modules';
+import { Welcome } from './views/Welcome';
 import { More } from './views/More';
 import { ModuleView } from './views/ModuleView';
 
-const BOTTOM_NAV_MAX = 5;
-const CORE_VIEWS = { home: Home, modules: Modules, more: More };
+const PHONE = '(max-width: 1023px)';
+const CORE_VIEWS = {
+	home: Home,
+	modules: Modules,
+	more: More,
+	welcome: Welcome,
+};
 const DEFAULT_ME = {
 	locale: '',
 	active: '',
@@ -86,6 +93,107 @@ function wasCollapsed() {
 	}
 }
 
+/** True on a phone-width screen; follows the window as it is resized. */
+function usePhone() {
+	const [ phone, setPhone ] = useState(
+		() => window.matchMedia( PHONE ).matches
+	);
+	useEffect( () => {
+		const query = window.matchMedia( PHONE );
+		const change = () => setPhone( query.matches );
+		query.addEventListener( 'change', change );
+		return () => query.removeEventListener( 'change', change );
+	}, [] );
+	return phone;
+}
+
+/** The signed-in person at the foot of the menu; opens a list beside it: the way back to the admin, the profile, log out. */
+function UserCard( { folded } ) {
+	const { me } = useContext( AppContext );
+	const user = me.user || {};
+	const [ open, setOpen ] = useState( false );
+	const [ broken, setBroken ] = useState( false );
+	const button = useRef( null );
+	const close = useCallback( () => setOpen( false ), [] );
+
+	const name = user.name || '';
+	const avatar =
+		user.avatar && ! broken ? (
+			<img
+				className="stcp-usercard__avatar"
+				src={ user.avatar }
+				alt=""
+				width="36"
+				height="36"
+				onError={ () => setBroken( true ) }
+			/>
+		) : (
+			<span className="stcp-usercard__avatar" aria-hidden="true">
+				{ Array.from( name )[ 0 ] || '?' }
+			</span>
+		);
+
+	return (
+		<div className="stcp-usercard">
+			<button
+				type="button"
+				ref={ button }
+				className="stcp-usercard__btn"
+				aria-expanded={ open }
+				title={ folded ? name : undefined }
+				onClick={ () => setOpen( ! open ) }
+			>
+				{ avatar }
+				<span className="stcp-usercard__text">
+					<strong>{ name }</strong>
+					<small>{ user.email }</small>
+				</span>
+				<span className="stcp-usercard__chev" aria-hidden="true">
+					<Icon name="updown" size={ 16 } />
+				</span>
+			</button>
+			{ open && (
+				<Dropdown anchor={ button } side onClose={ close }>
+					<div className="stcp-usermenu">
+						<div className="stcp-usermenu__who">
+							{ avatar }
+							<span className="stcp-usercard__text">
+								<strong>{ name }</strong>
+								<small>{ user.email }</small>
+							</span>
+						</div>
+						<a
+							className="stcp-usermenu__item"
+							href={ window.STCP.adminUrl }
+						>
+							<Icon name="exit" size={ 20 } />
+							<span>{ t( 'backToAdmin' ) }</span>
+						</a>
+						{ user.profile && (
+							<a
+								className="stcp-usermenu__item"
+								href={ user.profile }
+							>
+								<Icon name="user" size={ 20 } />
+								<span>{ t( 'userEditProfile' ) }</span>
+							</a>
+						) }
+						{ user.logout && (
+							<a
+								className="stcp-usermenu__item stcp-usermenu__item--apart"
+								href={ user.logout }
+							>
+								<Icon name="logout" size={ 20 } />
+								<span>{ t( 'userLogOut' ) }</span>
+							</a>
+						) }
+					</div>
+				</Dropdown>
+			) }
+		</div>
+	);
+}
+
 function NavLink( { item, active, label } ) {
 	return (
 		<a
@@ -104,7 +212,7 @@ function NavLink( { item, active, label } ) {
  * A menu entry with a sub-menu (for example Products): the entry itself, a button to open or close its list, and the
  * list. It opens by itself while you are anywhere inside it. With the sidebar folded to icons, only the entry shows.
  */
-function NavGroup( { item, active, pathname, folded } ) {
+function NavGroup( { item, active, pathname, folded, phone } ) {
 	// Opens by clicking the item (or its arrow) and whenever you arrive inside it (a reload, a link, the phone tabs);
 	// closes by itself once another item is chosen. You can still fold it by hand while you stay in it.
 	const [ open, setOpen ] = useState( !! active );
@@ -128,7 +236,15 @@ function NavGroup( { item, active, pathname, folded } ) {
 					}
 					href={ '#' + item.route }
 					aria-current={ active && ! expanded ? 'page' : undefined }
-					onClick={ () => ! folded && setOpen( ! open ) }
+					onClick={ ( event ) => {
+						// In the phone drawer the entry only opens its list; the first sub-menu entry is its screen.
+						if ( phone ) {
+							event.preventDefault();
+						}
+						if ( ! folded ) {
+							setOpen( ! open );
+						}
+					} }
 				>
 					<Icon name={ item.icon } size={ 22 } />
 					<span>{ tabCase( item.label ) }</span>
@@ -180,10 +296,39 @@ export function App() {
 	const [ collapsed, setCollapsed ] = useState( wasCollapsed );
 	const path = useRoute();
 	const online = useOnline();
+	const phone = usePhone();
+	// Phones: the menu is a drawer from the left, opened with the burger button.
+	const [ drawer, setDrawer ] = useState( false );
 	const main = useRef( null );
+
+	useEffect( () => {
+		setDrawer( false );
+	}, [ path, phone ] );
+
+	useEffect( () => {
+		if ( ! drawer ) {
+			return undefined;
+		}
+		const onKey = ( event ) => event.key === 'Escape' && setDrawer( false );
+		document.addEventListener( 'keydown', onKey );
+		return () => document.removeEventListener( 'keydown', onKey );
+	}, [ drawer ] );
+
+	// The first time an administrator opens the panel, it starts with the welcome.
+	useEffect( () => {
+		if (
+			window.STCP.welcome &&
+			( ! path || path === '/' || path === '/home' )
+		) {
+			navigate( '/welcome' );
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- Only when the panel opens.
+	}, [] );
 
 	const { segments, query } = parsePath( path );
 	const first = segments[ 0 ] || 'home';
+	// The welcome stands alone: no menu and no top bar until it is done or skipped.
+	const focus = first === 'welcome';
 
 	/** Collapse the sidebar to icons, or expand it again; the choice is remembered in this browser. */
 	const toggleSidebar = () => {
@@ -252,6 +397,13 @@ export function App() {
 
 	const isActive = ( route ) => firstSegment( route ) === first;
 	const pathname = '/' + segments.join( '/' );
+	// The bottom bar of a phone: the three screens used most, then "More" for the full menu.
+	const tabItems = [ '/home', '/orders', '/products' ]
+		.map( ( route ) => navItems.find( ( item ) => item.route === route ) )
+		.filter( Boolean );
+	const moreActive =
+		drawer ||
+		! tabItems.some( ( item ) => firstSegment( item.route ) === first );
 	// The back arrow is for screens inside a screen (an order, a product's detail), not for menu entries.
 	const navRoutes = new Set( [
 		'/more',
@@ -260,18 +412,33 @@ export function App() {
 			...( item.children || [] ).map( ( child ) => child.route ),
 		] ),
 	] );
-	const shown =
-		navItems.length <= BOTTOM_NAV_MAX
-			? navItems
-			: [
-					...navItems.slice( 0, BOTTOM_NAV_MAX - 1 ),
-					{ label: t( 'navMore' ), route: '/more', icon: 'more' },
-				];
-	const moreActive =
-		first === 'more' ||
-		( shown.length < navItems.length &&
-			! shown.some( ( i ) => isActive( i.route ) ) );
-
+	// The skip link must not change the address (it is a hash router): move the focus to the content instead.
+	const skipToMain = ( event ) => {
+		event.preventDefault();
+		if ( main.current ) {
+			main.current.focus();
+		}
+	};
+	// The name of the screen for screen readers: the menu entry whose route is the longest start of this path.
+	const screenName = navItems
+		.flatMap( ( item ) => [ item, ...( item.children || [] ) ] )
+		.filter(
+			( item ) =>
+				pathname === item.route ||
+				pathname.startsWith( item.route + '/' )
+		)
+		.sort( ( a, b ) => b.route.length - a.route.length )[ 0 ];
+	// Back goes up to the nearest menu entry: /team/roles/new returns to /team/roles, not to /team.
+	const backTo = () => {
+		const up = [ ...segments ];
+		while ( up.length > 1 ) {
+			up.pop();
+			if ( navRoutes.has( '/' + up.join( '/' ) ) ) {
+				break;
+			}
+		}
+		navigate( '/' + up.join( '/' ) );
+	};
 	const match = navItems.find(
 		( item ) => firstSegment( item.route ) === first
 	);
@@ -321,103 +488,165 @@ export function App() {
 			<div className="stcp-offline" role="status" hidden={ online }>
 				{ t( 'offline' ) }
 			</div>
-			<header
-				className={
-					'stcp-topbar' + ( collapsed ? ' is-collapsed' : '' )
-				}
-			>
-				<div className="stcp-topbar__left">
-					<SiteLogo />
-					<button
-						type="button"
-						className="stcp-iconbtn stcp-sidebar-toggle"
-						aria-controls="stcp-sidebar"
-						aria-expanded={ ! collapsed }
-						aria-label={
-							collapsed ? t( 'menuExpand' ) : t( 'menuCollapse' )
-						}
-						title={
-							collapsed ? t( 'menuExpand' ) : t( 'menuCollapse' )
-						}
-						onClick={ toggleSidebar }
-					>
-						<Icon name="panel" size={ 22 } />
-					</button>
-					<button
-						type="button"
-						className="stcp-iconbtn"
-						hidden={
-							segments.length < 2 || navRoutes.has( pathname )
-						}
-						aria-label={ t( 'back' ) }
-						onClick={ () => navigate( '/' + first ) }
-					>
-						<Icon name="back" size={ 22 } />
-					</button>
-				</div>
-				<div className="stcp-topbar__actions">
-					<LanguageButton />
-					<ThemeButton />
-					<Bell />
-					<a
-						className="stcp-adminbtn"
-						href={ window.STCP.adminUrl }
-						aria-label={ t( 'backToAdmin' ) }
-					>
-						<Icon name="back" size={ 18 } />
-						<span>{ t( 'backToAdmin' ) }</span>
-					</a>
-				</div>
-			</header>
-			<div className="stcp-body">
-				<nav
-					id="stcp-sidebar"
-					className={
-						'stcp-sidebar' + ( collapsed ? ' is-collapsed' : '' )
-					}
-					aria-label="StoreCockpit"
+			{ ! focus && (
+				<a
+					className="stcp-skip"
+					href="#stcp-main"
+					onClick={ skipToMain }
 				>
-					<div className="stcp-nav__list">
-						{ navItems.map( ( item ) =>
-							item.children ? (
-								<NavGroup
-									key={ item.route }
-									item={ item }
-									active={ isActive( item.route ) }
-									pathname={ pathname }
-									folded={ collapsed }
-								/>
-							) : (
-								<NavLink
-									key={ item.route }
-									item={ item }
-									active={ isActive( item.route ) }
-									label={ collapsed }
-								/>
-							)
-						) }
+					{ t( 'skipToMain' ) }
+				</a>
+			) }
+			{ ! focus && (
+				<header
+					className={
+						'stcp-topbar' + ( collapsed ? ' is-collapsed' : '' )
+					}
+				>
+					<div className="stcp-topbar__left">
+						<SiteLogo />
+						<button
+							type="button"
+							className="stcp-iconbtn stcp-sidebar-toggle"
+							aria-controls="stcp-sidebar"
+							aria-expanded={ ! collapsed }
+							aria-label={
+								collapsed
+									? t( 'menuExpand' )
+									: t( 'menuCollapse' )
+							}
+							title={
+								collapsed
+									? t( 'menuExpand' )
+									: t( 'menuCollapse' )
+							}
+							onClick={ toggleSidebar }
+						>
+							<Icon name="panel" size={ 22 } />
+						</button>
+						<button
+							type="button"
+							className="stcp-iconbtn"
+							hidden={
+								segments.length < 2 || navRoutes.has( pathname )
+							}
+							aria-label={ t( 'back' ) }
+							onClick={ backTo }
+						>
+							<Icon name="back" size={ 22 } />
+						</button>
 					</div>
-				</nav>
-				<main className="stcp-main" id="stcp-main" ref={ main }>
+					<div className="stcp-topbar__actions">
+						<LanguageButton />
+						<ThemeButton />
+						<Bell />
+					</div>
+				</header>
+			) }
+			<div className="stcp-body">
+				{ ! focus && (
+					<>
+						<div
+							className={
+								'stcp-scrim' + ( drawer ? ' is-open' : '' )
+							}
+							onClick={ () => setDrawer( false ) }
+							aria-hidden="true"
+						/>
+						<nav
+							id="stcp-sidebar"
+							className={
+								'stcp-sidebar' +
+								( collapsed ? ' is-collapsed' : '' ) +
+								( drawer ? ' is-open' : '' )
+							}
+							aria-label="StoreCockpit"
+						>
+							<div className="stcp-nav__list">
+								{ navItems.map( ( item ) =>
+									item.children ? (
+										<NavGroup
+											key={ item.route }
+											item={ item }
+											active={ isActive( item.route ) }
+											pathname={ pathname }
+											folded={ collapsed && ! phone }
+											phone={ phone }
+										/>
+									) : (
+										<NavLink
+											key={ item.route }
+											item={ item }
+											active={ isActive( item.route ) }
+											label={ collapsed && ! phone }
+										/>
+									)
+								) }
+							</div>
+							{ window.STCP.adminUrl && (
+								<div className="stcp-sidebar__admin">
+									<UserCard folded={ collapsed && ! phone } />
+								</div>
+							) }
+						</nav>
+					</>
+				) }
+				<main
+					className="stcp-main"
+					id="stcp-main"
+					tabIndex={ -1 }
+					ref={ main }
+				>
 					{ /* A new key per path and language: each screen starts fresh, in the current language. */ }
+					{ screenName && (
+						<h1 className="stcp-sr">{ screenName.label }</h1>
+					) }
 					<div className="stcp-view" key={ path + '|' + langVersion }>
 						{ screen }
 					</div>
 				</main>
 			</div>
-			<nav className="stcp-bottomnav" aria-label="StoreCockpit">
-				{ shown.map( ( item ) => (
-					<NavLink
-						key={ item.route }
-						item={ item }
-						active={
-							item.route === '/more'
-								? moreActive
-								: isActive( item.route )
+			{ ! focus && (
+				<nav className="stcp-bottomnav" aria-label="StoreCockpit">
+					{ tabItems.map( ( item ) => {
+						const active = ! drawer && isActive( item.route );
+						return (
+							<a
+								key={ item.route }
+								className={
+									'stcp-tab' + ( active ? ' is-active' : '' )
+								}
+								href={ '#' + item.route }
+								aria-current={ active ? 'page' : undefined }
+								onClick={ () => setDrawer( false ) }
+							>
+								<span className="stcp-tab__icon">
+									<Icon name={ item.icon } size={ 22 } />
+								</span>
+								<span className="stcp-tab__label">
+									{ tabCase( item.label ) }
+								</span>
+							</a>
+						);
+					} ) }
+					<button
+						type="button"
+						className={
+							'stcp-tab' + ( moreActive ? ' is-active' : '' )
 						}
-					/>
-				) ) }
-			</nav>
+						aria-controls="stcp-sidebar"
+						aria-expanded={ drawer }
+						onClick={ () => setDrawer( ! drawer ) }
+					>
+						<span className="stcp-tab__icon">
+							<Icon name={ drawer ? 'x' : 'grid' } size={ 22 } />
+						</span>
+						<span className="stcp-tab__label">
+							{ tabCase( t( 'navMore' ) ) }
+						</span>
+					</button>
+				</nav>
+			) }
 			<Toasts />
 		</AppContext.Provider>
 	);

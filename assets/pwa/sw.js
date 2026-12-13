@@ -1,8 +1,9 @@
 // StoreCockpit service worker. Caches the app shell (this plugin's own CSS/JS/images) only.
 // Pages, REST responses and anything with order or product data are never cached.
 
-const CACHE = 'stcp-shell-__STCP_VERSION__';
-const SHELL_URL = '__STCP_ASSETS__';
+// The settings (version and the plugin's assets address) come from the small script that loads this file (self.STCP).
+const CACHE = 'stcp-shell-' + self.STCP.version;
+const SHELL_URL = self.STCP.assets;
 
 self.addEventListener('install', () => {
 	self.skipWaiting();

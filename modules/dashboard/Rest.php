@@ -8,6 +8,7 @@
 namespace StoreCockpit\Modules\Dashboard;
 
 use StoreCockpit\Rest\Controller;
+use StoreCockpit\Support\Capabilities;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,12 +21,21 @@ final class Rest extends Controller {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'summary' ),
-				'permission_callback' => array( $this, 'check_view_orders' ),
+				'permission_callback' => array( $this, 'check_permission' ),
 			)
 		);
 	}
 
 	public function summary(): \WP_REST_Response {
-		return rest_ensure_response( Summary::get() );
+		$data = Summary::get();
+
+		// Names, phones and totals of single orders only for people who may see orders (the counts stay for everyone
+		// who manages the store).
+		if ( ! Capabilities::can_view_orders() ) {
+			$data['recent']      = array();
+			$data['oldest_open'] = null;
+		}
+
+		return rest_ensure_response( $data );
 	}
 }

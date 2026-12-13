@@ -11,6 +11,7 @@
 namespace StoreCockpit\Modules\Analytics;
 
 use StoreCockpit\Support\Format;
+use StoreCockpit\Support\OrderScan;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -116,6 +117,7 @@ final class Report {
 			}
 
 			++$page;
+			OrderScan::forget();
 		} while ( $page <= $result->max_num_pages );
 
 		uasort(

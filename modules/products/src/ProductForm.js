@@ -7,6 +7,7 @@ export const EMPTY = {
 	name: '',
 	regular_price: '',
 	sale_price: '',
+	cost_price: '',
 	sku: '',
 	manage_stock: false,
 	stock_quantity: '',
@@ -273,6 +274,16 @@ export function ProductFields( {
 						onChange={ ( value ) => set( 'sale_price', value ) }
 					/>
 				</div>
+			) }
+			{ meta.price && meta.cost !== false && (
+				<TextField
+					id="stcp-pd-cost"
+					label={ t( 'pdCostPrice' ) }
+					inputMode="decimal"
+					help={ t( 'pdCostHelp' ) }
+					value={ form.cost_price }
+					onChange={ ( value ) => set( 'cost_price', value ) }
+				/>
 			) }
 			{ meta.sku !== false && (
 				<TextField

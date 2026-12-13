@@ -1,6 +1,7 @@
 <?php
 /**
- * Bangladeshi phone numbers at checkout: validate (only when the billing country is Bangladesh) and save in one form.
+ * Phone numbers at checkout: validate (a Bangladeshi number strictly, any other country by the digits every country shares)
+ * and save a Bangladeshi number in one form.
  *
  * @package StoreCockpit
  */
@@ -24,8 +25,10 @@ final class PhoneRules {
 		return (bool) Settings::get( 'bd_phone_validation', true, 'checkout' );
 	}
 
-	private function message(): string {
-		return __( 'Please enter a valid mobile number, like 01712345678.', 'storecockpit' );
+	private function message( string $country ): string {
+		return 'BD' === $country
+			? __( 'Please enter a valid mobile number, like 01712345678.', 'storecockpit' )
+			: __( 'Please enter a valid phone number.', 'storecockpit' );
 	}
 
 	/**
@@ -35,13 +38,15 @@ final class PhoneRules {
 	public function validate_classic( $data, $errors ): void {
 		$phone = trim( (string) ( $data['billing_phone'] ?? '' ) );
 
-		// Empty is WooCommerce's own "required" check; other countries are not ours to judge.
-		if ( ! $this->enabled() || '' === $phone || 'BD' !== $this->country( $data ) ) {
+		$country = $this->country( $data );
+
+		// Empty is WooCommerce's own "required" check.
+		if ( ! $this->enabled() || '' === $phone ) {
 			return;
 		}
 
-		if ( ! Phone::is_valid_bd( $phone ) ) {
-			$errors->add( 'stcp_phone_invalid', $this->message(), array( 'id' => 'billing_phone' ) );
+		if ( ! Phone::is_valid( $phone, $country ) ) {
+			$errors->add( 'stcp_phone_invalid', $this->message( $country ), array( 'id' => 'billing_phone' ) );
 		}
 	}
 
@@ -52,13 +57,15 @@ final class PhoneRules {
 	public function validate_block( $order ): void {
 		$phone = trim( (string) $order->get_billing_phone() );
 
-		if ( ! $this->enabled() || '' === $phone || 'BD' !== $order->get_billing_country() ) {
+		$country = (string) $order->get_billing_country();
+
+		if ( ! $this->enabled() || '' === $phone ) {
 			return;
 		}
 
-		if ( ! Phone::is_valid_bd( $phone ) ) {
+		if ( ! Phone::is_valid( $phone, $country ) ) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plain text for a JSON error; escaping would show entities to the customer.
-			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'stcp_phone_invalid', $this->message(), 400 );
+			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'stcp_phone_invalid', $this->message( $country ), 400 );
 		}
 	}
 
@@ -73,7 +80,7 @@ final class PhoneRules {
 			return $value;
 		}
 
-		return Phone::normalize( $value );
+		return Phone::normalize( $value, 'BD' );
 	}
 
 	/**

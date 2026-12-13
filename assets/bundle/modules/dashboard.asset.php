@@ -4,5 +4,5 @@
 		'stcp-app',
 		'wp-element'
 	),
-	'version' => 'dba692d6d546cb28b205'
+	'version' => '2368909c8aaf1b60f9cd'
 );

@@ -99,17 +99,33 @@ final class Pwa {
 			exit;
 		}
 
-		$script = (string) file_get_contents( STCP_PATH . 'assets/pwa/sw.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin file.
-		$script = str_replace(
-			array( '__STCP_VERSION__', '__STCP_ASSETS__' ),
-			array( STCP_VERSION, STCP_URL . 'assets/' ),
-			$script
+		/**
+		 * Settings the service worker reads from `self.STCP` (the shell sets `version` and `assets`).
+		 *
+		 * @param array $config Settings so far.
+		 */
+		$config = (array) apply_filters(
+			'stcp_service_worker_config',
+			array(
+				'version' => STCP_VERSION,
+				'assets'  => STCP_URL . 'assets/',
+			)
 		);
+
+		/**
+		 * Extra script files for the service worker (the Pro phone notifications add their handlers here).
+		 *
+		 * @param string[] $urls Addresses of script files on this site.
+		 */
+		$extra   = array_filter( array_map( 'esc_url_raw', (array) apply_filters( 'stcp_service_worker_scripts', array() ) ) );
+		$scripts = array_values( array_merge( array( add_query_arg( 'ver', STCP_VERSION, STCP_URL . 'assets/pwa/sw.js' ) ), $extra ) );
 
 		nocache_headers();
 		header( 'Content-Type: application/javascript; charset=utf-8' );
 		header( 'Service-Worker-Allowed: ' . self::scope() );
-		echo $script; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Our own script with two constants replaced.
+		// The worker itself is a static file; this response only hands it its settings and loads it.
+		echo 'self.STCP = ' . wp_json_encode( $config ) . ";\n";
+		echo 'importScripts.apply( self, ' . wp_json_encode( $scripts ) . " );\n";
 		exit;
 	}
 }

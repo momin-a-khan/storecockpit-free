@@ -22,12 +22,15 @@ final class Presenter {
 			'id'           => $order->get_id(),
 			'number'       => (string) $order->get_order_number(),
 			'status'       => $order->get_status(),
-			'status_label' => wc_get_order_status_name( $order->get_status() ),
+			'status_label' => 'trash' === $order->get_status() ? __( 'Trash', 'storecockpit' ) : wc_get_order_status_name( $order->get_status() ),
 			'date'         => Format::datetime( $order->get_date_created() ),
 			'customer'     => '' !== $name ? $name : __( 'Guest', 'storecockpit' ),
 			'phone'        => (string) $order->get_billing_phone(),
 			'total'        => Format::money( $order->get_total(), $order->get_currency() ),
+			'amount'       => (float) $order->get_total(),
 			'items'        => (int) $order->get_item_count(),
+			'method'       => (string) $order->get_payment_method_title(),
+			'guest'        => 0 === (int) $order->get_customer_id(),
 		);
 
 		/**
@@ -100,8 +103,108 @@ final class Presenter {
 				'shipping_total' => Format::money( $order->get_shipping_total(), $currency ),
 				'discount'       => $order->get_total_discount() > 0 ? Format::money( $order->get_total_discount(), $currency ) : '',
 				'notes'          => $notes,
+				'invoice'        => self::invoice( $order ),
 				'statuses'       => $statuses,
+				// Only to the trash (never for good), so only where the site's trash is on.
+				'can_delete'     => 'trash' !== $order->get_status() && EMPTY_TRASH_DAYS > 0 && Capabilities::can_delete_order( $order->get_id() ),
+				// An order in the trash can be put back (by the same people who may trash it).
+				'can_restore'    => 'trash' === $order->get_status() && Capabilities::can_delete_order( $order->get_id() ),
+				// Deleting for good is offered only for an order that is already in the trash.
+				'can_purge'      => 'trash' === $order->get_status() && Capabilities::can_delete_order( $order->get_id() ),
 			)
+		);
+	}
+
+	/**
+	 * The figures of an order laid out like an invoice, for the details window of the order list: who, what, how it was
+	 * paid and how the total is made up.
+	 *
+	 * @param \WC_Order $order Order.
+	 * @return array<string, mixed>
+	 */
+	public static function invoice( \WC_Order $order ): array {
+		$currency = $order->get_currency();
+		$money    = static function ( $amount ) use ( $currency ): string {
+			return Format::money( (float) $amount, $currency );
+		};
+		$lines    = array();
+
+		foreach ( $order->get_items() as $item ) {
+			if ( ! $item instanceof \WC_Order_Item_Product ) {
+				continue;
+			}
+			$qty     = max( 1, (float) $item->get_quantity() );
+			$lines[] = array(
+				'name'     => $item->get_name(),
+				'sku'      => (string) ( $item->get_product() ? $item->get_product()->get_sku() : '' ),
+				'qty'      => (float) $item->get_quantity(),
+				'unit'     => $money( (float) $item->get_subtotal() / $qty ),
+				'discount' => $money( (float) $item->get_subtotal() - (float) $item->get_total() ),
+				'tax'      => $money( $item->get_total_tax() ),
+				'total'    => $money( (float) $item->get_total() + (float) $item->get_total_tax() ),
+			);
+		}
+
+		$total    = (float) $order->get_total();
+		$refunded = (float) $order->get_total_refunded();
+		$paid     = $order->is_paid() ? max( 0.0, $total - $refunded ) : 0.0;
+		$name     = trim( $order->get_formatted_billing_full_name() );
+
+		return array(
+			'store'          => self::store(),
+			// The layout the owner chose (Receipts), so the order window looks like the printed invoice.
+			'design'         => sanitize_key( (string) apply_filters( 'stcp_receipt_design', 'classic' ) ),
+			'number'         => (string) $order->get_order_number(),
+			'date'           => Format::datetime( $order->get_date_created() ),
+			'status_label'   => wc_get_order_status_name( $order->get_status() ),
+			'paid'           => $order->is_paid(),
+			'customer'       => '' !== $name ? $name : __( 'Guest', 'storecockpit' ),
+			'phone'          => (string) $order->get_billing_phone(),
+			'email'          => (string) $order->get_billing_email(),
+			'address'        => Format::plain( (string) $order->get_formatted_billing_address( '' ) ),
+			'ship_address'   => Format::plain( (string) $order->get_formatted_shipping_address( '' ) ),
+			'lines'          => $lines,
+			'payment'        => array(
+				'date'      => $order->get_date_paid() ? Format::datetime( $order->get_date_paid() ) : '',
+				'method'    => (string) $order->get_payment_method_title(),
+				'reference' => (string) $order->get_transaction_id(),
+				'amount'    => $money( $paid ),
+			),
+			'subtotal'       => $money( $order->get_subtotal() ),
+			'discount'       => $money( $order->get_total_discount() ),
+			'tax'            => $money( $order->get_total_tax() ),
+			'shipping_total' => $money( (float) $order->get_shipping_total() + (float) $order->get_shipping_tax() ),
+			'refunded'       => $refunded > 0 ? $money( $refunded ) : '',
+			'total'          => $money( $total ),
+			'paid_total'     => $money( $paid ),
+			'due'            => $money( max( 0.0, $total - $refunded - $paid ) ),
+			'customer_note'  => (string) $order->get_customer_note(),
+		);
+	}
+
+	/**
+	 * The shop's name, logo and contact lines as the invoice shows them: what was typed in Receipts, else the site's own.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function store(): array {
+		$saved = (array) \StoreCockpit\Settings::all( 'receipts' );
+		$logo  = (string) ( $saved['logo_url'] ?? '' );
+
+		if ( '' === $logo ) {
+			$id   = (int) get_theme_mod( 'custom_logo' );
+			$logo = $id ? (string) wp_get_attachment_image_url( $id, 'medium' ) : (string) get_site_icon_url( 96 );
+		}
+
+		$name = trim( (string) ( $saved['store_name'] ?? '' ) );
+
+		return array(
+			'name'    => '' !== $name ? $name : (string) get_bloginfo( 'name' ),
+			'logo'    => esc_url_raw( $logo, array( 'http', 'https' ) ),
+			'address' => trim( (string) ( $saved['store_address_multiline'] ?? '' ) ),
+			'phone'   => trim( (string) ( $saved['phone'] ?? '' ) ),
+			'email'   => trim( (string) ( $saved['email'] ?? '' ) ),
+			'footer'  => trim( (string) ( $saved['footer_note_multiline'] ?? '' ) ),
 		);
 	}
 

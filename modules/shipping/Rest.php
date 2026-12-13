@@ -129,6 +129,60 @@ final class Rest extends Controller {
 			)
 		);
 
+		foreach ( array( 'pathao', 'redx' ) as $slug ) {
+			register_rest_route(
+				self::NAMESPACE,
+				'/shipping/' . $slug,
+				array(
+					array(
+						'methods'             => \WP_REST_Server::READABLE,
+						'callback'            => array( $this, $slug . '_state' ),
+						'permission_callback' => array( $this, 'check_permission' ),
+					),
+					array(
+						'methods'             => \WP_REST_Server::CREATABLE,
+						'callback'            => array( $this, $slug . '_connect' ),
+						'permission_callback' => array( $this, 'check_permission' ),
+					),
+					array(
+						'methods'             => \WP_REST_Server::DELETABLE,
+						'callback'            => array( $this, $slug . '_disconnect' ),
+						'permission_callback' => array( $this, 'check_permission' ),
+					),
+				)
+			);
+		}
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/shipping/pathao/store',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'pathao_store' ),
+				'permission_callback' => array( $this, 'check_permission' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/shipping/couriers/enabled',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'courier_enabled' ),
+				'permission_callback' => array( $this, 'check_permission' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/shipping/couriers/bangladesh',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'bangladesh_couriers' ),
+				'permission_callback' => array( $this, 'check_permission' ),
+			)
+		);
+
 		register_rest_route(
 			self::NAMESPACE,
 			'/shipping/steadfast/balance',
@@ -136,6 +190,24 @@ final class Rest extends Controller {
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'steadfast_balance' ),
 				'permission_callback' => array( $this, 'check_permission' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/shipping/steadfast/stats',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'steadfast_stats' ),
+				'permission_callback' => array( $this, 'check_permission' ),
+				'args'                => array(
+					'range' => array(
+						'type'              => 'string',
+						'default'           => '30d',
+						'enum'              => array( '7d', '30d', 'month' ),
+						'sanitize_callback' => 'sanitize_key',
+					),
+				),
 			)
 		);
 
@@ -366,6 +438,114 @@ final class Rest extends Controller {
 	}
 
 	/**
+	 * Switch one built-in courier on or off: {courier: steadfast|pathao|redx, enabled: bool}.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function courier_enabled( \WP_REST_Request $request ) {
+		$body    = (array) $request->get_json_params();
+		$courier = (string) ( $body['courier'] ?? '' );
+
+		if ( ! in_array( $courier, array( 'steadfast', 'pathao', 'redx' ), true ) ) {
+			return $this->error( 'stcp_courier_unknown', __( 'This courier is not available.', 'storecockpit' ), 404 );
+		}
+
+		CourierSwitch::set( $courier, ! empty( $body['enabled'] ) );
+
+		return rest_ensure_response(
+			array(
+				'courier' => $courier,
+				'enabled' => ! empty( $body['enabled'] ),
+			)
+		);
+	}
+
+	/**
+	 * The owner shows (or hides again) the Bangladesh couriers on a store based elsewhere.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function bangladesh_couriers( \WP_REST_Request $request ) {
+		$body = (array) $request->get_json_params();
+
+		\StoreCockpit\Couriers\Region::choose( ! empty( $body['show'] ) );
+
+		return rest_ensure_response( Steadfast::state() );
+	}
+
+	/**
+	 * @return \WP_REST_Response
+	 */
+	public function pathao_state() {
+		return rest_ensure_response( Pathao::state() );
+	}
+
+	/**
+	 * Log in to Pathao with the four values it gives; only the tokens are kept.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function pathao_connect( \WP_REST_Request $request ) {
+		$body = (array) $request->get_json_params();
+		$done = Pathao::connect(
+			(string) ( $body['client_id'] ?? '' ),
+			(string) ( $body['client_secret'] ?? '' ),
+			(string) ( $body['username'] ?? '' ),
+			(string) ( $body['password'] ?? '' ),
+			! empty( $body['sandbox'] )
+		);
+
+		return is_wp_error( $done ) ? $done : rest_ensure_response( Pathao::state() );
+	}
+
+	/**
+	 * @return \WP_REST_Response
+	 */
+	public function pathao_disconnect() {
+		Pathao::disconnect();
+
+		return rest_ensure_response( Pathao::state() );
+	}
+
+	/**
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function pathao_store( \WP_REST_Request $request ) {
+		$body = (array) $request->get_json_params();
+		$done = Pathao::choose_store( (string) ( $body['store_id'] ?? '' ) );
+
+		return is_wp_error( $done ) ? $done : rest_ensure_response( Pathao::state() );
+	}
+
+	/**
+	 * @return \WP_REST_Response
+	 */
+	public function redx_state() {
+		return rest_ensure_response( Redx::state() );
+	}
+
+	/**
+	 * Save the RedX token (tested first when RedX answers the test request).
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function redx_connect( \WP_REST_Request $request ) {
+		$body = (array) $request->get_json_params();
+		$done = Redx::connect( (string) ( $body['token'] ?? '' ) );
+
+		return is_wp_error( $done ) ? $done : rest_ensure_response( array_merge( Redx::state(), $done ) );
+	}
+
+	/**
+	 * @return \WP_REST_Response
+	 */
+	public function redx_disconnect() {
+		Redx::disconnect();
+
+		return rest_ensure_response( Redx::state() );
+	}
+
+	/**
 	 * @return \WP_REST_Response
 	 */
 	public function steadfast_state() {
@@ -411,19 +591,45 @@ final class Rest extends Controller {
 	}
 
 	/**
-	 * A status message from Steadfast. The token comes as "Authorization: Bearer …" (or ?token=… for hosts that strip
-	 * that header) and is compared in constant time; without a saved token nothing is accepted.
+	 * Steadfast's own figures (its Stats page) for the last 7 or 30 days or this month, in the store's time zone, as
+	 * the card the panel draws: a total, a bar each for Delivered, Pending / In Review and Cancelled, and a few facts.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function steadfast_stats( \WP_REST_Request $request ) {
+		if ( ! Steadfast::has_keys() ) {
+			return $this->error( 'stcp_sf_not_connected', __( 'Steadfast is not connected yet.', 'storecockpit' ), 409 );
+		}
+
+		$range = (string) $request['range'];
+		if ( ! in_array( $range, array( '7d', '30d', 'month' ), true ) ) {
+			return $this->error( 'stcp_sf_range', __( 'Choose the last 7 days, the last 30 days or this month.', 'storecockpit' ), 400 );
+		}
+
+		$today = new \DateTimeImmutable( 'today', wp_timezone() );
+		$from  = array(
+			'7d'    => $today->modify( '-6 days' ),
+			'30d'   => $today->modify( '-29 days' ),
+			'month' => $today->modify( 'first day of this month' ),
+		)[ $range ];
+		$stats = Steadfast::stats( $from->format( 'Y-m-d' ), $today->format( 'Y-m-d' ) );
+
+		return is_wp_error( $stats ) ? $stats : rest_ensure_response( Steadfast::card( $stats ) );
+	}
+
+	/**
+	 * A message from Steadfast. The token comes as "Authorization: Bearer …" (Steadfast's own documentation) and is
+	 * compared in constant time; without a saved token nothing is accepted. Only a delivery status changes an order:
+	 * the other events Steadfast can send (tracking step, return, pickup, payout and so on) are answered and ignored.
 	 *
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function steadfast_webhook( \WP_REST_Request $request ) {
 		$saved = (string) \StoreCockpit\Settings::get( 'webhook_token', '', Steadfast::SCOPE );
-		$given = '';
+		$given = ''; // Header only: a token in the address would end up in server and proxy logs.
 
 		if ( preg_match( '/^Bearer\s+(.+)$/i', (string) $request->get_header( 'authorization' ), $match ) ) {
 			$given = trim( $match[1] );
-		} elseif ( is_scalar( $request->get_param( 'token' ) ) ) {
-			$given = (string) $request->get_param( 'token' );
 		}
 
 		if ( '' === $saved || '' === $given || ! hash_equals( $saved, $given ) ) {
@@ -434,7 +640,8 @@ final class Rest extends Controller {
 		$params = $params ? $params : (array) $request->get_body_params();
 		$cid    = isset( $params['consignment_id'] ) && is_scalar( $params['consignment_id'] ) ? sanitize_text_field( (string) $params['consignment_id'] ) : '';
 		$status = isset( $params['status'] ) && is_scalar( $params['status'] ) ? sanitize_key( (string) $params['status'] ) : '';
-		$order  = Booking::find( 'steadfast', $cid );
+		$kind   = isset( $params['notification_type'] ) && is_scalar( $params['notification_type'] ) ? sanitize_key( (string) $params['notification_type'] ) : 'delivery_status';
+		$order  = 'delivery_status' === $kind ? Booking::find( 'steadfast', $cid ) : null;
 
 		if ( null !== $order && '' !== $status ) {
 			SteadfastCourier::apply_status( $order, $status );

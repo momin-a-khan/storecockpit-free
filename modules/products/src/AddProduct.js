@@ -81,6 +81,7 @@ export function AddProduct() {
 				name: form.name,
 				regular_price: form.regular_price,
 				sale_price: form.sale_price,
+				cost_price: data.cost_visible !== false ? form.cost_price : '',
 				sku: form.sku,
 				manage_stock: form.manage_stock,
 				stock_quantity: form.manage_stock ? form.stock_quantity : 0,
@@ -111,6 +112,7 @@ export function AddProduct() {
 				setAll={ ( part ) => setForm( ( f ) => ( { ...f, ...part } ) ) }
 				meta={ {
 					price: true,
+					cost: data.cost_visible !== false,
 					stock: true,
 					sku: true,
 					extraStatus: null,

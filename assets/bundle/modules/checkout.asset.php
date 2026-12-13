@@ -1,7 +1,8 @@
 <?php return array(
 	'dependencies' => array(
 		'react-jsx-runtime',
-		'stcp-app'
+		'stcp-app',
+		'wp-element'
 	),
-	'version' => 'acd5fd46dd23f1872692'
+	'version' => '7bac36f8b75ec8b4f9f8'
 );

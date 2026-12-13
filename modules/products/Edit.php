@@ -10,6 +10,8 @@
 namespace StoreCockpit\Modules\Products;
 
 use StoreCockpit\Rest\Controller;
+use StoreCockpit\Support\Cost;
+use StoreCockpit\Support\Permissions;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -144,6 +146,8 @@ final class Edit extends Controller {
 		$status   = get_post_status_object( $product->get_status() );
 		$brands   = taxonomy_exists( 'product_brand' ) ? wp_get_object_terms( $product->get_id(), 'product_brand', array( 'fields' => 'ids' ) ) : array();
 		$editable = in_array( $product->get_type(), array( 'simple', 'external' ), true );
+		// What the shop paid is only for people who may change prices.
+		$cost_visible = Permissions::allows( 'products_edit_price' );
 
 		return array(
 			'id'                => $product->get_id(),
@@ -156,6 +160,8 @@ final class Edit extends Controller {
 			'stock_editable'    => $editable,
 			'regular_price'     => (string) $product->get_regular_price(),
 			'sale_price'        => (string) $product->get_sale_price(),
+			'cost_visible'      => $cost_visible,
+			'cost_price'        => $cost_visible && null !== Cost::get( $product ) ? (string) Cost::get( $product ) : '',
 			'manage_stock'      => $product->managing_stock(),
 			'stock_quantity'    => $product->managing_stock() ? (int) $product->get_stock_quantity() : '',
 			'stock_status'      => $product->get_stock_status(),
@@ -217,8 +223,8 @@ final class Edit extends Controller {
 				if ( ! in_array( $status, array( 'publish', 'draft', 'private' ), true ) && $status !== $product->get_status() ) {
 					return $this->error( 'stcp_invalid_product_status', __( 'This status is not allowed here.', 'storecockpit' ), 400 );
 				}
-				if ( 'publish' === $status && 'publish' !== $product->get_status() && ! current_user_can( 'publish_products' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce's own capability.
-					return $this->error( 'stcp_forbidden', __( 'You are not allowed to publish products.', 'storecockpit' ), rest_authorization_required_code() );
+				if ( 'publish' === $status && 'publish' !== $product->get_status() && $product->get_id() && ! current_user_can( 'publish_post', $product->get_id() ) ) {
+					return $this->error( 'stcp_forbidden', __( 'You are not allowed to do this.', 'storecockpit' ), rest_authorization_required_code() );
 				}
 				$product->set_status( $status );
 			}
@@ -320,6 +326,14 @@ final class Edit extends Controller {
 			}
 			$product->set_regular_price( $regular );
 			$product->set_sale_price( $sale );
+		}
+
+		if ( array_key_exists( 'cost_price', $body ) ) {
+			$cost = Rest::clean_price( $body['cost_price'] );
+			if ( null === $cost ) {
+				return $this->error( 'stcp_invalid_cost', __( 'Enter the cost as a number, like 150 or 99.50.', 'storecockpit' ), 400 );
+			}
+			Cost::set( $product, '' === $cost ? null : (float) $cost );
 		}
 
 		if ( array_key_exists( 'manage_stock', $body ) ) {

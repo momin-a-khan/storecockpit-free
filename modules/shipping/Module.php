@@ -123,6 +123,31 @@ final class Module extends BaseModule {
 			'dlZoneNotCovered'    => __( 'The delivery charge is only offered for %s, so it will not appear in this zone.', 'storecockpit' ),
 			'dlCouriersTitle'     => __( 'Couriers', 'storecockpit' ),
 			'dlCouriersHelp'      => __( 'Open an order to send it to a courier, or to save a tracking number by hand.', 'storecockpit' ),
+			/* translators: %s: country name, e.g. "Germany" */
+			'dlBdHidden'          => __( 'Steadfast, Pathao and RedX deliver in Bangladesh only, so they are hidden because your store is set to %s.', 'storecockpit' ),
+			'dlBdShow'            => __( 'Show them anyway', 'storecockpit' ),
+			'dlPaTitle'           => __( 'Pathao Courier', 'storecockpit' ),
+			'dlPaHelp'            => __( 'Connect your Pathao merchant account to book parcels from the order screen. Use the client ID and client secret from the developer section of your Pathao merchant panel, and the e-mail and password you log in with. The password is used once and is not saved.', 'storecockpit' ),
+			'dlPaClientId'        => __( 'Client ID', 'storecockpit' ),
+			'dlPaClientSecret'    => __( 'Client secret', 'storecockpit' ),
+			'dlPaEmail'           => __( 'Pathao e-mail', 'storecockpit' ),
+			'dlPaPassword'        => __( 'Pathao password', 'storecockpit' ),
+			'dlPaSandbox'         => __( 'Test mode (Pathao sandbox)', 'storecockpit' ),
+			'dlPaTestMode'        => __( 'Test mode', 'storecockpit' ),
+			'dlPaStore'           => __( 'Pathao store (pickup address)', 'storecockpit' ),
+			'dlPaStoreChoose'     => __( 'Choose a store', 'storecockpit' ),
+			'dlPaStoreNone'       => __( 'Your Pathao account has no store yet. Add one in the Pathao merchant panel, then reload this page.', 'storecockpit' ),
+			'dlPaStoreSaved'      => __( 'Store saved', 'storecockpit' ),
+			'dlPaDone'            => __( 'Pathao is connected', 'storecockpit' ),
+			'dlPaGone'            => __( 'Pathao disconnected', 'storecockpit' ),
+			'dlPaDisconnectTitle' => __( 'Disconnect Pathao?', 'storecockpit' ),
+			'dlRxTitle'           => __( 'RedX', 'storecockpit' ),
+			'dlRxHelp'            => __( 'Connect RedX to book parcels from the order screen. Paste the API access token from your RedX merchant panel.', 'storecockpit' ),
+			'dlRxToken'           => __( 'API access token', 'storecockpit' ),
+			'dlRxDone'            => __( 'RedX is connected', 'storecockpit' ),
+			'dlRxDoneUntested'    => __( 'RedX token saved. It could not be tested here; the first parcel will show whether it works.', 'storecockpit' ),
+			'dlRxGone'            => __( 'RedX disconnected', 'storecockpit' ),
+			'dlRxDisconnectTitle' => __( 'Disconnect RedX?', 'storecockpit' ),
 			'dlSfTitle'           => __( 'Steadfast Courier', 'storecockpit' ),
 			'dlSfHelp'            => __( 'Connect your Steadfast merchant account to book parcels from the order screen. You find the API key and the secret key in your Steadfast account, under API settings.', 'storecockpit' ),
 			'dlSfApiKey'          => __( 'API key', 'storecockpit' ),
@@ -136,6 +161,10 @@ final class Module extends BaseModule {
 			'dlSfBalance'         => __( 'Check balance', 'storecockpit' ),
 			/* translators: %s: the account balance with its currency */
 			'dlSfBalanceIs'       => __( 'Balance: %s', 'storecockpit' ),
+			'dlSfRange'           => __( 'Period', 'storecockpit' ),
+			'dlSfRange7'          => __( 'Last 7 days', 'storecockpit' ),
+			'dlSfRange30'         => __( 'Last 30 days', 'storecockpit' ),
+			'dlSfRangeMonth'      => __( 'This month', 'storecockpit' ),
 			'dlSfDone'            => __( 'Steadfast is connected', 'storecockpit' ),
 			'dlSfGone'            => __( 'Steadfast disconnected', 'storecockpit' ),
 			'dlSfDisconnect'      => __( 'Disconnect', 'storecockpit' ),
@@ -145,6 +174,11 @@ final class Module extends BaseModule {
 			'dlSfHookHelp'        => __( 'In your Steadfast account, set this web address and token as the webhook, and Steadfast tells your store when a parcel is delivered or cancelled.', 'storecockpit' ),
 			'dlSfHookUrl'         => __( 'Web address', 'storecockpit' ),
 			'dlSfHookToken'       => __( 'Token', 'storecockpit' ),
+			'dlSfCopy'            => __( 'Copy', 'storecockpit' ),
+			'dlSfCopied'          => __( 'Copied', 'storecockpit' ),
+			'dlSfCopyFail'        => __( 'Could not copy. Select the text and copy it by hand.', 'storecockpit' ),
+			'dlSfShow'            => __( 'Show', 'storecockpit' ),
+			'dlSfHide'            => __( 'Hide', 'storecockpit' ),
 		);
 	}
 
@@ -152,8 +186,13 @@ final class Module extends BaseModule {
 		add_filter( 'woocommerce_shipping_methods', array( $this, 'register_method' ) );
 		add_filter( 'stcp_couriers', array( $this, 'register_manual_courier' ), 5 );
 		add_filter( 'stcp_couriers', array( $this, 'register_steadfast' ), 6 );
+		add_filter( 'stcp_couriers', array( $this, 'register_pathao' ), 7 );
+		add_filter( 'stcp_couriers', array( $this, 'register_redx' ), 8 );
 		add_filter( 'stcp_settings_defaults_' . Steadfast::SCOPE, array( Steadfast::class, 'defaults' ) );
+		add_filter( 'stcp_settings_defaults_' . Pathao::SCOPE, array( Pathao::class, 'defaults' ) );
+		add_filter( 'stcp_settings_defaults_' . Redx::SCOPE, array( Redx::class, 'defaults' ) );
 		add_filter( 'stcp_order_detail', array( $this, 'add_courier_section' ), 20, 2 );
+		add_filter( 'stcp_order_summary', array( $this, 'add_delivery_summary' ), 20, 2 );
 
 		add_action(
 			'rest_api_init',
@@ -188,10 +227,104 @@ final class Module extends BaseModule {
 	 * @return array<int, mixed>
 	 */
 	public function register_steadfast( $couriers ): array {
-		$couriers   = (array) $couriers;
-		$couriers[] = new SteadfastCourier();
+		$couriers = (array) $couriers;
+		if ( Steadfast::available() ) {
+			$couriers[] = new SteadfastCourier();
+		}
 
 		return $couriers;
+	}
+
+	/**
+	 * @param array<int, mixed> $couriers Couriers so far.
+	 * @return array<int, mixed>
+	 */
+	public function register_pathao( $couriers ): array {
+		$couriers = (array) $couriers;
+		if ( Pathao::available() ) {
+			$couriers[] = new PathaoCourier();
+		}
+
+		return $couriers;
+	}
+
+	/**
+	 * @param array<int, mixed> $couriers Couriers so far.
+	 * @return array<int, mixed>
+	 */
+	public function register_redx( $couriers ): array {
+		$couriers = (array) $couriers;
+		if ( Redx::available() ) {
+			$couriers[] = new RedxCourier();
+		}
+
+		return $couriers;
+	}
+
+	/**
+	 * What the list's Delivery column shows: the courier and tracking code of a booking, or whether one can be made.
+	 *
+	 * @param array<string, mixed> $summary Order row.
+	 * @param \WC_Order            $order   Order.
+	 * @return array<string, mixed>
+	 */
+	public function add_delivery_summary( $summary, $order ): array {
+		static $templates = null;
+
+		$summary = (array) $summary;
+		$booking = Booking::get( $order );
+
+		// What each ready courier asks for when a parcel is booked: the same form or question as on the order screen.
+		if ( null === $templates ) {
+			$templates = array();
+			foreach ( CourierRegistry::all() as $courier ) {
+				if ( ! $courier->is_ready() ) {
+					continue;
+				}
+
+				$label    = 'manual' === $courier->id() ? __( 'Add courier tracking', 'storecockpit' ) : sprintf( /* translators: %s: courier name */ __( 'Send to %s', 'storecockpit' ), $courier->label() );
+				$template = array(
+					'label' => $label,
+					'body'  => array( 'courier' => $courier->id() ),
+				);
+
+				if ( $courier->fields() ) {
+					$template['fields'] = $courier->fields();
+					$template['title']  = $label;
+				} else {
+					$template['confirm'] = array(
+						'title' => sprintf( /* translators: %s: courier name */ __( 'Send to %s?', 'storecockpit' ), $courier->label() ),
+						'text'  => __( 'The parcel is booked with the courier now. This may cost money.', 'storecockpit' ),
+						'label' => __( 'Send', 'storecockpit' ),
+					);
+				}
+				$templates[] = $template;
+			}
+		}
+
+		if ( $booking ) {
+			$summary['delivery'] = array(
+				'assigned' => true,
+				'courier'  => (string) $booking['courier_label'],
+				'tracking' => (string) $booking['tracking_code'],
+				'status'   => (string) $booking['status_label'],
+				'cancel'   => '/orders/' . $order->get_id() . '/courier/cancel',
+			);
+
+			return $summary;
+		}
+
+		$options = array();
+		foreach ( $templates as $template ) {
+			$options[] = array_merge( $template, array( 'path' => '/orders/' . $order->get_id() . '/courier/book' ) );
+		}
+
+		$summary['delivery'] = array(
+			'assigned' => false,
+			'options'  => $options,
+		);
+
+		return $summary;
 	}
 
 	/**
@@ -267,7 +400,7 @@ final class Module extends BaseModule {
 				$action = array(
 					'id'    => 'courier_book_' . $courier->id(),
 					'label' => 'manual' === $courier->id() ? __( 'Add courier tracking', 'storecockpit' ) : sprintf( /* translators: %s: courier name */ __( 'Send to %s', 'storecockpit' ), $courier->label() ),
-					'tone'  => 'primary',
+					'tone'  => 'manual' === $courier->id() ? 'neutral' : 'primary',
 					'path'  => $base . 'book',
 					'body'  => array( 'courier' => $courier->id() ),
 				);

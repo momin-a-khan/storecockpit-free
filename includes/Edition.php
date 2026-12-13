@@ -69,6 +69,30 @@ final class Edition {
 				'description' => __( 'Print an 80 mm thermal receipt, and print invoices or packing slips for many orders at once.', 'storecockpit' ),
 				'icon'        => 'printer',
 			),
+			array(
+				'id'          => 'customers',
+				'title'       => __( 'Customers', 'storecockpit' ),
+				'description' => __( 'See everyone who ordered, how many orders and how much they spent, and mark customers as Good, Risky or VIP. The mark shows on their orders.', 'storecockpit' ),
+				'icon'        => 'users',
+			),
+			array(
+				'id'          => 'order-filters',
+				'title'       => __( 'Order filters', 'storecockpit' ),
+				'description' => __( 'Filter the order list by date, and save filters such as "today\'s pending orders" to use again with one tap.', 'storecockpit' ),
+				'icon'        => 'check',
+			),
+			array(
+				'id'          => 'import-export',
+				'title'       => __( 'Import and export', 'storecockpit' ),
+				'description' => __( 'Save coupons, customers and store settings as files, bring coupons in from a file, and set customer tags and store settings from a file.', 'storecockpit' ),
+				'icon'        => 'download',
+			),
+			array(
+				'id'          => 'coupons',
+				'title'       => __( 'Coupons', 'storecockpit' ),
+				'description' => __( 'See, search, make and change discount coupons, switch them on or off, copy one, and make up a code.', 'storecockpit' ),
+				'icon'        => 'tag',
+			),
 		);
 	}
 }

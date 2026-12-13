@@ -2,7 +2,7 @@
 Contributors: themexplosion, arafatjamil01, mominkhan08
 Tags: woocommerce, order management, inventory, invoice, bangladesh
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 Stable tag: 1.0.0
@@ -50,7 +50,7 @@ Everything is a module you can switch on or off. A switched-off module loads no 
 
 * Delivery charge by district or area (for example inside and outside Dhaka) as a WooCommerce shipping method, with an optional free-delivery amount.
 * Delivery zones with their own charges, managed in the panel.
-* Send an order to Steadfast Courier from the order screen with one tap (connect your Steadfast account once under Delivery), check the parcel's delivery status, or let Steadfast report it automatically. Save the tracking number of any other courier by hand. Other couriers can be added by plugins through a documented interface.
+* Send an order to Steadfast Courier, Pathao Courier or RedX from the order screen with one tap (connect the account once under Delivery), and check the parcel's delivery status (Steadfast can also report it automatically). Courier booking is built for Bangladesh, so it is shown to stores based in Bangladesh (other stores can switch it on under Delivery). Save the tracking number of any other courier by hand. Other couriers can be added by plugins through a documented interface.
 
 **Analytics**
 
@@ -107,7 +107,7 @@ A switched-off module loads nothing. Admin files load only on the StoreCockpit p
 
 = Which languages does the panel speak? =
 
-English out of the box. Translations come from translate.wordpress.org, like for every plugin in this directory: once a language has translations there, WordPress installs them with your other updates, and anyone can help translate at https://translate.wordpress.org/projects/wp-plugins/storecockpit/. Each person picks their own panel language (it changes without reloading the page); the rest of wp-admin and your storefront keep the site language. The Pro edition ships with Bengali, Spanish, French, German, Brazilian Portuguese, Hindi, Indonesian, Turkish and Simplified Chinese built in.
+English and Bengali are always available. Translations for Spanish, French, German, Brazilian Portuguese, Hindi, Indonesian, Turkish and Simplified Chinese are included too; a site admin adds them under Language → "Add or remove languages". Each person picks their own panel language, and it changes without reloading the page. The rest of wp-admin and your storefront keep the site language. Any other WordPress language can be added as well; its StoreCockpit text shows in English until a storecockpit-{locale}.mo file is added to wp-content/languages/plugins.
 
 = What happens to my data if I delete the plugin? =
 
@@ -121,7 +121,7 @@ It stores this on your own site:
 
 * The blocklist you create (phone numbers, IP addresses or email addresses and your reason).
 * While the fake-order module is active, the phone number (in a standard form) and the visitor's IP address are saved with each new order as order meta, so repeat orders can be counted. Please mention this in your store's privacy policy.
-* Courier name and tracking number you enter for an order, and, if you connect Steadfast Courier, your Steadfast API key and secret key (stored in the options table of your own site).
+* Courier name and tracking number you enter for an order, and, if you connect a courier, its keys (Steadfast API key and secret key, Pathao client ID, client secret and tokens, RedX token), stored in the options table of your own site.
 * Its settings.
 
 == External services ==
@@ -133,9 +133,23 @@ It stores this on your own site:
 * Where: Steadfast Courier's merchant API at portal.packzy.com, run by Steadfast Courier Ltd (https://steadfast.com.bd/). Terms of service: https://steadfast.com.bd/terms-and-condition - Privacy policy: https://steadfast.com.bd/privacy
 * Coming back: if you set the web address and token shown under Delivery as the webhook in your Steadfast account, Steadfast sends the consignment number and the new status to your site when a parcel changes state. Requests without the token are refused.
 
+**Pathao Courier** (optional; nothing is sent until you connect Pathao under Delivery). It books parcels and tells you their delivery status.
+
+* When: when you connect (a login request, then a request for your Pathao stores), whenever the saved login has to be renewed, when you send an order to Pathao, and when you check a parcel's status.
+* What is sent: your client ID, client secret, e-mail and password once, to log in (the password is not saved; only the access and refresh tokens Pathao returns are kept); then the access token as a request header; for a parcel, the order number, the customer's name, mobile number and delivery address, the item names and count, the weight, the amount to collect and the delivery note. Nothing else.
+* Where: Pathao Courier's merchant API at api-hermes.pathao.com (or courier-api-sandbox.pathao.com when you tick test mode), run by Pathao Ltd (https://pathao.com/). Terms of service: https://pathao.com/terms/ - Privacy policy: https://pathao.com/privacy/
+
+**RedX** (optional; nothing is sent until you save your RedX token under Delivery). It books parcels and tells you their tracking status.
+
+* When: when you save the token (a test request), when you send an order to RedX, and when you check a parcel's status.
+* What is sent: your API access token (as a request header); for a parcel, the customer's name, mobile number and delivery address, the order number (as the invoice ID), the amount to collect, the order value, the weight and the delivery note. Nothing else.
+* Where: RedX's open API at openapi.redx.com.bd, run by REDX (https://redx.com.bd/). Terms and conditions: https://redx.com.bd/terms-n-conditions/ - Privacy policy: https://redx.com.bd/privacy-policy/
+
 == Source code ==
 
-The panel's JavaScript in `assets/bundle/` is compiled from the readable sources in `src/` and `modules/*/src/` (React, on the React that WordPress ships). To build it yourself, run `npm install` and `npm run build` in the plugin folder; the webpack setup is in `webpack.config.js`. The CSS in `assets/css/` is not compiled.
+The panel's JavaScript in `assets/bundle/` is compiled (minified) from readable sources. The sources are included in this plugin, in `src/` and `modules/*/src/`, and are also public at https://github.com/momin-a-khan/storecockpit-free (branch `main`). The panel is React, on the React that WordPress ships.
+
+To build it yourself: install Node.js 18 or newer, then run `npm install` and `npm run build` in the plugin folder. The webpack setup is in `webpack.config.js` and the packages are listed in `package.json` and `package-lock.json`. The CSS in `assets/css/` and the service worker in `assets/pwa/` are not compiled.
 
 == Changelog ==
 
@@ -143,7 +157,7 @@ The panel's JavaScript in `assets/bundle/` is compiled from the readable sources
 * First release: a mobile-friendly panel for orders, products, stock, receipts, delivery, fake-order protection and analytics.
 * Analytics (Overview, Revenue, Products, Categories, Coupons, Taxes, Customers) with compare, charts, sortable tables and CSV.
 * Delivery zones, product add and edit, categories and brands in the panel.
-* Language switch without reloading, light and dark themes, notifications, and translations through translate.wordpress.org.
+* Language switch without reloading, light and dark themes, notifications, and translations for 9 languages.
 
 == Upgrade Notice ==
 

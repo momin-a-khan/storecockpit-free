@@ -18,6 +18,13 @@ final class Menu {
 	const SLUG      = 'storecockpit';
 	const SCREEN_ID = 'toplevel_page_storecockpit';
 
+	/**
+	 * Address of a screen of the panel (they all live in the hash part), e.g. '/orders/12'.
+	 */
+	public static function panel_url( string $route = '' ): string {
+		return admin_url( 'admin.php?page=' . self::SLUG ) . ( '' !== $route ? '#' . $route : '' );
+	}
+
 	public function hooks(): void {
 		add_action( 'admin_menu', array( $this, 'register' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );

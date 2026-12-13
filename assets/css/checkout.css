@@ -1,0 +1,306 @@
+/*
+ * The three looks of the [storecockpit_checkout] page. They style WooCommerce's classic checkout through the wrapper
+ * `.stcp-co--{design}`, and use only neutral colours so any theme keeps its own fonts and accent.
+ * Set --stcp-co-accent on the page to change the button colour.
+ */
+
+.stcp-co {
+	--stcp-co-accent: #1f4fe0;
+	--stcp-co-line: rgba(0, 0, 0, 0.12);
+	--stcp-co-soft: rgba(0, 0, 0, 0.035);
+	--stcp-co-radius: 10px;
+	box-sizing: border-box;
+	max-width: 1120px;
+	margin: 0 auto;
+}
+
+.stcp-co *,
+.stcp-co *::before,
+.stcp-co *::after {
+	box-sizing: border-box;
+}
+
+.stcp-co .woocommerce-checkout h3,
+.stcp-co #order_review_heading {
+	margin: 0 0 14px;
+	font-size: 1.15em;
+}
+
+.stcp-co .form-row {
+	margin-bottom: 14px;
+}
+
+.stcp-co .form-row label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.stcp-co input.input-text,
+.stcp-co textarea,
+.stcp-co select,
+.stcp-co .select2-container .select2-selection--single {
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 12px;
+	border: 1px solid var(--stcp-co-line);
+	border-radius: 8px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+
+.stcp-co .select2-container .select2-selection--single {
+	display: flex;
+	align-items: center;
+}
+
+.stcp-co input.input-text:focus,
+.stcp-co textarea:focus,
+.stcp-co select:focus {
+	outline: 2px solid var(--stcp-co-accent);
+	outline-offset: 1px;
+}
+
+.stcp-co #place_order {
+	width: 100%;
+	min-height: 52px;
+	padding: 0 20px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--stcp-co-accent);
+	color: #fff;
+	font: inherit;
+	font-size: 1.05em;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.stcp-co #place_order:hover {
+	filter: brightness(1.1);
+}
+
+.stcp-co #place_order:focus-visible {
+	outline: 3px solid var(--stcp-co-accent);
+	outline-offset: 2px;
+}
+
+.stcp-co table.shop_table {
+	width: 100%;
+	margin: 0 0 16px;
+	border: 0;
+	border-collapse: collapse;
+}
+
+.stcp-co table.shop_table th,
+.stcp-co table.shop_table td {
+	padding: 10px 0;
+	border: 0;
+	border-bottom: 1px solid var(--stcp-co-line);
+	background: transparent;
+	vertical-align: top;
+}
+
+.stcp-co table.shop_table tfoot .order-total th,
+.stcp-co table.shop_table tfoot .order-total td {
+	border-bottom: 0;
+	font-size: 1.15em;
+	font-weight: 700;
+}
+
+.stcp-co #payment {
+	border-radius: 0;
+	background: transparent;
+}
+
+.stcp-co #payment ul.payment_methods {
+	margin: 0 0 14px;
+	padding: 0;
+	border: 0;
+	list-style: none;
+}
+
+.stcp-co #payment ul.payment_methods li {
+	margin: 0 0 8px;
+	padding: 10px 12px;
+	border: 1px solid var(--stcp-co-line);
+	border-radius: 8px;
+}
+
+.stcp-co #payment div.payment_box {
+	margin: 8px 0 0;
+	padding: 0;
+	background: transparent;
+	color: inherit;
+}
+
+.stcp-co #payment div.payment_box::before {
+	display: none;
+}
+
+.stcp-co .woocommerce-form-coupon-toggle .woocommerce-info,
+.stcp-co .woocommerce-form-login-toggle .woocommerce-info {
+	border-radius: 8px;
+}
+
+/* Themes often float or size these blocks with an id; this resets them for all three designs. */
+
+.stcp-co form.checkout #customer_details,
+.stcp-co form.checkout #customer_details .col-1,
+.stcp-co form.checkout #customer_details .col-2,
+.stcp-co form.checkout #order_review,
+.stcp-co form.checkout #order_review_heading {
+	float: none;
+	clear: none;
+	width: auto;
+	max-width: none;
+	margin-right: 0;
+	margin-left: 0;
+}
+
+/* The order box keeps a quiet border, whatever colour the theme gives it. */
+
+.stcp-co form.checkout #order_review {
+	border: 1px solid var(--stcp-co-line);
+	box-shadow: none;
+}
+
+/* Design 1, "Side By Side": the form on the left, the order summary beside it. */
+
+.stcp-co--side .col2-set {
+	float: none;
+	width: auto;
+}
+
+.stcp-co--side .col2-set .col-1,
+.stcp-co--side .col2-set .col-2 {
+	float: none;
+	width: auto;
+	max-width: none;
+}
+
+.stcp-co--side #order_review,
+.stcp-co--side #order_review_heading {
+	float: none;
+	width: auto;
+}
+
+.stcp-co--side .woocommerce-checkout #order_review {
+	padding: 20px;
+	border: 1px solid var(--stcp-co-line);
+	border-radius: var(--stcp-co-radius);
+	background: var(--stcp-co-soft);
+}
+
+@media (min-width: 900px) {
+	.stcp-co--side form.checkout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		grid-template-areas: "details heading" "details review";
+		grid-template-rows: auto 1fr;
+		column-gap: 32px;
+		align-items: start;
+	}
+
+	.stcp-co--side #customer_details {
+		grid-area: details;
+	}
+
+	.stcp-co--side #order_review_heading {
+		grid-area: heading;
+	}
+
+	.stcp-co--side #order_review {
+		grid-area: review;
+		position: sticky;
+		top: 24px;
+	}
+}
+
+/* Design 2, "One Column": a single narrow column, easy to read on a phone. */
+
+.stcp-co--single {
+	max-width: 620px;
+}
+
+.stcp-co--single .col2-set,
+.stcp-co--single .col2-set .col-1,
+.stcp-co--single .col2-set .col-2,
+.stcp-co--single #order_review,
+.stcp-co--single #order_review_heading {
+	float: none;
+	width: auto;
+	max-width: none;
+}
+
+.stcp-co--single #customer_details,
+.stcp-co--single #order_review {
+	padding: 20px;
+	border: 1px solid var(--stcp-co-line);
+	border-radius: var(--stcp-co-radius);
+}
+
+.stcp-co--single #order_review_heading {
+	margin-top: 24px;
+}
+
+.stcp-co--single #order_review {
+	margin-top: 0;
+}
+
+.stcp-co--single #place_order {
+	min-height: 56px;
+	font-size: 1.15em;
+}
+
+/* Design 3, "Summary First": what you buy on top, then the form, then payment and the button, all in one column. */
+
+.stcp-co--summary {
+	max-width: 720px;
+}
+
+.stcp-co--summary form.checkout {
+	display: flex;
+	flex-direction: column;
+}
+
+.stcp-co--summary form.checkout #order_review_heading {
+	order: 1;
+}
+
+/* The order box stops being a box, so its table and its payment part can sit apart. */
+.stcp-co--summary form.checkout #order_review {
+	display: contents;
+}
+
+.stcp-co--summary form.checkout table.shop_table {
+	order: 2;
+	border: 1px solid var(--stcp-co-line);
+	border-radius: var(--stcp-co-radius);
+	background: var(--stcp-co-soft);
+}
+
+.stcp-co--summary form.checkout table.shop_table th,
+.stcp-co--summary form.checkout table.shop_table td {
+	padding-inline: 16px;
+}
+
+.stcp-co--summary form.checkout #customer_details {
+	order: 3;
+	margin-bottom: 8px;
+}
+
+.stcp-co--summary form.checkout #payment {
+	order: 4;
+}
+
+.stcp-co--summary form.checkout #place_order {
+	min-height: 56px;
+	font-size: 1.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stcp-co * {
+		transition: none !important;
+	}
+}

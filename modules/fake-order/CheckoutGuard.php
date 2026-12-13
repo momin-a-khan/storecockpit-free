@@ -30,7 +30,9 @@ final class CheckoutGuard {
 		$verdict = Checker::check(
 			(string) ( $data['billing_phone'] ?? '' ),
 			Checker::client_ip(),
-			(string) ( $data['billing_email'] ?? '' )
+			(string) ( $data['billing_email'] ?? '' ),
+			(string) ( $data['billing_country'] ?? '' ),
+			Checker::device_id( true )
 		);
 
 		if ( $verdict ) {
@@ -39,7 +41,7 @@ final class CheckoutGuard {
 	}
 
 	/**
-	 * Keep the normalised phone and IP on the order, so the order limit can count by them later.
+	 * Keep the normalised phone, IP and device id on the order, so the order limit can count by them later.
 	 *
 	 * @param \WC_Order $order New order.
 	 */
@@ -52,7 +54,7 @@ final class CheckoutGuard {
 	 * @throws \Automattic\WooCommerce\StoreApi\Exceptions\RouteException When the order is not allowed.
 	 */
 	public function validate_block( $order ): void {
-		$verdict = Checker::check( (string) $order->get_billing_phone(), Checker::client_ip(), (string) $order->get_billing_email() );
+		$verdict = Checker::check( (string) $order->get_billing_phone(), Checker::client_ip(), (string) $order->get_billing_email(), (string) $order->get_billing_country(), Checker::device_id( true ) );
 
 		if ( $verdict ) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plain text for a JSON error; escaping would show &amp; and &#039; to the customer.
@@ -63,14 +65,18 @@ final class CheckoutGuard {
 	}
 
 	private function remember( \WC_Order $order ): void {
-		$phone = Phone::normalize( (string) $order->get_billing_phone() );
-		$ip    = Checker::client_ip();
+		$phone  = Phone::normalize( (string) $order->get_billing_phone(), (string) $order->get_billing_country() );
+		$ip     = Checker::client_ip();
+		$device = Checker::device_id();
 
 		if ( '' !== $phone ) {
 			$order->update_meta_data( Checker::META_PHONE, $phone );
 		}
 		if ( '' !== $ip ) {
 			$order->update_meta_data( Checker::META_IP, $ip );
+		}
+		if ( '' !== $device ) {
+			$order->update_meta_data( Checker::META_DEV, $device );
 		}
 	}
 }

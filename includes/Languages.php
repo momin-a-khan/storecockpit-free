@@ -181,7 +181,9 @@ final class Languages {
 
 		$installed = in_array( $code, get_available_languages(), true );
 		if ( ! $installed && current_user_can( 'install_languages' ) ) {
+			// WordPress loads this file only on its own admin screens, not in a REST request; the installer below needs it.
 			require_once ABSPATH . 'wp-admin/includes/file.php';
+			WP_Filesystem();
 			if ( wp_can_install_language_pack() ) {
 				$installed = false !== wp_download_language_pack( $code );
 			}

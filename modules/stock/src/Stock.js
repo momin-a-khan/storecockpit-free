@@ -6,6 +6,7 @@ import {
 	Chips,
 	Icon,
 	LoadMore,
+	EmptyList,
 	Skeleton,
 	api,
 	t,
@@ -13,6 +14,7 @@ import {
 	useApi,
 	usePagedList,
 } from '@storecockpit/app';
+import { LoadedCount } from '../../products/src/PageSize';
 
 function Threshold( { onSaved } ) {
 	const { data } = useApi( '/settings/stock' );
@@ -173,9 +175,12 @@ export function Stock( { query } ) {
 		body = <Skeleton />;
 	} else if ( ! list.items.length ) {
 		body = (
-			<p className="stcp-muted stcp-center">
-				{ t( type === 'out' ? 'stockEmptyOut' : 'stockEmptyLow' ) }
-			</p>
+			<EmptyList
+				icon="package"
+				title={ t(
+					type === 'out' ? 'stockEmptyOut' : 'stockEmptyLow'
+				) }
+			/>
 		);
 	} else {
 		body = (
@@ -192,12 +197,22 @@ export function Stock( { query } ) {
 			<Threshold onSaved={ list.reload } />
 			<Chips
 				items={ [
-					{ value: 'low', label: t( 'stockTabLow' ) },
-					{ value: 'out', label: t( 'stockTabOut' ) },
+					{
+						value: 'low',
+						label: t( 'stockTabLow' ),
+						tone: 'warning',
+					},
+					{ value: 'out', label: t( 'stockTabOut' ), tone: 'danger' },
 				] }
 				active={ type }
 				onSelect={ setType }
 			/>
+			{ ! list.error && list.data && (
+				<LoadedCount
+					shown={ list.items.length }
+					total={ list.data.total }
+				/>
+			) }
 			{ body }
 			<div className="stcp-more">
 				{ ! list.error && list.pages > list.page && (

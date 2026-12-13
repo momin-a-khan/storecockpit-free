@@ -78,6 +78,16 @@ final class MeController extends Controller {
 
 		register_rest_route(
 			self::NAMESPACE,
+			'/me/password',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'change_password' ),
+				'permission_callback' => array( $this, 'check_permission' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
 			'/notifications',
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
@@ -124,6 +134,53 @@ final class MeController extends Controller {
 		$saved = Preferences::update( get_current_user_id(), (array) $request->get_json_params() );
 
 		return is_wp_error( $saved ) ? $saved : rest_ensure_response( self::payload() );
+	}
+
+	/**
+	 * The person changes their own password, so someone kept out of WordPress admin can still do it. The old password
+	 * is asked for. WordPress keeps this session when the password changes (a new cookie, set by wp_update_user) and
+	 * the page gets a new nonce.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function change_password( \WP_REST_Request $request ) {
+		$body = (array) $request->get_json_params();
+		$user = wp_get_current_user();
+		$new  = (string) ( $body['password'] ?? '' );
+
+		if ( ! wp_check_password( (string) ( $body['current'] ?? '' ), $user->user_pass, $user->ID ) ) {
+			return $this->error( 'stcp_password_wrong', __( 'The current password is not right.', 'storecockpit' ), 403 );
+		}
+		if ( strlen( $new ) < 8 ) {
+			return $this->error( 'stcp_password_short', __( 'The password must have at least 8 characters.', 'storecockpit' ), 400 );
+		}
+		if ( (string) ( $body['confirm'] ?? '' ) !== $new ) {
+			return $this->error( 'stcp_password_mismatch', __( 'The two passwords are not the same.', 'storecockpit' ), 400 );
+		}
+		if ( wp_check_password( $new, $user->user_pass, $user->ID ) ) {
+			return $this->error( 'stcp_password_same', __( 'Choose a password you have not used just now.', 'storecockpit' ), 400 );
+		}
+
+		// WordPress itself keeps this browser signed in when a person changes their own password (wp_update_user sets a
+		// new cookie for the same session). Note that cookie, so the new nonce made below belongs to it.
+		add_action(
+			'set_logged_in_cookie',
+			static function ( $cookie ) {
+				$_COOKIE[ LOGGED_IN_COOKIE ] = $cookie;
+			}
+		);
+
+		$saved = wp_update_user(
+			array(
+				'ID'        => $user->ID,
+				'user_pass' => $new,
+			)
+		);
+		if ( is_wp_error( $saved ) ) {
+			return $this->error( 'stcp_password_not_saved', $saved->get_error_message(), 500 );
+		}
+
+		return rest_ensure_response( array( 'nonce' => wp_create_nonce( 'wp_rest' ) ) );
 	}
 
 	/**
@@ -251,11 +308,21 @@ final class MeController extends Controller {
 			);
 		}
 
+		$user = wp_get_current_user();
+
 		return array_merge(
 			Preferences::get( get_current_user_id() ),
 			array(
+				'user'    => array(
+					'name'    => $user->display_name,
+					'email'   => $user->user_email,
+					'avatar'  => (string) get_avatar_url( $user->ID, array( 'size' => 72 ) ),
+					'profile' => get_edit_profile_url(),
+					'logout'  => html_entity_decode( wp_logout_url(), ENT_QUOTES ),
+				),
 				'active'  => determine_locale(),
 				'manage'  => current_user_can( 'manage_options' ),
+				'denied'  => \StoreCockpit\Support\Permissions::denied( get_current_user_id() ),
 				'locales' => $locales,
 			)
 		);

@@ -93,9 +93,10 @@ final class Rates {
 	 * Check and save new rates.
 	 *
 	 * @param array<string, mixed> $input Posted values.
+	 * @param bool                 $dry   Only check: return what would be saved, and save nothing.
 	 * @return array<string, mixed>|\WP_Error The saved rates.
 	 */
-	public static function save( array $input ) {
+	public static function save( array $input, bool $dry = false ) {
 		$countries = self::countries();
 		$country   = sanitize_text_field( (string) ( $input['country'] ?? self::country() ) );
 
@@ -160,6 +161,10 @@ final class Rates {
 				'districts' => $codes,
 				'charge'    => $charge,
 			);
+		}
+
+		if ( $dry ) {
+			return $clean;
 		}
 
 		update_option( self::OPTION, $clean, false );

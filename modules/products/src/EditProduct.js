@@ -20,6 +20,7 @@ const KEYS = [
 	'status',
 	'regular_price',
 	'sale_price',
+	'cost_price',
 	'manage_stock',
 	'stock_quantity',
 	'stock_status',
@@ -75,6 +76,7 @@ export function EditProduct( { id } ) {
 	);
 	const meta = {
 		price: loaded.price_editable,
+		cost: loaded.cost_visible !== false,
 		stock: loaded.stock_editable,
 		extraStatus: standard
 			? null
@@ -103,6 +105,9 @@ export function EditProduct( { id } ) {
 		if ( loaded.price_editable ) {
 			body.regular_price = form.regular_price;
 			body.sale_price = form.sale_price;
+			if ( loaded.cost_visible !== false ) {
+				body.cost_price = form.cost_price;
+			}
 		}
 		if ( loaded.stock_editable ) {
 			body.manage_stock = form.manage_stock;
@@ -134,31 +139,51 @@ export function EditProduct( { id } ) {
 				meta={ meta }
 				nameField={ nameField }
 			/>
-			<div className="stcp-actionrow">
-				<button
-					type="button"
-					className="stcp-btn stcp-btn--primary"
-					disabled={ busy }
-					onClick={ save }
-				>
-					{ t( 'pdSave' ) }
-				</button>
-				<button
-					type="button"
-					className="stcp-btn stcp-btn--secondary"
-					onClick={ () => navigate( '/products' ) }
-				>
-					{ t( 'editCancel' ) }
-				</button>
-			</div>
-			<div className="stcp-actionrow">
-				<button
-					type="button"
-					className="stcp-btn stcp-btn--danger-soft"
-					onClick={ () => setAsking( true ) }
-				>
-					{ t( 'pdTrash' ) }
-				</button>
+			<div className="stcp-formactions">
+				<div className="stcp-actionrow stcp-actionrow--one">
+					<button
+						type="button"
+						className="stcp-btn stcp-btn--primary"
+						disabled={ busy }
+						onClick={ save }
+					>
+						{ t( 'pdSave' ) }
+					</button>
+					<button
+						type="button"
+						className="stcp-btn stcp-btn--secondary"
+						onClick={ () => navigate( '/products' ) }
+					>
+						{ t( 'editCancel' ) }
+					</button>
+					<button
+						type="button"
+						className="stcp-btn stcp-btn--danger-soft"
+						onClick={ () => setAsking( true ) }
+					>
+						{ t( 'pdTrash' ) }
+					</button>
+				</div>
+				<p className="stcp-help stcp-formactions__links">
+					{ loaded.edit_url && (
+						<a className="stcp-link" href={ loaded.edit_url }>
+							{ t( 'pdFullEditor' ) }
+						</a>
+					) }
+					{ loaded.view_url && loaded.status === 'publish' && (
+						<>
+							{ ' · ' }
+							<a
+								className="stcp-link"
+								href={ loaded.view_url }
+								target="_blank"
+								rel="noreferrer"
+							>
+								{ t( 'pdViewProduct' ) }
+							</a>
+						</>
+					) }
+				</p>
 			</div>
 			{ asking && (
 				<ConfirmSheet
@@ -178,26 +203,6 @@ export function EditProduct( { id } ) {
 					onClose={ () => setAsking( false ) }
 				/>
 			) }
-			<p className="stcp-help">
-				{ loaded.edit_url && (
-					<a className="stcp-link" href={ loaded.edit_url }>
-						{ t( 'pdFullEditor' ) }
-					</a>
-				) }
-				{ loaded.view_url && loaded.status === 'publish' && (
-					<>
-						{ ' · ' }
-						<a
-							className="stcp-link"
-							href={ loaded.view_url }
-							target="_blank"
-							rel="noreferrer"
-						>
-							{ t( 'pdViewProduct' ) }
-						</a>
-					</>
-				) }
-			</p>
 		</>
 	);
 }

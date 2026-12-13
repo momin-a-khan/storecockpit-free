@@ -1,6 +1,7 @@
 import { useEffect, useState } from '@wordpress/element';
 import { api } from '../api';
 import { t } from '../i18n';
+import { navigate } from '../router';
 import { useApp } from '../context';
 import { ErrorState, Icon, Skeleton, Toggle, toast } from '../components';
 
@@ -144,6 +145,26 @@ export function Modules() {
 					)
 				) }
 			</section>
+			{ window.STCP.isAdmin && (
+				<p>
+					<button
+						type="button"
+						className="stcp-linkbtn"
+						onClick={ async () => {
+							try {
+								await api.post( '/welcome/done', {
+									done: false,
+								} );
+								navigate( '/welcome' );
+							} catch ( e ) {
+								toast( e.message, 'error' );
+							}
+						} }
+					>
+						{ t( 'wlRunAgain' ) }
+					</button>
+				</p>
+			) }
 			<h2 className="stcp-section-title">{ t( 'generalTitle' ) }</h2>
 			<section className="stcp-card stcp-list">
 				<div className="stcp-row">

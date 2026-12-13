@@ -66,29 +66,45 @@ final class Module extends BaseModule {
 
 	public function strings(): array {
 		return array(
-			'rcpIntro'      => __( 'These details appear at the top of every invoice and packing slip.', 'storecockpit' ),
-			'rcpName'       => __( 'Store name', 'storecockpit' ),
-			'rcpAddress'    => __( 'Address', 'storecockpit' ),
-			'rcpPhone'      => __( 'Phone', 'storecockpit' ),
-			'rcpEmail'      => __( 'Email', 'storecockpit' ),
-			'rcpFooter'     => __( 'Footer note', 'storecockpit' ),
-			'rcpFooterHelp' => __( 'For example: thank you, return policy, or a website address.', 'storecockpit' ),
-			'rcpLogo'       => __( 'Logo', 'storecockpit' ),
-			'rcpChooseLogo' => __( 'Choose logo', 'storecockpit' ),
-			'rcpChangeLogo' => __( 'Change logo', 'storecockpit' ),
-			'rcpRemoveLogo' => __( 'Remove logo', 'storecockpit' ),
-			'rcpSave'       => __( 'Save', 'storecockpit' ),
-			'rcpNoMedia'    => __( 'The media library could not be opened. Reload the page and try again.', 'storecockpit' ),
+			'rcpIntro'        => __( 'These details appear at the top of every invoice and packing slip.', 'storecockpit' ),
+			'rcpStoreDetails' => __( 'Store details', 'storecockpit' ),
+			'rcpName'         => __( 'Store name', 'storecockpit' ),
+			'rcpAddress'      => __( 'Address', 'storecockpit' ),
+			'rcpPhone'        => __( 'Phone', 'storecockpit' ),
+			'rcpEmail'        => __( 'Email', 'storecockpit' ),
+			'rcpFooter'       => __( 'Footer note', 'storecockpit' ),
+			'rcpFooterHelp'   => __( 'For example: thank you, return policy, or a website address.', 'storecockpit' ),
+			'rcpLogo'         => __( 'Logo', 'storecockpit' ),
+			'rcpChooseLogo'   => __( 'Choose logo', 'storecockpit' ),
+			'rcpChangeLogo'   => __( 'Change logo', 'storecockpit' ),
+			'rcpRemoveLogo'   => __( 'Remove logo', 'storecockpit' ),
+			'rcpSave'         => __( 'Save', 'storecockpit' ),
+			'rcpNoMedia'      => __( 'The media library could not be opened. Reload the page and try again.', 'storecockpit' ),
 		);
 	}
 
 	public function boot(): void {
 		add_action( 'admin_post_' . self::ACTION, array( Receipt::class, 'handle_print_request' ) );
 		add_filter( 'stcp_order_detail', array( $this, 'add_print_links' ), 10, 2 );
+		add_filter( 'stcp_order_summary', array( $this, 'add_summary_print' ), 10, 2 );
 
 		// Buttons in WooCommerce's own order list.
 		add_filter( 'woocommerce_admin_order_actions', array( $this, 'order_list_actions' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'order_list_css' ) );
+	}
+
+	/**
+	 * The invoice link of an order's row in the list.
+	 *
+	 * @param array<string, mixed> $summary Order row.
+	 * @param \WC_Order            $order   Order.
+	 * @return array<string, mixed>
+	 */
+	public function add_summary_print( $summary, $order ): array {
+		$summary              = (array) $summary;
+		$summary['print_url'] = self::print_url( $order->get_id(), 'invoice' );
+
+		return $summary;
 	}
 
 	/**

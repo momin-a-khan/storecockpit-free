@@ -24,11 +24,9 @@ final class Privacy {
 		wp_add_privacy_policy_content(
 			'StoreCockpit',
 			wp_kses_post(
-				'<p class="privacy-policy-tutorial">' . __( 'StoreCockpit does not track visitors and loads nothing from other sites. It contacts an outside service only when you connect a courier, as described below. This text is a suggestion; check it against how you use the plugin.', 'storecockpit' ) . '</p>' .
+				'<p class="privacy-policy-tutorial">' . __( 'StoreCockpit does not send visitor data to other sites. This text is a suggestion; check it against how you use the plugin.', 'storecockpit' ) . '</p>' .
 				'<h2>' . __( 'Orders and fraud protection', 'storecockpit' ) . '</h2>' .
-				'<p>' . __( 'When a customer places an order, we save their phone number in a standard form and the IP address of their connection with the order. We use them only to spot repeat or fraudulent orders and to apply our blocklist. We may keep a phone number, IP address or email address on a blocklist if it was used for a fake order.', 'storecockpit' ) . '</p>' .
-				'<h2>' . __( 'Couriers', 'storecockpit' ) . '</h2>' .
-				'<p>' . __( 'If we send an order to a courier such as Steadfast Courier from the order screen, we send that courier the customer\'s name, phone number and delivery address, the order number and the amount to collect, so the courier can deliver the parcel. If we check a customer\'s earlier parcels with a courier, we send the phone number.', 'storecockpit' ) . '</p>'
+				'<p>' . __( 'When a customer places an order, we save their phone number in a standard form and the IP address of their connection with the order. We use them only to spot repeat or fraudulent orders and to apply our blocklist. We may keep a phone number, IP address or email address on a blocklist if it was used for a fake order.', 'storecockpit' ) . '</p>'
 			)
 		);
 	}

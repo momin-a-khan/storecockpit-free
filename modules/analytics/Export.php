@@ -12,6 +12,7 @@ namespace StoreCockpit\Modules\Analytics;
 
 use StoreCockpit\Support\Capabilities;
 use StoreCockpit\Support\Format;
+use StoreCockpit\Support\Permissions;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,8 +37,16 @@ final class Export {
 		);
 	}
 
+	/**
+	 * The file holds names, phones and addresses of orders, so it needs what the Analytics screen needs and the right
+	 * to read orders (the REST route behind the screen asks for the same).
+	 */
+	public static function allowed(): bool {
+		return Capabilities::can_view_orders() && Permissions::allows( 'analytics_overview' );
+	}
+
 	public static function handle(): void {
-		if ( ! Capabilities::can_view_orders() ) {
+		if ( ! self::allowed() ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'storecockpit' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::ACTION );
@@ -59,7 +68,7 @@ final class Export {
 
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streaming the download.
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-		fputcsv( $out, self::headings(), ',', '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+		fputcsv( $out, self::headings() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 
 		$page = 1;
 		do {
@@ -79,7 +88,7 @@ final class Export {
 
 			foreach ( $result->orders as $order ) {
 				if ( $order instanceof \WC_Order ) {
-					fputcsv( $out, array_map( array( __CLASS__, 'safe' ), self::row( $order ) ), ',', '"', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+					fputcsv( $out, array_map( array( __CLASS__, 'safe' ), self::row( $order ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 				}
 			}
 			++$page;
@@ -138,6 +147,7 @@ final class Export {
 	 * Stop a spreadsheet treating customer text as a formula.
 	 */
 	public static function safe( string $cell ): string {
-		return 1 === preg_match( '/^[=+\-@\t\r]/', $cell ) ? "'" . $cell : $cell;
+		// A formula character may sit behind spaces or a line break, which a spreadsheet still skips.
+		return 1 === preg_match( '/^[\s\x00-\x1f]*[=+\-@]|^[\t\r]/', $cell ) ? "'" . $cell : $cell;
 	}
 }

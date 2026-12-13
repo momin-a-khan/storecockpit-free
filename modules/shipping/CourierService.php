@@ -31,9 +31,9 @@ final class CourierService {
 			return self::error( 'stcp_courier_already', __( 'This order is already sent to a courier.', 'storecockpit' ), 409 );
 		}
 
-		$lock = 'stcp_lock_courier_' . $order->get_id();
+		$lock = self::lock_name( $order );
 		if ( ! self::lock( $lock ) ) {
-			return self::error( 'stcp_courier_busy', __( 'This order is being sent right now. Please wait a moment.', 'storecockpit' ), 409 );
+			return self::busy();
 		}
 
 		try {
@@ -83,6 +83,22 @@ final class CourierService {
 	 * @return true|\WP_Error
 	 */
 	public static function track( \WC_Order $order ) {
+		$lock = self::lock_name( $order );
+		if ( ! self::lock( $lock ) ) {
+			return self::busy();
+		}
+
+		try {
+			return self::track_locked( self::fresh( $order ) );
+		} finally {
+			delete_option( $lock );
+		}
+	}
+
+	/**
+	 * @return true|\WP_Error
+	 */
+	private static function track_locked( \WC_Order $order ) {
 		$booking = Booking::get( $order );
 		$courier = $booking ? CourierRegistry::get( (string) $booking['courier'] ) : null;
 
@@ -108,6 +124,22 @@ final class CourierService {
 	 * @return true|\WP_Error
 	 */
 	public static function cancel( \WC_Order $order ) {
+		$lock = self::lock_name( $order );
+		if ( ! self::lock( $lock ) ) {
+			return self::busy();
+		}
+
+		try {
+			return self::cancel_locked( self::fresh( $order ) );
+		} finally {
+			delete_option( $lock );
+		}
+	}
+
+	/**
+	 * @return true|\WP_Error
+	 */
+	private static function cancel_locked( \WC_Order $order ) {
 		$booking = Booking::get( $order );
 
 		if ( null === $booking ) {
@@ -163,6 +195,26 @@ final class CourierService {
 		wp_cache_delete( 'alloptions', 'options' );
 
 		return true;
+	}
+
+	/**
+	 * One lock per order for booking, tracking and removing, so none of them runs on top of another.
+	 */
+	private static function lock_name( \WC_Order $order ): string {
+		return 'stcp_lock_courier_' . $order->get_id();
+	}
+
+	private static function busy(): \WP_Error {
+		return self::error( 'stcp_courier_busy', __( 'This order is being sent right now. Please wait a moment.', 'storecockpit' ), 409 );
+	}
+
+	/**
+	 * The order as it is now: another request may have changed the booking while we waited for the lock.
+	 */
+	private static function fresh( \WC_Order $order ): \WC_Order {
+		$fresh = wc_get_order( $order->get_id() );
+
+		return $fresh instanceof \WC_Order ? $fresh : $order;
 	}
 
 	private static function error( string $code, string $message, int $status ): \WP_Error {

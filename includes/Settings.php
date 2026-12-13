@@ -8,11 +8,23 @@
 
 namespace StoreCockpit;
 
+use StoreCockpit\Support\Secrets;
+
 defined( 'ABSPATH' ) || exit;
 
 final class Settings {
 
 	const GENERAL = 'general';
+
+	/**
+	 * Values that are kept encrypted in the database (see Support\Secrets): scope => keys. The courier keys; the
+	 * webhook token is left out on purpose, the owner has to copy it to Steadfast.
+	 */
+	const SECRETS = array(
+		'steadfast' => array( 'api_key', 'secret_key' ),
+		'pathao'    => array( 'client_id', 'client_secret', 'access_token', 'refresh_token' ),
+		'redx'      => array( 'token' ),
+	);
 
 	public static function option_name( string $scope ): string {
 		return self::GENERAL === $scope ? 'stcp_settings' : 'stcp_settings_' . $scope;
@@ -43,7 +55,15 @@ final class Settings {
 			$saved = array();
 		}
 
-		return array_merge( $defaults, array_intersect_key( $saved, $defaults ) );
+		$all = array_merge( $defaults, array_intersect_key( $saved, $defaults ) );
+
+		foreach ( self::SECRETS[ $scope ] ?? array() as $key ) {
+			if ( isset( $all[ $key ] ) && is_string( $all[ $key ] ) ) {
+				$all[ $key ] = Secrets::decrypt( $all[ $key ] );
+			}
+		}
+
+		return $all;
 	}
 
 	/**
@@ -72,9 +92,44 @@ final class Settings {
 			}
 		}
 
-		update_option( self::option_name( $scope ), $current, self::GENERAL === $scope ? null : false );
+		$stored = $current;
+
+		foreach ( self::SECRETS[ $scope ] ?? array() as $key ) {
+			if ( isset( $stored[ $key ] ) && is_string( $stored[ $key ] ) ) {
+				$stored[ $key ] = Secrets::encrypt( $stored[ $key ] );
+			}
+		}
+
+		update_option( self::option_name( $scope ), $stored, self::GENERAL === $scope ? null : false );
 
 		return $current;
+	}
+
+	/**
+	 * Once: encrypt secrets that an older version saved as plain text. Reading already works for both forms, so
+	 * nothing breaks if this has not run yet.
+	 */
+	public static function encrypt_saved(): void {
+		foreach ( array_keys( self::SECRETS ) as $scope ) {
+			$saved = get_option( self::option_name( $scope ), null );
+
+			if ( ! is_array( $saved ) ) {
+				continue;
+			}
+
+			$changed = false;
+
+			foreach ( self::SECRETS[ $scope ] as $key ) {
+				if ( isset( $saved[ $key ] ) && is_string( $saved[ $key ] ) && '' !== $saved[ $key ] && ! Secrets::is_encrypted( $saved[ $key ] ) ) {
+					$saved[ $key ] = Secrets::encrypt( $saved[ $key ] );
+					$changed       = true;
+				}
+			}
+
+			if ( $changed ) {
+				update_option( self::option_name( $scope ), $saved, false );
+			}
+		}
 	}
 
 	/**

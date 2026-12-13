@@ -10,6 +10,7 @@
 
 namespace StoreCockpit;
 
+use StoreCockpit\Support\Capabilities;
 use StoreCockpit\Support\Format;
 use StoreCockpit\Support\Presenter;
 use StoreCockpit\Support\Stock;
@@ -43,17 +44,24 @@ final class Notifications {
 		}
 
 		$placed = array_values( array_diff( array_keys( Presenter::order_statuses() ), array( 'cancelled', 'failed', 'refunded' ) ) );
-		$orders = wc_get_orders(
-			array(
-				'status'       => $placed,
-				'date_created' => '>' . $seen,
-				'exclude'      => $read_order, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- At most MAX_READ_IDS ids, and only orders newer than the last look.
-				'limit'        => 10,
-				'orderby'      => 'date',
-				'order'        => 'DESC',
-				'paginate'     => true,
-			)
+		// Order details only go to people who may see orders; stock alerts go to every store manager.
+		$orders = (object) array(
+			'orders' => array(),
+			'total'  => 0,
 		);
+		if ( Capabilities::can_view_orders() ) {
+			$orders = wc_get_orders(
+				array(
+					'status'       => $placed,
+					'date_created' => '>' . $seen,
+					'exclude'      => $read_order, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- At most MAX_READ_IDS ids, and only orders newer than the last look.
+					'limit'        => 10,
+					'orderby'      => 'date',
+					'order'        => 'DESC',
+					'paginate'     => true,
+				)
+			);
+		}
 
 		$items = array();
 		foreach ( $orders->orders as $order ) {

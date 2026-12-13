@@ -27,7 +27,7 @@ final class SteadfastCourier implements CourierInterface {
 	}
 
 	public function is_ready(): bool {
-		return Steadfast::has_keys();
+		return Steadfast::has_keys() && Steadfast::enabled();
 	}
 
 	public function fields(): array {
@@ -48,7 +48,7 @@ final class SteadfastCourier implements CourierInterface {
 	}
 
 	public function book( \WC_Order $order, array $input ) {
-		$phone = Phone::normalize( (string) $order->get_billing_phone() );
+		$phone = Phone::normalize( (string) $order->get_billing_phone(), 'BD' );
 		if ( ! Phone::is_valid_bd( $phone ) ) {
 			return new \WP_Error( 'stcp_sf_phone', __( 'Steadfast needs a mobile number like 01XXXXXXXXX. Fix the phone number on the order first.', 'storecockpit' ), array( 'status' => 400 ) );
 		}
@@ -205,7 +205,7 @@ final class SteadfastCourier implements CourierInterface {
 	 *
 	 * @return float|\WP_Error
 	 */
-	private static function cod_amount( \WC_Order $order, string $typed ) {
+	public static function cod_amount( \WC_Order $order, string $typed ) {
 		$typed = trim( $typed );
 
 		if ( '' !== $typed ) {
@@ -237,7 +237,7 @@ final class SteadfastCourier implements CourierInterface {
 		return $attempts > 0 ? $base . '-' . ( $attempts + 1 ) : $base;
 	}
 
-	private static function address( \WC_Order $order ): string {
+	public static function address( \WC_Order $order ): string {
 		$country = $order->get_billing_country();
 		$states  = WC()->countries->get_states( $country );
 		$state   = $order->get_billing_state();

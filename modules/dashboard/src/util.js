@@ -28,10 +28,13 @@ export function niceTicks( max ) {
 		.find( ( s ) => s >= raw );
 	const ticks = [];
 	for ( let v = 0; v <= max + step * 0.001; v += step ) {
-		ticks.push( v );
+		// Rounded to the step's own precision: 0.2 x 3 must read 0.6, not 0.6000000000000001.
+		ticks.push( Number( v.toFixed( 10 ) ) );
 	}
 	if ( ticks[ ticks.length - 1 ] < max ) {
-		ticks.push( ticks[ ticks.length - 1 ] + step );
+		ticks.push(
+			Number( ( ticks[ ticks.length - 1 ] + step ).toFixed( 10 ) )
+		);
 	}
 	return ticks;
 }

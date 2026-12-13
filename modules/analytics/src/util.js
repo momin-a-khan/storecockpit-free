@@ -48,10 +48,13 @@ export function niceTicks( max, min = 0 ) {
 	const ticks = [];
 	const first = Math.floor( Math.min( min, 0 ) / step ) * step;
 	for ( let v = first; v <= max + step * 0.001; v += step ) {
-		ticks.push( Math.round( v / step ) * step );
+		// Rounded to the step's own precision: 0.2 x 3 must read 0.6, not 0.6000000000000001.
+		ticks.push( Number( ( Math.round( v / step ) * step ).toFixed( 10 ) ) );
 	}
 	if ( ticks[ ticks.length - 1 ] < max ) {
-		ticks.push( ticks[ ticks.length - 1 ] + step );
+		ticks.push(
+			Number( ( ticks[ ticks.length - 1 ] + step ).toFixed( 10 ) )
+		);
 	}
 	return ticks;
 }

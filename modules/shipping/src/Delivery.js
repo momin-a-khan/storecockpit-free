@@ -6,10 +6,12 @@ import {
 	ErrorState,
 	Extension,
 	Icon,
+	ParcelStats,
 	Select,
 	Sheet,
 	Skeleton,
 	TextField,
+	Toggle,
 	api,
 	format,
 	t,
@@ -757,6 +759,132 @@ const NO_MANAGER = {
 	'data-bwignore': 'true',
 };
 
+/** The header of a courier card: its name, an on/off switch, and (when on) whether it is connected. */
+function CourierHead( { title, on, connected, onToggle } ) {
+	return (
+		<div className="stcp-courier__head">
+			<div className="stcp-row__title">
+				{ title }
+				{ on && (
+					<span className="stcp-badge">
+						{ connected
+							? t( 'dlSfConnected' )
+							: t( 'dlSfNotConnected' ) }
+					</span>
+				) }
+			</div>
+			<Toggle checked={ on } label={ title } onToggle={ onToggle } />
+		</div>
+	);
+}
+
+function switchCourier( courier, enabled ) {
+	return api.post( '/shipping/couriers/enabled', { courier, enabled } );
+}
+
+/** Copy a value to the clipboard. Works on plain-http local sites too, where navigator.clipboard is not offered. */
+function copyText( text, input ) {
+	if ( window.navigator.clipboard && window.isSecureContext ) {
+		return window.navigator.clipboard.writeText( text );
+	}
+	if ( ! input ) {
+		return Promise.reject( new Error( 'no field' ) );
+	}
+	const type = input.type;
+	input.type = 'text';
+	input.select();
+	const done = document.execCommand( 'copy' );
+	input.type = type;
+	return done ? Promise.resolve() : Promise.reject( new Error( 'copy' ) );
+}
+
+/** A read-only value with a Copy button; a secret one is hidden until "show" is pressed (the copy is always the real value). */
+function CopyField( { id, label, value, secret = false } ) {
+	const [ shown, setShown ] = useState( ! secret );
+	const field = useRef( null );
+
+	const copy = () =>
+		copyText( value, field.current )
+			.then( () => toast( t( 'dlSfCopied' ) ) )
+			.catch( () => toast( t( 'dlSfCopyFail' ), 'error' ) );
+
+	return (
+		<div className="stcp-copyfield">
+			<label className="stcp-label" htmlFor={ id }>
+				{ label }
+			</label>
+			<div className="stcp-copyfield__row">
+				<input
+					id={ id }
+					ref={ field }
+					className="stcp-input"
+					type={ shown ? 'text' : 'password' }
+					value={ value || '' }
+					readOnly
+					autoComplete="off"
+					onFocus={ ( event ) => event.target.select() }
+				/>
+				{ secret && (
+					<button
+						type="button"
+						className="stcp-btn stcp-btn--secondary stcp-copyfield__btn"
+						aria-pressed={ shown }
+						aria-label={ shown ? t( 'dlSfHide' ) : t( 'dlSfShow' ) }
+						title={ shown ? t( 'dlSfHide' ) : t( 'dlSfShow' ) }
+						onClick={ () => setShown( ! shown ) }
+					>
+						<Icon name="eye" size={ 18 } />
+					</button>
+				) }
+				<button
+					type="button"
+					className="stcp-btn stcp-btn--secondary stcp-copyfield__btn"
+					onClick={ copy }
+				>
+					{ t( 'dlSfCopy' ) }
+				</button>
+			</div>
+		</div>
+	);
+}
+
+/** Steadfast's own figures for your parcels (its Stats page): total booked, delivered, pending / in review, cancelled. */
+function SteadfastAnalytics() {
+	const [ range, setRange ] = useState( '30d' );
+	const { data, error, loading, reload } = useApi(
+		'/shipping/steadfast/stats?range=' + range
+	);
+
+	return (
+		<section className="stcp-sf-stats">
+			<div className="stcp-sf-stats__head">
+				<span className="stcp-sf-stats__icon" aria-hidden="true">
+					<Icon name="truck" size={ 20 } />
+				</span>
+				<div className="stcp-sf-stats__title">
+					{ data ? data.title : 'Steadfast Analytics' }
+				</div>
+				<Select
+					label={ t( 'dlSfRange' ) }
+					value={ range }
+					options={ [
+						[ '7d', 'dlSfRange7' ],
+						[ '30d', 'dlSfRange30' ],
+						[ 'month', 'dlSfRangeMonth' ],
+					].map( ( [ value, label ] ) => ( {
+						value,
+						label: t( label ),
+					} ) ) }
+					onChange={ setRange }
+				/>
+			</div>
+			{ error && <ErrorState message={ error } onRetry={ reload } /> }
+			{ ! error && ( loading || ! data ) && <Skeleton rows={ 3 } /> }
+			{ ! error && ! loading && data && <ParcelStats stats={ data } /> }
+		</section>
+	);
+}
+
 /** Steadfast Courier: connect the account (the keys are checked before they are saved), see the balance, disconnect. */
 function SteadfastCard() {
 	const { data, error, loading, reload } = useApi( '/shipping/steadfast' );
@@ -804,6 +932,11 @@ function SteadfastCard() {
 		}
 	};
 
+	const showBangladesh = async () => {
+		await api.post( '/shipping/couriers/bangladesh', { show: true } );
+		reload();
+	};
+
 	const disconnect = async () => {
 		await api.delete( '/shipping/steadfast' );
 		setBalance( '' );
@@ -811,103 +944,434 @@ function SteadfastCard() {
 		reload();
 	};
 
+	if ( ! data.available ) {
+		return (
+			<section className="stcp-card stcp-note">
+				<span className="stcp-note__icon" aria-hidden="true">
+					<Icon name="truck" size={ 20 } />
+				</span>
+				<div>
+					<p className="stcp-muted">
+						{ format( 'dlBdHidden', data.country || '—' ) }
+					</p>
+					<button className="stcp-btn" onClick={ showBangladesh }>
+						{ t( 'dlBdShow' ) }
+					</button>
+				</div>
+			</section>
+		);
+	}
+
 	return (
 		<section className="stcp-card stcp-form">
-			<div className="stcp-row__title">
-				{ t( 'dlSfTitle' ) }
-				<span className="stcp-badge">
-					{ data.connected
-						? t( 'dlSfConnected' )
-						: t( 'dlSfNotConnected' ) }
-				</span>
-			</div>
-			{ data.connected ? (
-				<>
-					<p className="stcp-muted">
-						{ format( 'dlSfKeyEnds', data.key_hint ) }
-					</p>
-					<div className="stcp-actionrow">
-						<button
-							type="button"
-							className="stcp-btn stcp-btn--secondary"
-							disabled={ busy }
-							onClick={ checkBalance }
-						>
-							{ t( 'dlSfBalance' ) }
-						</button>
-						<button
-							type="button"
-							className="stcp-btn stcp-btn--secondary"
-							onClick={ () => setLeaving( true ) }
-						>
-							{ t( 'dlSfDisconnect' ) }
-						</button>
-					</div>
-					{ balance && (
-						<p>
-							<strong>
-								{ format( 'dlSfBalanceIs', balance ) }
-							</strong>
+			<CourierHead
+				title={ t( 'dlSfTitle' ) }
+				on={ data.enabled }
+				connected={ data.connected }
+				onToggle={ async ( on ) => {
+					await switchCourier( 'steadfast', on );
+					reload();
+				} }
+			/>
+			{ data.enabled &&
+				( data.connected ? (
+					<>
+						<p className="stcp-muted">
+							{ format( 'dlSfKeyEnds', data.key_hint ) }
 						</p>
-					) }
-					<Extension name="courier-score/settings" />
-					<details className="stcp-sf-hook">
-						<summary>{ t( 'dlSfHookTitle' ) }</summary>
-						<p className="stcp-muted">{ t( 'dlSfHookHelp' ) }</p>
+						<div className="stcp-actionrow stcp-actionrow--compact">
+							<button
+								type="button"
+								className="stcp-btn stcp-btn--secondary"
+								disabled={ busy }
+								onClick={ checkBalance }
+							>
+								{ t( 'dlSfBalance' ) }
+							</button>
+							<button
+								type="button"
+								className="stcp-btn stcp-btn--secondary"
+								onClick={ () => setLeaving( true ) }
+							>
+								{ t( 'dlSfDisconnect' ) }
+							</button>
+						</div>
+						{ balance && (
+							<p>
+								<strong>
+									{ format( 'dlSfBalanceIs', balance ) }
+								</strong>
+							</p>
+						) }
+						<SteadfastAnalytics />
+						<Extension name="courier-score/settings" />
+						<details className="stcp-sfcard stcp-sf-hook">
+							<summary className="stcp-sfcard__head">
+								<span
+									className="stcp-sfcard__icon"
+									aria-hidden="true"
+								>
+									<Icon name="zap" size={ 20 } />
+								</span>
+								<span className="stcp-sfcard__title">
+									{ t( 'dlSfHookTitle' ) }
+								</span>
+								<span
+									className="stcp-sfcard__chev"
+									aria-hidden="true"
+								>
+									<Icon name="down" size={ 18 } />
+								</span>
+							</summary>
+							<p className="stcp-sfopt__help">
+								{ t( 'dlSfHookHelp' ) }
+							</p>
+							<CopyField
+								id="stcp-sf-hook-url"
+								label={ t( 'dlSfHookUrl' ) }
+								value={ data.webhook_url }
+							/>
+							<CopyField
+								id="stcp-sf-hook-token"
+								label={ t( 'dlSfHookToken' ) }
+								value={ data.webhook_token }
+								secret
+							/>
+						</details>
+					</>
+				) : (
+					<>
+						<p className="stcp-muted">{ t( 'dlSfHelp' ) }</p>
 						<TextField
-							id="stcp-sf-hook-url"
-							label={ t( 'dlSfHookUrl' ) }
-							value={ data.webhook_url }
-							readOnly
-							onChange={ () => {} }
-							inputProps={ {
-								onFocus: ( event ) => event.target.select(),
-							} }
+							id="stcp-sf-key"
+							label={ t( 'dlSfApiKey' ) }
+							type="password"
+							value={ apiKey }
+							onChange={ setApiKey }
+							inputProps={ NO_MANAGER }
 						/>
 						<TextField
-							id="stcp-sf-hook-token"
-							label={ t( 'dlSfHookToken' ) }
-							value={ data.webhook_token }
-							readOnly
-							onChange={ () => {} }
-							inputProps={ {
-								onFocus: ( event ) => event.target.select(),
-							} }
+							id="stcp-sf-secret"
+							label={ t( 'dlSfSecretKey' ) }
+							type="password"
+							value={ secret }
+							onChange={ setSecret }
+							help={ t( 'dlSfSecretNote' ) }
+							inputProps={ NO_MANAGER }
 						/>
-					</details>
-				</>
-			) : (
-				<>
-					<p className="stcp-muted">{ t( 'dlSfHelp' ) }</p>
-					<TextField
-						id="stcp-sf-key"
-						label={ t( 'dlSfApiKey' ) }
-						value={ apiKey }
-						onChange={ setApiKey }
-						inputProps={ NO_MANAGER }
-					/>
-					<TextField
-						id="stcp-sf-secret"
-						label={ t( 'dlSfSecretKey' ) }
-						type="password"
-						value={ secret }
-						onChange={ setSecret }
-						help={ t( 'dlSfSecretNote' ) }
-						inputProps={ NO_MANAGER }
-					/>
-					<button
-						type="button"
-						className="stcp-btn stcp-btn--primary"
-						disabled={ busy || ! apiKey.trim() || ! secret.trim() }
-						onClick={ connect }
-					>
-						{ t( 'dlSfConnect' ) }
-					</button>
-				</>
-			) }
+						<button
+							type="button"
+							className="stcp-btn stcp-btn--primary"
+							disabled={
+								busy || ! apiKey.trim() || ! secret.trim()
+							}
+							onClick={ connect }
+						>
+							{ t( 'dlSfConnect' ) }
+						</button>
+					</>
+				) ) }
 			{ leaving && (
 				<ConfirmSheet
 					title={ t( 'dlSfDisconnectTitle' ) }
+					text={ t( 'dlSfDisconnectText' ) }
+					confirmLabel={ t( 'dlSfDisconnect' ) }
+					onConfirm={ disconnect }
+					onClose={ () => setLeaving( false ) }
+				/>
+			) }
+		</section>
+	);
+}
+
+/** Pathao Courier: log in once (the password is not kept), pick the pickup store, disconnect. */
+function PathaoCard() {
+	const { data, error, loading, reload } = useApi( '/shipping/pathao' );
+	const [ form, setForm ] = useState( {
+		client_id: '',
+		client_secret: '',
+		username: '',
+		password: '',
+		sandbox: false,
+	} );
+	const [ busy, setBusy ] = useState( false );
+	const [ leaving, setLeaving ] = useState( false );
+
+	if ( error ) {
+		return <ErrorState message={ error } onRetry={ reload } />;
+	}
+	if ( loading || ! data ) {
+		return <Skeleton rows={ 2 } />;
+	}
+	if ( ! data.available ) {
+		return null;
+	}
+
+	const set = ( key ) => ( value ) => setForm( { ...form, [ key ]: value } );
+
+	const connect = async () => {
+		setBusy( true );
+		try {
+			await api.post( '/shipping/pathao', form );
+			setForm( {
+				client_id: '',
+				client_secret: '',
+				username: '',
+				password: '',
+				sandbox: false,
+			} );
+			toast( t( 'dlPaDone' ) );
+			reload();
+		} catch ( e ) {
+			toast( e.message, 'error' );
+		} finally {
+			setBusy( false );
+		}
+	};
+
+	const chooseStore = async ( storeId ) => {
+		try {
+			await api.post( '/shipping/pathao/store', { store_id: storeId } );
+			toast( t( 'dlPaStoreSaved' ) );
+			reload();
+		} catch ( e ) {
+			toast( e.message, 'error' );
+		}
+	};
+
+	const disconnect = async () => {
+		await api.delete( '/shipping/pathao' );
+		toast( t( 'dlPaGone' ) );
+		reload();
+	};
+
+	const ready =
+		form.client_id.trim() &&
+		form.client_secret.trim() &&
+		form.username.trim() &&
+		form.password;
+
+	return (
+		<section className="stcp-card stcp-form">
+			<CourierHead
+				title={ t( 'dlPaTitle' ) }
+				on={ data.enabled }
+				connected={ data.connected }
+				onToggle={ async ( on ) => {
+					await switchCourier( 'pathao', on );
+					reload();
+				} }
+			/>
+			{ data.enabled &&
+				( data.connected ? (
+					<>
+						<p className="stcp-muted">
+							{ format( 'dlSfKeyEnds', data.key_hint ) }
+							{ data.sandbox ? ' · ' + t( 'dlPaTestMode' ) : '' }
+						</p>
+						{ data.stores.length ? (
+							<>
+								<label
+									className="stcp-label"
+									htmlFor="stcp-pa-store"
+								>
+									{ t( 'dlPaStore' ) }
+								</label>
+								<Select
+									block
+									id="stcp-pa-store"
+									value={ data.store_id }
+									options={ [
+										...( data.store_id
+											? []
+											: [
+													{
+														value: '',
+														label: t(
+															'dlPaStoreChoose'
+														),
+													},
+												] ),
+										...data.stores.map( ( store ) => ( {
+											value: store.id,
+											label: store.name,
+										} ) ),
+									] }
+									onChange={ chooseStore }
+								/>
+							</>
+						) : (
+							<p className="stcp-muted">
+								{ t( 'dlPaStoreNone' ) }
+							</p>
+						) }
+						<div className="stcp-actionrow stcp-actionrow--compact">
+							<button
+								type="button"
+								className="stcp-btn stcp-btn--secondary"
+								onClick={ () => setLeaving( true ) }
+							>
+								{ t( 'dlSfDisconnect' ) }
+							</button>
+						</div>
+					</>
+				) : (
+					<>
+						<p className="stcp-muted">{ t( 'dlPaHelp' ) }</p>
+						<TextField
+							id="stcp-pa-id"
+							label={ t( 'dlPaClientId' ) }
+							type="password"
+							value={ form.client_id }
+							onChange={ set( 'client_id' ) }
+							inputProps={ NO_MANAGER }
+						/>
+						<TextField
+							id="stcp-pa-secret"
+							label={ t( 'dlPaClientSecret' ) }
+							type="password"
+							value={ form.client_secret }
+							onChange={ set( 'client_secret' ) }
+							inputProps={ NO_MANAGER }
+						/>
+						<TextField
+							id="stcp-pa-user"
+							label={ t( 'dlPaEmail' ) }
+							value={ form.username }
+							onChange={ set( 'username' ) }
+							inputProps={ NO_MANAGER }
+						/>
+						<TextField
+							id="stcp-pa-pass"
+							label={ t( 'dlPaPassword' ) }
+							type="password"
+							value={ form.password }
+							onChange={ set( 'password' ) }
+							inputProps={ NO_MANAGER }
+						/>
+						<label className="stcp-check" htmlFor="stcp-pa-sandbox">
+							<input
+								id="stcp-pa-sandbox"
+								type="checkbox"
+								checked={ form.sandbox }
+								onChange={ ( event ) =>
+									set( 'sandbox' )( event.target.checked )
+								}
+							/>
+							<span>{ t( 'dlPaSandbox' ) }</span>
+						</label>
+						<button
+							type="button"
+							className="stcp-btn stcp-btn--primary"
+							disabled={ busy || ! ready }
+							onClick={ connect }
+						>
+							{ t( 'dlSfConnect' ) }
+						</button>
+					</>
+				) ) }
+			{ leaving && (
+				<ConfirmSheet
+					title={ t( 'dlPaDisconnectTitle' ) }
+					text={ t( 'dlSfDisconnectText' ) }
+					confirmLabel={ t( 'dlSfDisconnect' ) }
+					onConfirm={ disconnect }
+					onClose={ () => setLeaving( false ) }
+				/>
+			) }
+		</section>
+	);
+}
+
+/** RedX: save the API access token (tested when RedX allows it), disconnect. */
+function RedxCard() {
+	const { data, error, loading, reload } = useApi( '/shipping/redx' );
+	const [ token, setToken ] = useState( '' );
+	const [ busy, setBusy ] = useState( false );
+	const [ leaving, setLeaving ] = useState( false );
+
+	if ( error ) {
+		return <ErrorState message={ error } onRetry={ reload } />;
+	}
+	if ( loading || ! data ) {
+		return <Skeleton rows={ 2 } />;
+	}
+	if ( ! data.available ) {
+		return null;
+	}
+
+	const connect = async () => {
+		setBusy( true );
+		try {
+			const reply = await api.post( '/shipping/redx', { token } );
+			setToken( '' );
+			toast( t( reply.tested ? 'dlRxDone' : 'dlRxDoneUntested' ) );
+			reload();
+		} catch ( e ) {
+			toast( e.message, 'error' );
+		} finally {
+			setBusy( false );
+		}
+	};
+
+	const disconnect = async () => {
+		await api.delete( '/shipping/redx' );
+		toast( t( 'dlRxGone' ) );
+		reload();
+	};
+
+	return (
+		<section className="stcp-card stcp-form">
+			<CourierHead
+				title={ t( 'dlRxTitle' ) }
+				on={ data.enabled }
+				connected={ data.connected }
+				onToggle={ async ( on ) => {
+					await switchCourier( 'redx', on );
+					reload();
+				} }
+			/>
+			{ data.enabled &&
+				( data.connected ? (
+					<>
+						<p className="stcp-muted">
+							{ format( 'dlSfKeyEnds', data.key_hint ) }
+						</p>
+						<div className="stcp-actionrow stcp-actionrow--compact">
+							<button
+								type="button"
+								className="stcp-btn stcp-btn--secondary"
+								onClick={ () => setLeaving( true ) }
+							>
+								{ t( 'dlSfDisconnect' ) }
+							</button>
+						</div>
+					</>
+				) : (
+					<>
+						<p className="stcp-muted">{ t( 'dlRxHelp' ) }</p>
+						<TextField
+							id="stcp-rx-token"
+							label={ t( 'dlRxToken' ) }
+							type="password"
+							value={ token }
+							onChange={ setToken }
+							help={ t( 'dlSfSecretNote' ) }
+							inputProps={ NO_MANAGER }
+						/>
+						<button
+							type="button"
+							className="stcp-btn stcp-btn--primary"
+							disabled={ busy || ! token.trim() }
+							onClick={ connect }
+						>
+							{ t( 'dlSfConnect' ) }
+						</button>
+					</>
+				) ) }
+			{ leaving && (
+				<ConfirmSheet
+					title={ t( 'dlRxDisconnectTitle' ) }
 					text={ t( 'dlSfDisconnectText' ) }
 					confirmLabel={ t( 'dlSfDisconnect' ) }
 					onConfirm={ disconnect }
@@ -1177,6 +1641,8 @@ export function Delivery() {
 				<p className="stcp-muted">{ t( 'dlCouriersHelp' ) }</p>
 			</section>
 			<SteadfastCard />
+			<PathaoCard />
+			<RedxCard />
 			{ pickingRule && (
 				<DistrictPicker
 					districts={ regions }
